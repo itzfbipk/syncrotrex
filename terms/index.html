@@ -609,6 +609,17 @@
     }
 
     const href = (a.getAttribute("href") || "").trim();
+
+    // Direct navigation for legal pages (prevent Framer router fallback to /)
+    if (href === "/privacy" || href === "/privacy/" || href.startsWith("/privacy/") ||
+        href === "/terms" || href === "/terms/" || href.startsWith("/terms/") ||
+        href === "/cookies" || href === "/cookies/" || href.startsWith("/cookies/")) {
+      e.preventDefault();
+      e.stopPropagation();
+      e.stopImmediatePropagation();
+      window.location.href = href.endsWith("/") ? href : (href + "/");
+      return;
+    }
     const text = (a.textContent || "").trim();
 
     if (href.startsWith("mailto:support@syncrotrex.com") || 
