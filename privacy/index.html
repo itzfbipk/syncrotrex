@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="en-US" class="lenis">
 <head>
+<script src="/scripts/theme-init.js"></script>
+<link rel="stylesheet" href="/assets/theme.css">
+<script defer src="/scripts/theme.js"></script>
   <script id="core-loader-file-protocol-shim">(function(){if(location.protocol!=="file:")return;var M={"/cookies":"cookies/index.html","/terms":"terms/index.html","/privacy":"privacy/index.html","/404":"404/index.html","/about":"about/index.html","/blog/5-essential-saas-tools-to-streamline-your-business":"blog/5-essential-saas-tools-to-streamline-your-business/index.html","/blog/custom-software-vs-manual-work-how-automation-saves-time-money":"blog/custom-software-vs-manual-work-how-automation-saves-time-money/index.html","/blog/how-custom-software-is-transforming-operations":"blog/how-custom-software-is-transforming-operations/index.html","/blog":"blog/index.html","/blog/the-future-of-custom-software-how-custom-systems-drive-growth":"blog/the-future-of-custom-software-how-custom-systems-drive-growth/index.html","/contact":"contact/index.html","/":"index.html"};function norm(p){p=(p||"").split("?")[0].split("#")[0];return p.replace(/\/+$/,"")||"/"}function targetFor(route){var r=norm(route);var rel=M[r];if(!rel)return null;try{return new URL(rel,location.href)}catch(e){return null}}function go(route,useHistory){var t=targetFor(route);if(!t)return false;if(t.href===location.href){if(useHistory){try{history.replaceState(null,"",route)}catch(e){}}return true}location.href=t.href;return true}function patchHistory(fn){return function(s,t,u){if(typeof u!=="string"||u.charAt(0)!=="/"||u.charAt(1)==="/")return fn.apply(history,arguments);var t=targetFor(u);if(!t)return fn.apply(history,arguments);if(t.href===location.href)return fn.call(history,s,t,u);location.href=t.href}}history.pushState=patchHistory(history.pushState);history.replaceState=patchHistory(history.replaceState);document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(!a)return;var h=a.getAttribute("href");if(!h||h.charAt(0)!=="/"||h.charAt(1)==="/")return;e.preventDefault();go(h,false)},true);go("/",true)})();</script>
   <base href="/">
   <meta charset="utf-8">
@@ -367,6 +370,7 @@
 
 <script defer src="/scripts/site-forms.js"></script>
 <link rel="canonical" href="https://www.syncrotrex.com/privacy/">
+<meta name="theme-color" content="#000000">
 </head>
 <body>
   <div class="legal-page-wrapper">

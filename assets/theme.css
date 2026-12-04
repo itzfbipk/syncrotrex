@@ -1,0 +1,112 @@
+/* Dark is the original design. Only explicit light mode changes its palette. */
+html { color-scheme: dark; }
+html[data-theme="light"] { color-scheme: light; background: #faf9fc; }
+
+#syncrotrex-theme-toggle {
+  position: fixed;
+  right: 24px;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  z-index: 10001;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 92px;
+  height: 42px;
+  padding: 0 15px;
+  border: 1px solid #38303f;
+  border-radius: 24px;
+  background: #151119;
+  color: #ede2fb;
+  box-shadow: 0 4px 20px #00000026;
+  font: 500 13px/1 "Figtree", system-ui, sans-serif;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+#syncrotrex-theme-toggle span { display: inline-flex; }
+#syncrotrex-theme-toggle :is(span,svg) { opacity: 1 !important; }
+#syncrotrex-theme-toggle:hover { border-color: #a878e4; }
+#syncrotrex-theme-toggle:focus-visible { outline: 3px solid #a878e4; outline-offset: 4px; }
+html[data-theme="light"] #syncrotrex-theme-toggle {
+  background: #fff;
+  border-color: #ddd5e8;
+  color: #61339c;
+  box-shadow: 0 4px 20px #301c5014;
+}
+@media (max-width: 809px) {
+  #syncrotrex-theme-toggle { right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); min-width: 86px; }
+}
+
+html[data-theme="light"], html[data-theme="light"] body {
+  --bg-black: #faf9fc;
+  --text-white: #211a2b;
+  --text-muted: #63596e;
+  --text-dim: #756a80;
+  --border-subtle: #e3ddea;
+  --purple-text: #713bb3;
+  --token-aae92d1e-1be4-447e-8038-565c6944f982: #faf9fc !important;
+  --token-b2fb23d9-6070-4f2d-b3d0-2fe68c4f2aab: #ffffffed !important;
+  --token-55fce8bf-ab86-42dc-8b77-6335cf9cf588: #211a2b !important;
+  --token-cfb0af42-62a5-486a-837b-9870b5e7030b: #f0ecf5 !important;
+  --token-d072d1f5-ef86-4b7c-bae1-6c9f6238e10b: #63596e !important;
+  --token-313dd4d6-9859-4bdd-889b-954a849d13e3: #e3ddea !important;
+  --token-5ca39c84-aa81-4600-807d-fc1e6e718e60: #33283f !important;
+  --token-73ebc18b-e0a6-4828-83ca-5395b5fe5857: #63596e !important;
+  --token-2cf088f3-ce85-4dcc-af29-885125de2d17: #63596e !important;
+  --token-6839e435-35f3-4ab3-b723-e98c27e525bc: #ded5e9 !important;
+  --token-a888adc2-3d05-4d6f-88b7-8dab97418795: #7440b6 !important;
+  --token-5987ca59-a0c2-4562-861a-b7e9d2d04a6e: #7440b6 !important;
+  --token-cd9ad879-0340-4881-8da6-7efa110062d4: #a66dd3 !important;
+}
+html[data-theme="light"] body { background: #faf9fc !important; color: #211a2b; }
+html[data-theme="light"] :is(h1,h2,h3,h4,h5,h6) { color: #211a2b !important; }
+html[data-theme="light"] :is(h1,h2,h3,h4,h5,h6,p,li,span).framer-text {
+  color: #211a2b !important;
+  --framer-text-color: #211a2b !important;
+}
+html[data-theme="light"] :is(p,li).framer-text { color: #63596e !important; }
+html[data-theme="light"] :is(h1,h2,h3,h4,h5,h6) .framer-text { color: inherit !important; }
+html[data-theme="light"] .framer-text a { color: #713bb3 !important; }
+html[data-theme="light"] nav { background: #faf9fc !important; border-color: #e3ddea !important; }
+html[data-theme="light"] nav .framer-text { color: #211a2b !important; }
+html[data-theme="light"] nav [data-framer-name^="line"] { background-color: #33283f !important; }
+html[data-theme="light"] [data-framer-name="Logos"] [data-framer-component-type="SVG"] { filter: brightness(0); opacity: .8; }
+
+/* Preserve white labels on purple brand actions, rather than inverting them. */
+html[data-theme="light"] [style*="background"][style*="--token-a888adc2"] :is(.framer-text,svg),
+html[data-theme="light"] [style*="background"][style*="129, 74, 200"] :is(.framer-text,svg),
+html[data-theme="light"] [style*="background"][style*="116, 64, 182"] :is(.framer-text,svg) {
+  color: #fff !important;
+  --framer-text-color: #fff !important;
+}
+html[data-theme="light"] input[type="submit"] { color: #fff !important; background: #7440b6 !important; }
+html[data-theme="light"] :is(input:not([type="submit"]),textarea,select) {
+  background-color: #fff !important;
+  color: #211a2b !important;
+  --framer-input-placeholder-color: #756a80;
+  border-color: #ddd5e8 !important;
+}
+html[data-theme="light"] :is(input,textarea)::placeholder { color: #756a80 !important; opacity: 1; }
+html[data-theme="light"] :is(input,textarea):focus-visible { outline-color: #7440b6; }
+html[data-theme="light"] [data-framer-name="Particles holder"] { opacity: .22 !important; mix-blend-mode: multiply; }
+html[data-theme="light"] [data-framer-name="Particles holder"] canvas { filter: invert(1); }
+html[data-theme="light"] [data-theme-surface="soft"] { background-color: #f0ecf5 !important; box-shadow: 0 1px 4px #3823520d !important; }
+html[data-theme="light"] [data-theme-ink="true"] { color: #63596e !important; }
+html[data-theme="light"] [data-theme-bright="true"] { color: color-mix(in srgb, var(--theme-original-color) 55%, #211a2b 45%) !important; }
+html[data-theme="light"] [data-border] { --border-color: #e3ddea !important; }
+html[data-theme="light"] [style*="background"][style*="--token-a888adc2"] [data-framer-component-type="SVG"],
+html[data-theme="light"] [style*="background"][style*="129, 74, 200"] [data-framer-component-type="SVG"] { fill: #fff !important; color: #fff !important; }
+html[data-theme="light"] :is([style*="background"][style*="--token-a888adc2"],[style*="background"][style*="129, 74, 200"]) svg[stroke]:not([stroke="none"]),
+html[data-theme="light"] :is([style*="background"][style*="--token-a888adc2"],[style*="background"][style*="129, 74, 200"]) svg [stroke]:not([stroke="none"]) { stroke: #fff !important; }
+html[data-theme="light"] svg :is([fill="white"],[fill="#fff"],[fill="#ffffff"],[fill="rgb(255, 255, 255)"]) { fill: #33283f; }
+
+html[data-theme="light"] #syncrotrex-modal-box { background: #fff !important; color: #211a2b !important; border-color: #e3ddea !important; box-shadow: 0 24px 60px #301c5026 !important; }
+html[data-theme="light"] #syncrotrex-modal-box :is(h3,p) { color: #211a2b !important; }
+html[data-theme="light"] #syncrotrex-close-modal { color: #63596e !important; }
+html[data-theme="light"] #syncrotrex-email-pill { background: #f0ecf5 !important; color: #211a2b !important; border-color: #e3ddea !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  #syncrotrex-theme-toggle { transition: none; }
+}

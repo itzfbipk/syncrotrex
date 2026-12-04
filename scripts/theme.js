@@ -1,0 +1,90 @@
+(function () {
+  'use strict';
+  if (document.getElementById('syncrotrex-theme-toggle')) return;
+  const root = document.documentElement;
+  const button = document.createElement('button');
+  button.id = 'syncrotrex-theme-toggle';
+  button.type = 'button';
+  const icon = document.createElement('span');
+  icon.setAttribute('aria-hidden', 'true');
+  const label = document.createElement('span');
+  button.append(icon, label);
+  const inspected = new WeakSet();
+  function channels(value) {
+    const numbers = value.match(/[\d.]+/g);
+    return numbers && numbers.length >= 3 ? numbers.map(Number) : null;
+  }
+  function onAccent(element) {
+    for (let node = element; node && node !== document.body; node = node.parentElement) {
+      const color = channels(getComputedStyle(node).backgroundColor);
+      if (color && (color[3] === undefined || color[3] > .8)) {
+        return Math.max(...color.slice(0, 3)) - Math.min(...color.slice(0, 3)) > 40;
+      }
+    }
+    return false;
+  }
+  function adaptIllustrations(container) {
+    if (root.getAttribute('data-theme') !== 'light') return;
+    const nodes = container.querySelectorAll ? [container, ...container.querySelectorAll('div,span,a,button,section,nav,footer,h1,h2,h3,h4,h5,h6,p,strong,b,li,label')] : [];
+    const updates = [];
+    for (const node of nodes) {
+      if (!(node instanceof HTMLElement) || node === document.body || inspected.has(node) || node.closest('#syncrotrex-theme-toggle')) continue;
+      inspected.add(node);
+      const style = getComputedStyle(node);
+      const bg = channels(style.backgroundColor);
+      if (node.id !== 'syncrotrex-email-modal' && bg && (bg[3] === undefined || bg[3] > .1) && Math.max(...bg.slice(0, 3)) < 85 && Math.max(...bg.slice(0, 3)) - Math.min(...bg.slice(0, 3)) < 20) {
+        updates.push(() => node.setAttribute('data-theme-surface', 'soft'));
+      }
+      const fg = channels(style.color);
+      if (node.childElementCount === 0 && fg && Math.min(...fg.slice(0, 3)) > 160 && Math.max(...fg.slice(0, 3)) - Math.min(...fg.slice(0, 3)) < 25 && !onAccent(node)) {
+        updates.push(() => node.setAttribute('data-theme-ink', 'true'));
+      } else if (node.childElementCount === 0 && fg && (.2126 * fg[0] + .7152 * fg[1] + .0722 * fg[2]) / 255 > .6 && !onAccent(node)) {
+        const color = style.color;
+        updates.push(() => { node.style.setProperty('--theme-original-color', color); node.setAttribute('data-theme-bright', 'true'); });
+      }
+    }
+    // Batch writes after reads so adapting illustration colors does not force a
+    // fresh style calculation for each node. Dark mode never runs this scan.
+    updates.forEach(update => update());
+  }
+  const sun = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>';
+  const moon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 13.1A9 9 0 0 1 10.9 3.1 9 9 0 1 0 20.9 13.1Z"/></svg>';
+  function refresh() {
+    const light = root.getAttribute('data-theme') === 'light';
+    const action = light ? 'Switch to dark mode' : 'Switch to light mode';
+    button.setAttribute('aria-label', action);
+    button.setAttribute('title', action);
+    button.setAttribute('aria-pressed', String(light));
+    icon.innerHTML = light ? moon : sun;
+    label.textContent = light ? 'Dark' : 'Light';
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = light ? '#faf9fc' : '#000000';
+    if (light) requestAnimationFrame(() => adaptIllustrations(document.body));
+  }
+  button.addEventListener('click', function () {
+    const theme = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', theme);
+    try { localStorage.setItem('syncrotrex-theme', theme); } catch (_) {}
+    refresh();
+  });
+  window.addEventListener('storage', function (event) {
+    if (event.key !== 'syncrotrex-theme') return;
+    root.setAttribute('data-theme', event.newValue === 'light' ? 'light' : 'dark');
+    refresh();
+  });
+  document.body.appendChild(button);
+  const pending = new Set();
+  let scheduled = false;
+  new MutationObserver(records => {
+    if (root.getAttribute('data-theme') !== 'light') return;
+    for (const record of records) for (const node of record.addedNodes) if (node.nodeType === 1) pending.add(node);
+    if (scheduled || !pending.size) return;
+    scheduled = true;
+    requestAnimationFrame(() => {
+      scheduled = false;
+      for (const node of pending) if (node.isConnected) adaptIllustrations(node);
+      pending.clear();
+    });
+  }).observe(document.body, { childList: true, subtree: true });
+  refresh();
+})();
