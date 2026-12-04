@@ -55,17 +55,22 @@ EXTERNAL / DEPLOYMENT CHECKLIST
    expect submissions to work.
 3. A controlled real FormSubmit diagnostic was accepted with success=true.
    The proxy now includes the fixed website Origin, Referer and _url required
-   by FormSubmit. Verify inbox arrival at support@syncrotrex.com. Local tests mock delivery providers;
+   by FormSubmit. The production browser form was then tested end-to-end and
+   displayed its confirmed-success message using the browser fallback. Inbox
+   arrival at support@syncrotrex.com was not independently checked. Local tests mock delivery providers;
    they prove failure/success handling, not actual inbox delivery. Provider
    acceptance is not a guarantee that an email arrives in the inbox.
-4. Configure Vercel edge/WAF rate limiting for POST /api/forms. The in-memory
-   limiter and duplicate cache protect only a warm function instance; they do not
-   provide global limits or durable exactly-once delivery across instances.
+4. Configured and verified an active Vercel WAF rule for POST /api/forms:
+   10 requests per IP per 600 seconds, deny above that limit. The in-memory
+   duplicate cache still protects only a warm function instance; it does not
+   provide durable exactly-once delivery across instances.
    Origin checks prevent browser cross-origin use, not forged requests from bots.
 5. If the newsletter should work, create/configure a Formspark form connected to
    your actual newsletter workflow, set NEWSLETTER_FORMSPARK_ID in Vercel server
    environment variables, then redeploy. Never place provider credentials in HTML.
    Receiving a signup request is separate from adding a person to a mailing list.
+   No newsletter provider is configured. Signup remains unavailable; client
+   contact enquiries do not depend on newsletter setup.
 6. Live smoke checks confirmed updated pages/scripts, security headers, the API
    route, TLS and a real HTTP 404 for a missing page. Check all legacy article
    rewrites and redirects as a follow-up. Already-cached immutable assets cannot
@@ -88,6 +93,8 @@ VERIFICATION
   and inline syntax, local imports, public-secret regression, metadata, caching,
   confirmed delivery, network/HTTP/provider failure, malformed bodies, validation,
   origin checks, rate limiting, duplicate requests and newsletter separation.
+  All 19 tests passed, including provider-403 fallback acceptance/rejection and
+  ensuring validation/rate-limit/timeouts do not trigger another delivery attempt.
 - All 13 pages tested at 1440x1000 and 390x844: 26 successful page visits, zero
   JavaScript exceptions, zero observed HTTP resource errors and no horizontal
   document overflow during the collection window.
@@ -102,6 +109,10 @@ VERIFICATION
   messages or newsletter subscriptions were sent.
 - Production was deployed and smoke tested. No full cross-browser suite,
   Lighthouse/axe audit or production load test was performed.
+- On 5 December 2026, the real production contact form was filled and submitted
+  through the browser with clearly marked test data. Its confirmed success
+  message was observed. The provider's server-side block is expected; the tested
+  browser fallback handles that specific rejection.
 
 LOCAL EVIDENCE
 .audit/before/                 Previous browser/asset/load results and screenshots
