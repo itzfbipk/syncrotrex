@@ -64,8 +64,24 @@
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 15000);
     try {
-      const response = await fetch('/api/forms', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), signal: controller.signal });
-      const result = await response.json();
+      let response = await fetch('/api/forms', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), signal: controller.signal });
+      let result = await response.json();
+      if (kind === 'contact' && response.status === 502 && result.code === 'PROVIDER_HTTP_ERROR' && result.providerStatus === 403) {
+        // FormSubmit's perimeter can reject datacenter requests. Only after the
+        // server has validated this submission and confirmed an upstream 403,
+        // use its documented public AJAX endpoint from the visitor's browser.
+        // This endpoint contains the agency's public email, never a secret.
+        response = await fetch('https://formsubmit.co/ajax/support@syncrotrex.com', {
+          method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ 'First Name': payload.firstName, 'Last Name': payload.lastName,
+            Email: payload.email, Phone: payload.phone, Message: payload.message,
+            _subject: 'New Syncrotrex website inquiry', _replyto: payload.email, _template: 'table',
+            _captcha: 'false', _url: 'https://www.syncrotrex.com/contact/' }),
+          signal: controller.signal,
+        });
+        const delivered = await response.json();
+        result = { ok: delivered.success === true || delivered.success === 'true', error: 'We could not confirm delivery. Please retry or email support@syncrotrex.com.' };
+      }
       if (!response.ok || result.ok !== true) throw new Error(result.error || 'Unable to send. Please try again.');
       state.done = true;
       form.reset();

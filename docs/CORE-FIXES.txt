@@ -12,6 +12,13 @@ FIXED, IN PRIORITY ORDER
 2. Added api/forms.js, a same-origin Vercel Node function. Contact email continues
    to use the existing FormSubmit recipient, support@syncrotrex.com. It now checks
    HTTP status and explicit provider acceptance before returning success.
+   Live testing found FormSubmit blocks Vercel datacenter requests with HTTP 403.
+   Only that confirmed rejection enables a public browser-AJAX delivery fallback
+   after server validation. The fallback has no secret and also requires explicit
+   provider acceptance. It does not run on unknown failures or timeouts, avoiding
+   an automatic duplicate send when delivery status is uncertain. The public
+   email endpoint can be called independently of the site: provider-level spam
+   protection and host-level limits are both still necessary.
 3. Added bounded request bodies and field lengths, email validation, honeypot
    checks, origin checks, upstream timeouts, per-instance request limits and
    per-instance duplicate-request protection. Failure responses contain no form

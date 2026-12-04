@@ -23,6 +23,12 @@ test('network, HTTP, invalid JSON and provider refusal never report success', as
     global.fetch = mock; const res = await run(request()); assert.equal(res.code, 502); assert.equal(res.body.ok, false);
   }
 });
+test('upstream perimeter rejection provides only a safe browser-fallback category', async () => {
+  global.fetch = async () => ({ ok: false, status: 403, json: async () => { throw Error('Private HTML block page'); } });
+  const res = await run(request()); assert.equal(res.code, 502);
+  assert.equal(res.body.code, 'PROVIDER_HTTP_ERROR'); assert.equal(res.body.providerStatus, 403);
+  assert.ok(!JSON.stringify(res.body).includes('Private HTML'));
+});
 test('cross-origin and cross-site requests cannot send leads', async () => {
   assert.equal((await run(request({}, { origin: 'https://attacker.invalid' }))).code, 403);
   assert.equal((await run(request({}, { 'sec-fetch-site': 'cross-site' }))).code, 403);
