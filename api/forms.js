@@ -134,18 +134,27 @@ module.exports = async function handler(req, res) {
   }
   if (submissions.size >= 10000) return reply(res, 503, { ok: false, error: 'Please try again shortly.' });
   submissions.set(key, { fingerprint, done: false, until: now + WINDOW });
+  let deliveryCode = 'PROVIDER_UNREACHABLE', providerStatus;
   try {
     const response = await postJSON(endpoint, payload);
+    providerStatus = response.status;
+    deliveryCode = response.ok ? 'PROVIDER_INVALID_RESPONSE' : 'PROVIDER_HTTP_ERROR';
     const result = await response.json();
     const accepted = data.kind === 'contact'
       ? result && (result.success === true || result.success === 'true')
       : result && result.email === email && !result.error;
-    if (!response.ok || !accepted) throw new Error('delivery');
+    if (!response.ok || !accepted) {
+      const message = typeof result?.message === 'string' ? result.message : '';
+      deliveryCode = /activat|confirm your (?:form|email)/i.test(message) ? 'PROVIDER_ACTIVATION_REQUIRED'
+        : /web server|HTML files/i.test(message) ? 'PROVIDER_ORIGIN_REQUIRED'
+        : /captcha/i.test(message) ? 'PROVIDER_CAPTCHA_REQUIRED' : 'PROVIDER_REJECTED';
+      throw new Error('delivery');
+    }
     submissions.set(key, { fingerprint, done: true, until: Date.now() + WINDOW });
     return reply(res, 200, { ok: true });
   } catch {
     submissions.delete(key);
     // Do not log submitted personal information or upstream response bodies.
-    return reply(res, 502, { ok: false, error: 'We could not confirm delivery. Please retry or email support@syncrotrex.com.' });
+    return reply(res, 502, { ok: false, error: 'We could not confirm delivery. Please retry or email support@syncrotrex.com.', code: deliveryCode, ...(providerStatus ? { providerStatus } : {}) });
   }
 };
