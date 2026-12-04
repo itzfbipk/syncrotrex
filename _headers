@@ -6,3 +6,14 @@
 
 /*.lottie
   Content-Type: application/zip
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Content-Security-Policy: base-uri 'self'; object-src 'none'; frame-ancestors 'self'
+
+/scripts/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/images/*
+  Cache-Control: public, max-age=0, must-revalidate

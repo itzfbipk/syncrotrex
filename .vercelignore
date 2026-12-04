@@ -1,0 +1,6 @@
+.audit/
+tests/
+docs/
+.git/
+.env*
+node_modules/

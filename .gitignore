@@ -1,0 +1,6 @@
+.audit/
+.vercel/
+.env
+.env.*
+!.env.example
+node_modules/

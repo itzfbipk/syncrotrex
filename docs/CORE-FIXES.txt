@@ -1,0 +1,104 @@
+SYNCROTREX — CORE FIXES AND REMAINING CHECKLIST
+5 December 2026
+
+The site design, colors, layout, typography, images and animations were preserved.
+All embedded CSS and visual body markup match the pre-change versions after
+excluding the replaced form scripts and nonvisual accessibility attributes.
+
+FIXED, IN PRIORITY ORDER
+1. Removed the exposed Discord webhook from every public page. The site no longer
+   sends client information or notifications to Discord. No replacement secret is
+   stored in the repository. Historical exposure still requires revocation below.
+2. Added api/forms.js, a same-origin Vercel Node function. Contact email continues
+   to use the existing FormSubmit recipient, support@syncrotrex.com. It now checks
+   HTTP status and explicit provider acceptance before returning success.
+3. Added bounded request bodies and field lengths, email validation, honeypot
+   checks, origin checks, upstream timeouts, per-instance request limits and
+   per-instance duplicate-request protection. Failure responses contain no form
+   contents or upstream error bodies. Submitted personal data is not logged.
+4. Replaced ten duplicated global form handlers with scripts/site-forms.js.
+   Failed submissions preserve input, re-enable the submit button and display an
+   accessible error. Duplicate clicks are ignored while sending and after success.
+5. Newsletter submissions use a separate provider path. They no longer generate
+   contact enquiries or pretend that a newsletter subscription succeeded. Without
+   provider configuration they show an honest unavailable message.
+6. Fixed the extra parenthesis in the resource-rewriting script on ten pages.
+7. Consolidated each page to one absolute canonical URL, corrected social URLs,
+   updated generic about/contact/blog page titles and removed the template domain
+   from the Framer runtime. The alternate animation page is marked noindex.
+8. Replaced the unused legacy CMS module's broken imports with a compatibility
+   re-export of the actual collection used by the current site.
+9. Changed mutable assets from one-year immutable caching to revalidation, added
+   nosniff/referrer-policy and a scoped CSP protecting base URLs, plugin objects
+   and framing without restricting the existing scripts, styles or animations.
+10. Added semantic main landmarks and newsletter email labels, regression tests,
+    Git ignores for local credentials/audit artifacts, and Vercel exclusions for
+    audit data, tests and internal documentation.
+
+REQUIRED EXTERNAL / DEPLOYMENT STEPS — NOT COMPLETED BY LOCAL CODE CHANGES
+1. Checked the previously exposed webhook on 5 December 2026 (Asia/Karachi).
+   Discord returned HTTP 404: the old endpoint is already unavailable. No deletion
+   was needed. Removing source alone would not invalidate historical copies.
+   Discord notifications are intentionally disconnected until a secure replacement
+   is deliberately configured; contact email is the primary delivery path.
+2. Deploy on Vercel with Node Functions enabled, using the repository root. This
+   is no longer a static-only form implementation. Other hosts need an equivalent
+   /api/forms endpoint. Do not deploy just the HTML to a static-only host and
+   expect submissions to work. No production deployment was performed here.
+3. Confirm the FormSubmit recipient is activated, then verify a controlled real
+   enquiry reaches support@syncrotrex.com. Local tests mock delivery providers;
+   they prove failure/success handling, not actual inbox delivery. Provider
+   acceptance is not a guarantee that an email arrives in the inbox.
+4. Configure Vercel edge/WAF rate limiting for POST /api/forms. The in-memory
+   limiter and duplicate cache protect only a warm function instance; they do not
+   provide global limits or durable exactly-once delivery across instances.
+   Origin checks prevent browser cross-origin use, not forged requests from bots.
+5. If the newsletter should work, create/configure a Formspark form connected to
+   your actual newsletter workflow, set NEWSLETTER_FORMSPARK_ID in Vercel server
+   environment variables, then redeploy. Never place provider credentials in HTML.
+   Receiving a signup request is separate from adding a person to a mailing list.
+6. Check the live deployment's /api/forms behavior, response headers, article
+   rewrites, 404 status, TLS and redirects. Already-cached immutable assets cannot
+   be retroactively refreshed by new headers; purge the CDN or version changed
+   asset URLs if old clients still receive a previous release.
+
+FOLLOW-UP IMPROVEMENTS THAT WERE LEFT ALONE TO PROTECT THE DESIGN
+- Measure cold-mobile Core Web Vitals on production before changing animation
+  dependencies. The particle bundle and duplicated JS versions remain; removing
+  them without proving their usage could alter or break the current visuals.
+- Replace generic LinkedIn/Discord links once the correct agency URLs are known.
+- Review agency claims, testimonial wording and accessibility across the full
+  keyboard/screen-reader flow. No visual copy or testimonial edits were made.
+- Consider content-hashed assets instead of broad revalidation for better caching.
+- Reapply these fixes to the original Framer/export workflow if it is used again;
+  exporting over these files can restore old metadata, scripts and credentials.
+
+VERIFICATION
+- npm test (Windows PowerShell: npm.cmd test): automated tests cover standalone
+  and inline syntax, local imports, public-secret regression, metadata, caching,
+  confirmed delivery, network/HTTP/provider failure, malformed bodies, validation,
+  origin checks, rate limiting, duplicate requests and newsletter separation.
+- All 13 pages tested at 1440x1000 and 390x844: 26 successful page visits, zero
+  JavaScript exceptions, zero observed HTTP resource errors and no horizontal
+  document overflow during the collection window.
+- Browser-to-local-API checks with mocked providers verified rejected delivery,
+  retry success, preserved input, double-click suppression, invalid email blocking,
+  newsletter errors, canonical metadata and mobile menu/contact navigation.
+- Another 1,600 local GET requests completed without HTTP errors. At 100 concurrent
+  requests P95 was about 2.16 seconds. This measures the development static server,
+  not production capacity. Host load differs between runs; no speedup is claimed.
+- No real email, Discord message or newsletter subscription was sent during tests.
+- No production deployment, full cross-browser suite, Lighthouse/axe audit or
+  production load test was performed. Automated checks cannot prove every flow.
+
+LOCAL EVIDENCE
+.audit/before/                 Previous browser/asset/load results and screenshots
+.audit/browser-results.json    Post-change 26 page/viewport visits
+.audit/core-browser-results.json  Mocked end-to-end form/navigation results
+.audit/load-results.json       Latest local load measurements
+.audit/visual-baseline.json    Pre-change CSS and normalized visual markup
+
+IMPLEMENTATION REFERENCES
+Vercel Node Functions: https://vercel.com/docs/functions/runtimes/node-js
+FormSubmit AJAX: https://formsubmit.co/ajax-documentation
+Formspark AJAX response: https://documentation.formspark.io/examples/ajax.html
