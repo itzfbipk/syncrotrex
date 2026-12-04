@@ -14,6 +14,7 @@ test('confirmed delivery uses only email and returns no personal data', async ()
   const res = await run(request()); assert.equal(res.code, 200); assert.deepEqual(res.body, { ok: true });
   assert.equal(calls.length, 1); assert.equal(calls[0].url, 'https://formsubmit.co/ajax/support@syncrotrex.com');
   assert.equal(calls[0].body.Message, 'A project enquiry'); assert.equal(res.headers['Cache-Control'], 'no-store');
+  assert.equal(calls[0].body._url, 'https://www.syncrotrex.com/contact/');
 });
 test('network, HTTP, invalid JSON and provider refusal never report success', async () => {
   for (const mock of [async () => { throw Error('offline'); }, async () => ({ ok: false, json: async () => ({ success: true }) }), async () => ({ ok: true, json: async () => { throw Error('invalid JSON'); } }), async () => ({ ok: true, json: async () => ({ success: 'false' }) }), async () => ({ ok: true, json: async () => ({}) })]) {

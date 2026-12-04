@@ -105,7 +105,8 @@ module.exports = async function handler(req, res) {
     }
     endpoint = 'https://formsubmit.co/ajax/support@syncrotrex.com';
     payload = { 'First Name': first, 'Last Name': last, Email: email, Phone: phone, Message: message,
-      _subject: 'New Syncrotrex website inquiry', _replyto: email, _template: 'table', _captcha: 'false' };
+      _subject: 'New Syncrotrex website inquiry', _replyto: email, _template: 'table', _captcha: 'false',
+      _url: 'https://www.syncrotrex.com/contact/' };
   } else {
     // A newsletter must use an actual list provider, not the contact inbox.
     const id = process.env.NEWSLETTER_FORMSPARK_ID;
