@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const handler = require('../api/forms.js');
 const realFetch = global.fetch;
 let calls, serial = 0;
-beforeEach(() => { calls = []; delete process.env.NEWSLETTER_FORMSPARK_ID; global.fetch = async (url, options) => { calls.push({ url, body: JSON.parse(options.body) }); return { ok: true, json: async () => ({ success: 'true' }) }; }; });
+beforeEach(() => { calls = []; delete process.env.NEWSLETTER_FORMSPARK_ID; global.fetch = async (url, options) => { calls.push({ url, body: JSON.parse(options.body), headers: options.headers }); return { ok: true, json: async () => ({ success: 'true' }) }; }; });
 after(() => { global.fetch = realFetch; });
 function request(overrides = {}, headers = {}) {
   return { method: 'POST', headers: { origin: 'https://www.syncrotrex.com', 'content-type': 'application/json', 'x-vercel-forwarded-for': '192.0.2.' + (++serial), ...headers }, body: { kind: 'contact', firstName: 'Jane', lastName: 'Smith', email: 'jane@example.invalid', phone: '+123456789', message: 'A project enquiry', website: '', requestId: 'test-request-' + String(serial).padStart(16, '0'), ...overrides } };
@@ -15,6 +15,8 @@ test('confirmed delivery uses only email and returns no personal data', async ()
   assert.equal(calls.length, 1); assert.equal(calls[0].url, 'https://formsubmit.co/ajax/support@syncrotrex.com');
   assert.equal(calls[0].body.Message, 'A project enquiry'); assert.equal(res.headers['Cache-Control'], 'no-store');
   assert.equal(calls[0].body._url, 'https://www.syncrotrex.com/contact/');
+  assert.equal(calls[0].headers.Origin, 'https://www.syncrotrex.com');
+  assert.equal(calls[0].headers.Referer, 'https://www.syncrotrex.com/contact/');
 });
 test('network, HTTP, invalid JSON and provider refusal never report success', async () => {
   for (const mock of [async () => { throw Error('offline'); }, async () => ({ ok: false, json: async () => ({ success: true }) }), async () => ({ ok: true, json: async () => { throw Error('invalid JSON'); } }), async () => ({ ok: true, json: async () => ({ success: 'false' }) }), async () => ({ ok: true, json: async () => ({}) })]) {

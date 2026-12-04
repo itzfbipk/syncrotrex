@@ -35,18 +35,20 @@ FIXED, IN PRIORITY ORDER
     Git ignores for local credentials/audit artifacts, and Vercel exclusions for
     audit data, tests and internal documentation.
 
-REQUIRED EXTERNAL / DEPLOYMENT STEPS — NOT COMPLETED BY LOCAL CODE CHANGES
+EXTERNAL / DEPLOYMENT CHECKLIST
 1. Checked the previously exposed webhook on 5 December 2026 (Asia/Karachi).
    Discord returned HTTP 404: the old endpoint is already unavailable. No deletion
    was needed. Removing source alone would not invalidate historical copies.
    Discord notifications are intentionally disconnected until a secure replacement
    is deliberately configured; contact email is the primary delivery path.
-2. Deploy on Vercel with Node Functions enabled, using the repository root. This
+2. Deployed to the existing GitHub-connected Vercel project on 5 December 2026.
+   The /api/forms Node function is present on the production domain. This
    is no longer a static-only form implementation. Other hosts need an equivalent
    /api/forms endpoint. Do not deploy just the HTML to a static-only host and
-   expect submissions to work. No production deployment was performed here.
-3. Confirm the FormSubmit recipient is activated, then verify a controlled real
-   enquiry reaches support@syncrotrex.com. Local tests mock delivery providers;
+   expect submissions to work.
+3. A controlled real FormSubmit diagnostic was accepted with success=true.
+   The proxy now includes the fixed website Origin, Referer and _url required
+   by FormSubmit. Verify inbox arrival at support@syncrotrex.com. Local tests mock delivery providers;
    they prove failure/success handling, not actual inbox delivery. Provider
    acceptance is not a guarantee that an email arrives in the inbox.
 4. Configure Vercel edge/WAF rate limiting for POST /api/forms. The in-memory
@@ -57,8 +59,9 @@ REQUIRED EXTERNAL / DEPLOYMENT STEPS — NOT COMPLETED BY LOCAL CODE CHANGES
    your actual newsletter workflow, set NEWSLETTER_FORMSPARK_ID in Vercel server
    environment variables, then redeploy. Never place provider credentials in HTML.
    Receiving a signup request is separate from adding a person to a mailing list.
-6. Check the live deployment's /api/forms behavior, response headers, article
-   rewrites, 404 status, TLS and redirects. Already-cached immutable assets cannot
+6. Live smoke checks confirmed updated pages/scripts, security headers, the API
+   route, TLS and a real HTTP 404 for a missing page. Check all legacy article
+   rewrites and redirects as a follow-up. Already-cached immutable assets cannot
    be retroactively refreshed by new headers; purge the CDN or version changed
    asset URLs if old clients still receive a previous release.
 
@@ -87,9 +90,11 @@ VERIFICATION
 - Another 1,600 local GET requests completed without HTTP errors. At 100 concurrent
   requests P95 was about 2.16 seconds. This measures the development static server,
   not production capacity. Host load differs between runs; no speedup is claimed.
-- No real email, Discord message or newsletter subscription was sent during tests.
-- No production deployment, full cross-browser suite, Lighthouse/axe audit or
-  production load test was performed. Automated checks cannot prove every flow.
+- Initial tests used mocked providers; subsequent deployment diagnostics used
+  clearly marked real email tests to the existing support inbox. No Discord
+  messages or newsletter subscriptions were sent.
+- Production was deployed and smoke tested. No full cross-browser suite,
+  Lighthouse/axe audit or production load test was performed.
 
 LOCAL EVIDENCE
 .audit/before/                 Previous browser/asset/load results and screenshots

@@ -56,7 +56,12 @@ function text(value, min, max) {
 async function postJSON(url, payload) {
   return fetch(url, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    headers: {
+      'Content-Type': 'application/json', Accept: 'application/json',
+      // The provider requires the genuine website context when a server forwards
+      // a form. Use fixed, trusted values after validating the incoming origin.
+      Origin: 'https://www.syncrotrex.com', Referer: 'https://www.syncrotrex.com/contact/',
+    },
     body: JSON.stringify(payload),
     signal: AbortSignal.timeout(10000),
     redirect: 'error',
