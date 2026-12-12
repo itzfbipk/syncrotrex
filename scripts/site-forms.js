@@ -52,10 +52,18 @@
       : 'We\'ll keep you posted with Syncrotrex updates, launches, and insights.';
 
     overlay.innerHTML =
-      '<button id="syncrotrex-success-close" aria-label="Close" style="position:fixed;top:24px;right:24px;background:transparent;border:1px solid ' + pillBorder + ';color:' + subColor + ';font-size:15px;cursor:pointer;line-height:1;width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;">&#10005;</button>' +
-      '<div id="syncrotrex-success-box" style="width:100%;max-width:520px;text-align:center;transform:translateY(10px);transition:transform 0.22s ease;">' +
-        '<div style="width:42px;height:42px;margin:0 auto 24px;border-radius:10px;background:' + iconBg + ';border:1px solid ' + iconBorder + ';display:flex;align-items:center;justify-content:center;color:#9d7af0;">' +
-          '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>' +
+      '<style>' +
+        '@keyframes stxPopIn{0%{opacity:0;transform:scale(0.8)}70%{transform:scale(1.06)}100%{opacity:1;transform:scale(1)}}' +
+        '@keyframes stxDrawTick{0%{stroke-dashoffset:28}100%{stroke-dashoffset:0}}' +
+        '.stx-tick-box{animation:stxPopIn 0.4s cubic-bezier(0.22,1,0.36,1) forwards}' +
+        '.stx-tick-path{stroke-dasharray:28;stroke-dashoffset:28;animation:stxDrawTick 0.45s cubic-bezier(0.22,1,0.36,1) 0.16s forwards}' +
+        '@media(prefers-reduced-motion:reduce){.stx-tick-box,.stx-tick-path{animation:none;stroke-dashoffset:0;opacity:1}}' +
+      '</style>' +
+      '<canvas id="syncrotrex-success-stars" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;"></canvas>' +
+      '<button id="syncrotrex-success-close" aria-label="Close" style="position:fixed;top:24px;right:24px;z-index:2;background:transparent;border:1px solid ' + pillBorder + ';color:' + subColor + ';font-size:15px;cursor:pointer;line-height:1;width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;">&#10005;</button>' +
+      '<div id="syncrotrex-success-box" style="position:relative;z-index:1;width:100%;max-width:520px;text-align:center;transform:translateY(10px);transition:transform 0.22s ease;">' +
+        '<div class="stx-tick-box" style="width:44px;height:44px;margin:0 auto 24px;border-radius:11px;background:' + iconBg + ';border:1px solid ' + iconBorder + ';display:flex;align-items:center;justify-content:center;color:#9d7af0;">' +
+          '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline class="stx-tick-path" points="20 6 9 17 4 12"></polyline></svg>' +
         '</div>' +
         '<h2 id="syncrotrex-success-title" style="margin:0 0 16px;font-size:clamp(28px,5vw,40px);font-weight:700;letter-spacing:-0.03em;line-height:1.12;color:' + titleColor + ';">' + title + '</h2>' +
         '<p style="margin:0 auto 28px;max-width:440px;font-size:15px;line-height:1.6;color:' + subColor + ';">' + desc + '</p>' +
@@ -75,7 +83,44 @@
       if (box) box.style.transform = 'translateY(0)';
     });
 
+    // Subtle starry background matching homepage particle aesthetic
+    const canvas = document.getElementById('syncrotrex-success-stars');
+    const ctx = canvas && canvas.getContext ? canvas.getContext('2d') : null;
+    let rafId = 0;
+    if (ctx) {
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const resize = () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; };
+      resize();
+      window.addEventListener('resize', resize);
+      const stars = Array.from({ length: 70 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.3 + 0.4,
+        a: Math.random() * 0.55 + 0.15,
+        vy: -(Math.random() * 0.22 + 0.06),
+        purple: Math.random() < 0.28,
+      }));
+      const draw = () => {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const s of stars) {
+          if (!reduced) {
+            s.y += s.vy;
+            if (s.y < -4) { s.y = canvas.height + 4; s.x = Math.random() * canvas.width; }
+          }
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = s.purple
+            ? (isLight ? 'rgba(116,64,182,' + s.a + ')' : 'rgba(201,110,240,' + s.a + ')')
+            : (isLight ? 'rgba(33,26,43,' + (s.a * 0.45) + ')' : 'rgba(255,255,255,' + s.a + ')');
+          ctx.fill();
+        }
+        if (!reduced) rafId = requestAnimationFrame(draw);
+      };
+      draw();
+    }
+
     function close() {
+      if (rafId) cancelAnimationFrame(rafId);
       overlay.style.opacity = '0';
       const box = document.getElementById('syncrotrex-success-box');
       if (box) box.style.transform = 'translateY(10px)';
