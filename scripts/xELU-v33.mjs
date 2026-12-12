@@ -26945,6 +26945,10 @@ function SocialMediaVisual(props) {
       h("style", {
         dangerouslySetInnerHTML: {
           __html: `
+            .framer-smm-minimal {
+              -webkit-mask-image: linear-gradient(0deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 74%);
+              mask-image: linear-gradient(0deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 74%);
+            }
             .framer-smm-minimal * { box-sizing: border-box; }
             @keyframes smmPulseDot {
               0%, 100% { opacity: 1; transform: scale(1); }
