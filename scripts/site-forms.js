@@ -17,7 +17,7 @@
     requestAnimationFrame(() => { scheduled = false; labelNewsletter(); });
   }).observe(document.documentElement, { childList: true, subtree: true });
 
-  function showSuccessPopup(kind) {
+  function showSuccessPopup(kind, firstName) {
     const existing = document.getElementById('syncrotrex-success-modal');
     if (existing) existing.remove();
     const isLight = document.documentElement.getAttribute('data-theme') === 'light';
@@ -27,33 +27,44 @@
     overlay.setAttribute('role', 'dialog');
     overlay.setAttribute('aria-modal', 'true');
     overlay.setAttribute('aria-labelledby', 'syncrotrex-success-title');
-    overlay.style.cssText =
-      'position:fixed;inset:0;background:rgba(0,0,0,0.68);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);' +
-      'z-index:999999;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;transition:opacity 0.18s ease;';
 
-    const bg = isLight ? '#ffffff' : '#0d0d0f';
-    const border = isLight ? '#e3ddea' : 'rgb(34, 34, 34)';
+    const bg = isLight
+      ? 'radial-gradient(ellipse 70% 45% at 50% 0%, rgba(129,74,200,0.12), transparent), #faf9fc'
+      : 'radial-gradient(ellipse 70% 45% at 50% 0%, rgba(129,74,200,0.18), transparent), #050507';
     const titleColor = isLight ? '#211a2b' : '#ffffff';
-    const subColor = isLight ? '#63596e' : 'rgba(255,255,255,0.65)';
-    const mutedColor = isLight ? '#756a80' : 'rgba(255,255,255,0.45)';
-    const shadow = isLight ? '0 20px 50px rgba(48,28,80,0.16)' : '0 20px 50px rgba(0,0,0,0.75)';
+    const subColor = isLight ? '#63596e' : 'rgba(255,255,255,0.68)';
+    const iconBg = isLight ? 'rgba(129,74,200,0.08)' : 'rgba(255,255,255,0.04)';
+    const iconBorder = isLight ? 'rgba(129,74,200,0.22)' : 'rgba(255,255,255,0.1)';
+    const pillBg = isLight ? 'rgba(0,0,0,0.03)' : 'rgba(255,255,255,0.03)';
+    const pillBorder = isLight ? '#ddd5e8' : 'rgba(255,255,255,0.12)';
+    const pillColor = isLight ? '#211a2b' : 'rgba(255,255,255,0.85)';
 
-    const label = kind === 'contact' ? 'INQUIRY RECEIVED' : 'NEWSLETTER';
-    const title = kind === 'contact' ? 'Your message has been sent.' : 'You are subscribed.';
+    overlay.style.cssText =
+      'position:fixed;inset:0;background:' + bg + ';z-index:999999;display:flex;align-items:center;justify-content:center;' +
+      'padding:24px;opacity:0;transition:opacity 0.22s ease;font-family:\'Figtree\',sans-serif;';
+
+    const safeName = (firstName || '').replace(/[<>&"']/g, '').trim();
+    const title = kind === 'contact'
+      ? (safeName ? 'Thanks ' + safeName + ', we\'ve<br>got your details.' : 'Thanks, we\'ve<br>got your details.')
+      : 'You\'re on the list.';
     const desc = kind === 'contact'
-      ? 'Thank you for reaching out to Syncrotrex. Our team has received your details and will get back to you within 24 hours.'
-      : 'Thank you for subscribing. You will receive Syncrotrex updates directly in your inbox.';
+      ? 'Our team will review what you\'re looking to build and reach out personally within 24 hours.'
+      : 'We\'ll keep you posted with Syncrotrex updates, launches, and insights.';
 
     overlay.innerHTML =
-      '<div id="syncrotrex-success-box" style="background:' + bg + ';border:1px solid ' + border + ';border-top:3px solid rgb(129,74,200);border-radius:10px;box-shadow:' + shadow + ';width:100%;max-width:440px;padding:28px 28px 24px;position:relative;font-family:\'Figtree\',sans-serif;color:' + titleColor + ';text-align:left;transform:translateY(8px);transition:transform 0.18s ease;">' +
-        '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">' +
-          '<span style="font-size:11px;font-weight:600;letter-spacing:0.08em;color:#a878e4;">' + label + '</span>' +
-          '<button id="syncrotrex-success-close" aria-label="Close" style="background:transparent;border:none;color:' + mutedColor + ';font-size:16px;cursor:pointer;line-height:1;padding:4px 6px;border-radius:4px;">&#10005;</button>' +
+      '<button id="syncrotrex-success-close" aria-label="Close" style="position:fixed;top:24px;right:24px;background:transparent;border:1px solid ' + pillBorder + ';color:' + subColor + ';font-size:15px;cursor:pointer;line-height:1;width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;">&#10005;</button>' +
+      '<div id="syncrotrex-success-box" style="width:100%;max-width:520px;text-align:center;transform:translateY(10px);transition:transform 0.22s ease;">' +
+        '<div style="width:42px;height:42px;margin:0 auto 24px;border-radius:10px;background:' + iconBg + ';border:1px solid ' + iconBorder + ';display:flex;align-items:center;justify-content:center;color:#9d7af0;">' +
+          '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>' +
         '</div>' +
-        '<h3 id="syncrotrex-success-title" style="margin:0 0 10px;font-size:21px;font-weight:600;letter-spacing:-0.02em;line-height:1.25;color:' + titleColor + ';">' + title + '</h3>' +
-        '<p style="margin:0 0 22px;font-size:14px;line-height:1.55;color:' + subColor + ';">' + desc + '</p>' +
-        '<div style="display:flex;align-items:center;justify-content:flex-end;">' +
-          '<button id="syncrotrex-success-done" style="background:rgb(129,74,200);color:#ffffff;border:1px solid rgba(255,255,255,0.12);border-radius:6px;padding:10px 20px;font-size:14px;font-weight:600;font-family:\'Figtree\',sans-serif;cursor:pointer;">Close</button>' +
+        '<h2 id="syncrotrex-success-title" style="margin:0 0 16px;font-size:clamp(28px,5vw,40px);font-weight:700;letter-spacing:-0.03em;line-height:1.12;color:' + titleColor + ';">' + title + '</h2>' +
+        '<p style="margin:0 auto 28px;max-width:440px;font-size:15px;line-height:1.6;color:' + subColor + ';">' + desc + '</p>' +
+        '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;">' +
+          '<a href="mailto:support@syncrotrex.com" style="display:inline-flex;align-items:center;gap:8px;background:' + pillBg + ';border:1px solid ' + pillBorder + ';color:' + pillColor + ';text-decoration:none;font-size:13px;font-weight:500;padding:10px 18px;border-radius:8px;">' +
+            '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>' +
+            '<span>support@syncrotrex.com</span>' +
+          '</a>' +
+          '<a href="/#services" id="syncrotrex-success-done" style="display:inline-flex;align-items:center;background:' + pillBg + ';border:1px solid ' + pillBorder + ';color:' + pillColor + ';text-decoration:none;font-size:13px;font-weight:500;padding:10px 18px;border-radius:8px;">See what we\'ve built</a>' +
         '</div>' +
       '</div>';
 
@@ -67,15 +78,13 @@
     function close() {
       overlay.style.opacity = '0';
       const box = document.getElementById('syncrotrex-success-box');
-      if (box) box.style.transform = 'translateY(8px)';
-      setTimeout(() => overlay.remove(), 180);
+      if (box) box.style.transform = 'translateY(10px)';
+      setTimeout(() => overlay.remove(), 220);
       document.removeEventListener('keydown', onKey);
     }
     function onKey(e) { if (e.key === 'Escape') close(); }
     document.addEventListener('keydown', onKey);
-    overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
     document.getElementById('syncrotrex-success-close').addEventListener('click', close);
-    document.getElementById('syncrotrex-success-done').addEventListener('click', close);
   }
 
   function status(form, message, error) {
@@ -148,7 +157,7 @@
       form.reset();
       const oldStatus = form.querySelector('[data-form-status]');
       if (oldStatus) oldStatus.remove();
-      showSuccessPopup(kind);
+      showSuccessPopup(kind, payload.firstName);
     } catch (error) {
       const message = error.name === 'AbortError' ? 'Delivery could not be confirmed. Please try again or email support@syncrotrex.com.'
         : error instanceof TypeError || error instanceof SyntaxError ? 'Unable to connect. Please try again or email support@syncrotrex.com.' : error.message;
