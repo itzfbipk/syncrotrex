@@ -23367,6 +23367,7 @@ e(() => {
     (P_ = he(
       b(function (e, t) {
         let n = l(null),
+          smmRef = l(null),
           r = t ?? n,
           i = m(),
           { activeLocale: a, setLocale: o } = ve(),
@@ -24544,6 +24545,7 @@ e(() => {
                               className: `framer-14h9lcj`,
                               "data-framer-name": `Social Media Marketing`,
                               id: `social-media-marketing`,
+                              ref: smmRef,
                               children: [
                                 _(`div`, {
                                   className: `framer-kb0vk6`,
@@ -24563,11 +24565,35 @@ e(() => {
                                     children: _(R, {
                                       height: 300,
                                       width: `max(min(${s?.width || `100vw`} - 80px, 1000px) * 0.45 - 100px, 1px)`,
-                                      children: _(F, {
+                                      children: _(Ug, {
+                                        __framer__animate: { transition: T_ },
+                                        __framer__animateOnce: !0,
+                                        __framer__enter: w_,
+                                        __framer__styleAppearEffectEnabled: !0,
+                                        __framer__targets: [
+                                          { ref: smmRef, target: `animate` },
+                                        ],
+                                        __framer__threshold: 0.5,
+                                        __perspectiveFX: !1,
+                                        __targetOpacity: 1,
                                         className: `framer-zaqw1v-container`,
                                         nodeId: `SocialMediaVisId`,
+                                        rendersWithMotion: !0,
                                         scopeId: `augiA20Il`,
-                                        children: _(SocialMediaVisual, {}),
+                                        children: _(P, {
+                                          breakpoint: v,
+                                          overrides: {
+                                            pUYyAlNF0: {
+                                              style: { width: `100%` },
+                                            },
+                                          },
+                                          children: _(SocialMediaVisual, {
+                                            style: {
+                                              height: `100%`,
+                                              width: `100%`,
+                                            },
+                                          }),
+                                        }),
                                       }),
                                     }),
                                   }),
@@ -26897,7 +26923,7 @@ e(() => {
     }));
 })();
 
-function SocialMediaVisual() {
+function SocialMediaVisual(props) {
   return h("div", {
     className: "framer-smm-minimal",
     style: {
@@ -26912,32 +26938,100 @@ function SocialMediaVisual() {
       fontFamily: "'Inter', sans-serif",
       color: "white",
       padding: "0",
-      boxSizing: "border-box"
+      boxSizing: "border-box",
+      ...(props && props.style ? props.style : {})
     },
     children: [
-      _("style", {
-        children: `
-          @keyframes smmPulseDot {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.45; transform: scale(0.85); }
-          }
-          @keyframes smmActiveGlow {
-            0%, 100% { border-color: rgba(189, 78, 255, 0.45); background-color: rgba(189, 78, 255, 0.06); }
-            50% { border-color: rgba(189, 78, 255, 0.22); background-color: rgba(189, 78, 255, 0.03); }
-          }
-          .smm-live-dot { animation: smmPulseDot 2s ease-in-out infinite; }
-          .smm-active-row { animation: smmActiveGlow 3s ease-in-out infinite; }
-          @media (prefers-reduced-motion: reduce) {
-            .smm-live-dot, .smm-active-row { animation: none; }
-          }
-        `
+      h("style", {
+        dangerouslySetInnerHTML: {
+          __html: `
+            .framer-smm-minimal * { box-sizing: border-box; }
+            @keyframes smmPulseDot {
+              0%, 100% { opacity: 1; transform: scale(1); }
+              50% { opacity: 0.4; transform: scale(0.8); }
+            }
+            @keyframes smmBarSweep {
+              0% { transform: translateX(-100%); }
+              100% { transform: translateX(220%); }
+            }
+            @keyframes smmRowCycle {
+              0%, 28% {
+                border-color: rgba(189, 78, 255, 0.52);
+                background-color: rgba(189, 78, 255, 0.08);
+                box-shadow: 0 0 18px rgba(189, 78, 255, 0.14);
+              }
+              36%, 100% {
+                border-color: rgba(255, 255, 255, 0.08);
+                background-color: rgba(255, 255, 255, 0.02);
+                box-shadow: 0 0 0 rgba(189, 78, 255, 0);
+              }
+            }
+            @keyframes smmDotCycle {
+              0%, 28% {
+                background-color: rgba(189, 78, 255, 1);
+                box-shadow: 0 0 9px rgba(189, 78, 255, 0.75);
+                transform: scale(1.15);
+              }
+              36%, 100% {
+                background-color: rgba(255, 255, 255, 0.22);
+                box-shadow: 0 0 0 rgba(189, 78, 255, 0);
+                transform: scale(1);
+              }
+            }
+            @keyframes smmBadgeCycle {
+              0%, 28% {
+                color: #df7afe;
+                border-color: rgba(189, 78, 255, 0.45);
+                background-color: rgba(189, 78, 255, 0.1);
+              }
+              36%, 100% {
+                color: rgba(255, 255, 255, 0.5);
+                border-color: rgba(255, 255, 255, 0.1);
+                background-color: transparent;
+              }
+            }
+            @keyframes smmTitleCycle {
+              0%, 28% { color: #d896ff; }
+              36%, 100% { color: rgba(255, 255, 255, 0.9); }
+            }
+            @keyframes smmConnectorPulse {
+              0% { height: 0%; opacity: 0; }
+              50% { height: 100%; opacity: 1; }
+              100% { height: 100%; opacity: 0; }
+            }
+            .smm-live-dot { animation: smmPulseDot 2s ease-in-out infinite; }
+            .smm-bar-shimmer { animation: smmBarSweep 2.8s ease-in-out infinite; }
+            .smm-row-1 { animation: smmRowCycle 6s ease-in-out infinite 0s; }
+            .smm-row-2 { animation: smmRowCycle 6s ease-in-out infinite 2s; }
+            .smm-row-3 { animation: smmRowCycle 6s ease-in-out infinite 4s; }
+            .smm-dot-1 { animation: smmDotCycle 6s ease-in-out infinite 0s; }
+            .smm-dot-2 { animation: smmDotCycle 6s ease-in-out infinite 2s; }
+            .smm-dot-3 { animation: smmDotCycle 6s ease-in-out infinite 4s; }
+            .smm-badge-1 { animation: smmBadgeCycle 6s ease-in-out infinite 0s; }
+            .smm-badge-2 { animation: smmBadgeCycle 6s ease-in-out infinite 2s; }
+            .smm-badge-3 { animation: smmBadgeCycle 6s ease-in-out infinite 4s; }
+            .smm-title-1 { animation: smmTitleCycle 6s ease-in-out infinite 0s; }
+            .smm-title-2 { animation: smmTitleCycle 6s ease-in-out infinite 2s; }
+            .smm-title-3 { animation: smmTitleCycle 6s ease-in-out infinite 4s; }
+            .smm-conn-1 { animation: smmConnectorPulse 2s ease-in-out infinite 0.4s; }
+            .smm-conn-2 { animation: smmConnectorPulse 2s ease-in-out infinite 1.4s; }
+            @media (prefers-reduced-motion: reduce) {
+              .smm-live-dot, .smm-bar-shimmer,
+              .smm-row-1, .smm-row-2, .smm-row-3,
+              .smm-dot-1, .smm-dot-2, .smm-dot-3,
+              .smm-badge-1, .smm-badge-2, .smm-badge-3,
+              .smm-title-1, .smm-title-2, .smm-title-3,
+              .smm-conn-1, .smm-conn-2 { animation: none; }
+            }
+          `
+        }
       }),
       h("div", {
         style: {
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          padding: "14px 18px",
+          padding: "13px 18px",
           borderBottom: "1px solid rgb(34, 34, 34)",
           backgroundColor: "transparent"
         },
@@ -26961,68 +27055,99 @@ function SocialMediaVisual() {
       h("div", {
         style: {
           flex: 1,
-          padding: "14px 18px 16px 18px",
+          padding: "12px 18px 14px 18px",
           display: "flex",
           flexDirection: "column",
           justifyContent: "center",
-          gap: "12px"
+          gap: "10px"
         },
         children: [
           h("div", {
             style: {
-              display: "grid",
-              gridTemplateColumns: "repeat(3, 1fr)",
-              gap: "8px"
+              display: "flex",
+              flexDirection: "column",
+              gap: "6px"
             },
             children: [
               h("div", {
                 style: {
-                  padding: "9px 10px",
-                  borderRadius: "8px",
-                  border: "1px solid rgba(255,255,255,0.08)",
-                  backgroundColor: "rgba(255,255,255,0.02)"
+                  display: "grid",
+                  gridTemplateColumns: "repeat(3, 1fr)",
+                  gap: "8px"
                 },
                 children: [
-                  _("div", { style: { fontSize: "9px", color: "rgba(255,255,255,0.42)", marginBottom: "3px" }, children: "Monthly Reach" }),
-                  _("div", { style: { fontSize: "13px", fontWeight: "600", color: "#c96ef0" }, children: "48.2K" })
+                  h("div", {
+                    style: {
+                      padding: "8px 10px",
+                      borderRadius: "8px",
+                      border: "1px solid rgba(255,255,255,0.08)",
+                      backgroundColor: "rgba(255,255,255,0.02)"
+                    },
+                    children: [
+                      _("div", { style: { fontSize: "9px", color: "rgba(255,255,255,0.42)", marginBottom: "2px" }, children: "Reach" }),
+                      _("div", { style: { fontSize: "13px", fontWeight: "600", color: "#c96ef0" }, children: "48.2K" })
+                    ]
+                  }),
+                  h("div", {
+                    style: {
+                      padding: "8px 10px",
+                      borderRadius: "8px",
+                      border: "1px solid rgba(255,255,255,0.08)",
+                      backgroundColor: "rgba(255,255,255,0.02)"
+                    },
+                    children: [
+                      _("div", { style: { fontSize: "9px", color: "rgba(255,255,255,0.42)", marginBottom: "2px" }, children: "Engagement" }),
+                      _("div", { style: { fontSize: "13px", fontWeight: "600", color: "rgba(255,255,255,0.92)" }, children: "6.4%" })
+                    ]
+                  }),
+                  h("div", {
+                    style: {
+                      padding: "8px 10px",
+                      borderRadius: "8px",
+                      border: "1px solid rgba(255,255,255,0.08)",
+                      backgroundColor: "rgba(255,255,255,0.02)"
+                    },
+                    children: [
+                      _("div", { style: { fontSize: "9px", color: "rgba(255,255,255,0.42)", marginBottom: "2px" }, children: "Scheduled" }),
+                      _("div", { style: { fontSize: "13px", fontWeight: "600", color: "rgba(255,255,255,0.92)" }, children: "12 posts" })
+                    ]
+                  })
                 ]
               }),
-              h("div", {
+              _("div", {
                 style: {
-                  padding: "9px 10px",
-                  borderRadius: "8px",
-                  border: "1px solid rgba(255,255,255,0.08)",
-                  backgroundColor: "rgba(255,255,255,0.02)"
+                  height: "3px",
+                  width: "100%",
+                  borderRadius: "999px",
+                  backgroundColor: "rgba(255,255,255,0.06)",
+                  overflow: "hidden",
+                  position: "relative"
                 },
-                children: [
-                  _("div", { style: { fontSize: "9px", color: "rgba(255,255,255,0.42)", marginBottom: "3px" }, children: "Engagement" }),
-                  _("div", { style: { fontSize: "13px", fontWeight: "600", color: "rgba(255,255,255,0.92)" }, children: "6.4%" })
-                ]
-              }),
-              h("div", {
-                style: {
-                  padding: "9px 10px",
-                  borderRadius: "8px",
-                  border: "1px solid rgba(255,255,255,0.08)",
-                  backgroundColor: "rgba(255,255,255,0.02)"
-                },
-                children: [
-                  _("div", { style: { fontSize: "9px", color: "rgba(255,255,255,0.42)", marginBottom: "3px" }, children: "Scheduled" }),
-                  _("div", { style: { fontSize: "13px", fontWeight: "600", color: "rgba(255,255,255,0.92)" }, children: "12 posts" })
-                ]
+                children: _("div", {
+                  className: "smm-bar-shimmer",
+                  style: {
+                    position: "absolute",
+                    top: 0,
+                    left: 0,
+                    width: "45%",
+                    height: "100%",
+                    borderRadius: "999px",
+                    background: "linear-gradient(90deg, rgba(189,78,255,0) 0%, rgba(189,78,255,0.85) 50%, rgba(223,122,254,0) 100%)"
+                  }
+                })
               })
             ]
           }),
           h("div", {
-            style: { display: "flex", flexDirection: "column", gap: "8px" },
+            style: { display: "flex", flexDirection: "column", alignItems: "stretch" },
             children: [
               h("div", {
-                className: "smm-active-row",
+                className: "smm-row-1",
                 style: {
-                  padding: "10px 12px",
+                  padding: "9px 12px",
                   borderRadius: "8px",
-                  border: "1px solid rgba(189, 78, 255, 0.42)",
-                  backgroundColor: "rgba(189, 78, 255, 0.05)",
+                  border: "1px solid rgba(189, 78, 255, 0.45)",
+                  backgroundColor: "rgba(189, 78, 255, 0.06)",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "space-between",
@@ -27032,22 +27157,27 @@ function SocialMediaVisual() {
                   h("div", {
                     style: { display: "flex", alignItems: "center", gap: "10px" },
                     children: [
-                      _("div", { style: { width: "8px", height: "8px", borderRadius: "2px", backgroundColor: "rgba(189, 78, 255, 0.9)", boxShadow: "0 0 8px rgba(189, 78, 255, 0.55)" } }),
+                      _("div", { className: "smm-dot-1", style: { width: "8px", height: "8px", borderRadius: "2px", backgroundColor: "rgba(189, 78, 255, 0.9)" } }),
                       h("div", {
-                        style: { display: "flex", flexDirection: "column", gap: "2px" },
+                        style: { display: "flex", flexDirection: "column", gap: "1px" },
                         children: [
-                          _("div", { style: { fontSize: "11px", fontWeight: "600", color: "#c96ef0" }, children: "Instagram Reel" }),
+                          _("div", { className: "smm-title-1", style: { fontSize: "11px", fontWeight: "600", color: "#d896ff" }, children: "Instagram Reel" }),
                           _("div", { style: { fontSize: "9px", color: "rgba(255,255,255,0.42)" }, children: "Product launch teaser" })
                         ]
                       })
                     ]
                   }),
-                  _("div", { style: { fontSize: "9px", fontWeight: "500", color: "#c96ef0", border: "1px solid rgba(189, 78, 255, 0.35)", borderRadius: "4px", padding: "3px 7px", whiteSpace: "nowrap" }, children: "Scheduled" })
+                  _("div", { className: "smm-badge-1", style: { fontSize: "9px", fontWeight: "500", color: "#df7afe", border: "1px solid rgba(189, 78, 255, 0.4)", borderRadius: "4px", padding: "3px 7px", whiteSpace: "nowrap" }, children: "Scheduled" })
                 ]
               }),
+              _("div", {
+                style: { width: "2px", height: "8px", marginLeft: "15px", backgroundColor: "rgba(255,255,255,0.06)", position: "relative" },
+                children: _("div", { className: "smm-conn-1", style: { position: "absolute", top: 0, left: 0, width: "100%", backgroundColor: "#c96ef0" } })
+              }),
               h("div", {
+                className: "smm-row-2",
                 style: {
-                  padding: "10px 12px",
+                  padding: "9px 12px",
                   borderRadius: "8px",
                   border: "1px solid rgba(255,255,255,0.08)",
                   backgroundColor: "rgba(255,255,255,0.02)",
@@ -27060,22 +27190,27 @@ function SocialMediaVisual() {
                   h("div", {
                     style: { display: "flex", alignItems: "center", gap: "10px" },
                     children: [
-                      _("div", { style: { width: "8px", height: "8px", borderRadius: "2px", backgroundColor: "rgba(39, 201, 63, 0.75)" } }),
+                      _("div", { className: "smm-dot-2", style: { width: "8px", height: "8px", borderRadius: "2px", backgroundColor: "rgba(255,255,255,0.22)" } }),
                       h("div", {
-                        style: { display: "flex", flexDirection: "column", gap: "2px" },
+                        style: { display: "flex", flexDirection: "column", gap: "1px" },
                         children: [
-                          _("div", { style: { fontSize: "11px", fontWeight: "600", color: "rgba(255,255,255,0.9)" }, children: "LinkedIn Carousel" }),
+                          _("div", { className: "smm-title-2", style: { fontSize: "11px", fontWeight: "600", color: "rgba(255,255,255,0.9)" }, children: "LinkedIn Carousel" }),
                           _("div", { style: { fontSize: "9px", color: "rgba(255,255,255,0.42)" }, children: "Client growth breakdown" })
                         ]
                       })
                     ]
                   }),
-                  _("div", { style: { fontSize: "9px", fontWeight: "500", color: "rgba(255,255,255,0.55)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "4px", padding: "3px 7px", whiteSpace: "nowrap" }, children: "Published" })
+                  _("div", { className: "smm-badge-2", style: { fontSize: "9px", fontWeight: "500", color: "rgba(255,255,255,0.5)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "4px", padding: "3px 7px", whiteSpace: "nowrap" }, children: "Published" })
                 ]
               }),
+              _("div", {
+                style: { width: "2px", height: "8px", marginLeft: "15px", backgroundColor: "rgba(255,255,255,0.06)", position: "relative" },
+                children: _("div", { className: "smm-conn-2", style: { position: "absolute", top: 0, left: 0, width: "100%", backgroundColor: "#c96ef0" } })
+              }),
               h("div", {
+                className: "smm-row-3",
                 style: {
-                  padding: "10px 12px",
+                  padding: "9px 12px",
                   borderRadius: "8px",
                   border: "1px solid rgba(255,255,255,0.08)",
                   backgroundColor: "rgba(255,255,255,0.02)",
@@ -27088,17 +27223,17 @@ function SocialMediaVisual() {
                   h("div", {
                     style: { display: "flex", alignItems: "center", gap: "10px" },
                     children: [
-                      _("div", { style: { width: "8px", height: "8px", borderRadius: "2px", backgroundColor: "rgba(255,255,255,0.18)" } }),
+                      _("div", { className: "smm-dot-3", style: { width: "8px", height: "8px", borderRadius: "2px", backgroundColor: "rgba(255,255,255,0.22)" } }),
                       h("div", {
-                        style: { display: "flex", flexDirection: "column", gap: "2px" },
+                        style: { display: "flex", flexDirection: "column", gap: "1px" },
                         children: [
-                          _("div", { style: { fontSize: "11px", fontWeight: "600", color: "rgba(255,255,255,0.9)" }, children: "X Thread" }),
+                          _("div", { className: "smm-title-3", style: { fontSize: "11px", fontWeight: "600", color: "rgba(255,255,255,0.9)" }, children: "X Thread" }),
                           _("div", { style: { fontSize: "9px", color: "rgba(255,255,255,0.42)" }, children: "Weekly industry insights" })
                         ]
                       })
                     ]
                   }),
-                  _("div", { style: { fontSize: "9px", fontWeight: "500", color: "rgba(255,255,255,0.45)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "4px", padding: "3px 7px", whiteSpace: "nowrap" }, children: "In Review" })
+                  _("div", { className: "smm-badge-3", style: { fontSize: "9px", fontWeight: "500", color: "rgba(255,255,255,0.5)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "4px", padding: "3px 7px", whiteSpace: "nowrap" }, children: "In Review" })
                 ]
               })
             ]
@@ -27108,6 +27243,5 @@ function SocialMediaVisual() {
     ]
   });
 }
-
 export { I_ as __FramerMetadata__, F_ as default };
 //# sourceMappingURL=xELU-v25.mjs.map
