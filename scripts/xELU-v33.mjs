@@ -24540,6 +24540,154 @@ e(() => {
                                 }),
                               ],
                             }),
+                            h(`div`, {
+                              className: `framer-14h9lcj`,
+                              "data-framer-name": `Social Media Marketing`,
+                              id: `social-media-marketing`,
+                              children: [
+                                _(`div`, {
+                                  className: `framer-kb0vk6`,
+                                  "data-framer-name": `graphics`,
+                                  children: _(P, {
+                                    breakpoint: v,
+                                    overrides: {
+                                      NiVYTkqBV: {
+                                        height: 330,
+                                        width: `max(min(${s?.width || `100vw`} - 80px, 1000px) * 0.45 - 40px, 1px)`,
+                                      },
+                                      pUYyAlNF0: {
+                                        height: 280,
+                                        width: `max(min(${s?.width || `100vw`} - 48px, 1000px) - 20px, 1px)`,
+                                      },
+                                    },
+                                    children: _(R, {
+                                      height: 300,
+                                      width: `max(min(${s?.width || `100vw`} - 80px, 1000px) * 0.45 - 100px, 1px)`,
+                                      children: _(F, {
+                                        className: `framer-zaqw1v-container`,
+                                        nodeId: `SocialMediaVisId`,
+                                        scopeId: `augiA20Il`,
+                                        children: _(SocialMediaVisual, {}),
+                                      }),
+                                    }),
+                                  }),
+                                }),
+                                h(`div`, {
+                                  className: `framer-bod9ft`,
+                                  "data-framer-name": `Social Media Content`,
+                                  children: [
+                                    _(R, {
+                                      height: 33,
+                                      children: _(F, {
+                                        className: `framer-phtgm5-container`,
+                                        nodeId: `SocialMediaBadgeId`,
+                                        scopeId: `augiA20Il`,
+                                        children: _(V, {
+                                          b5FKc3lDF: `Social Media Marketing`,
+                                          height: `100%`,
+                                          id: `SocialMediaBadgeId`,
+                                          layoutId: `SocialMediaBadgeId`,
+                                          P7WHWvput: `var(--token-b2fb23d9-6070-4f2d-b3d0-2fe68c4f2aab, rgba(13, 13, 13, 0.8))`,
+                                          width: `100%`,
+                                          YKQkMRbk7: !1,
+                                        }),
+                                      }),
+                                    }),
+                                    h(`div`, {
+                                      className: `framer-13iykau`,
+                                      "data-framer-name": `Text`,
+                                      children: [
+                                        _(j, {
+                                          __fromCanvasComponent: !0,
+                                          children: _(u, {
+                                            children: _(`h3`, {
+                                              className: `framer-styles-preset-gb7odv`,
+                                              "data-styles-preset": `fkWhWxW4E`,
+                                              children: `Grow Your Brand Online`,
+                                            }),
+                                          }),
+                                          className: `framer-unb9l8`,
+                                          fonts: [`Inter`],
+                                          verticalAlignment: `top`,
+                                          withExternalLayout: !0,
+                                        }),
+                                        _(j, {
+                                          __fromCanvasComponent: !0,
+                                          children: _(u, {
+                                            children: _(`p`, {
+                                              className: `framer-styles-preset-16w1u5n`,
+                                              "data-styles-preset": `csUbUKGQ_`,
+                                              children: `We manage your company's social presence end-to-end, from content creation and daily posting to audience engagement and growth strategy that turns followers into customers.`,
+                                            }),
+                                          }),
+                                          className: `framer-1uaigos`,
+                                          fonts: [`Inter`],
+                                          verticalAlignment: `top`,
+                                          withExternalLayout: !0,
+                                        }),
+                                      ],
+                                    }),
+                                    h(`div`, {
+                                      className: `framer-vtk1at`,
+                                      "data-framer-name": `Highlights`,
+                                      children: [
+                                        _(R, {
+                                          height: 33,
+                                          children: _(F, {
+                                            className: `framer-76rgps-container`,
+                                            nodeId: `SocialMediaTag1Id`,
+                                            scopeId: `augiA20Il`,
+                                            children: _(V, {
+                                              b5FKc3lDF: `Content Strategy`,
+                                              height: `100%`,
+                                              id: `SocialMediaTag1Id`,
+                                              layoutId: `SocialMediaTag1Id`,
+                                              P7WHWvput: `rgb(13, 13, 13)`,
+                                              width: `100%`,
+                                              YKQkMRbk7: !1,
+                                            }),
+                                          }),
+                                        }),
+                                        _(R, {
+                                          height: 33,
+                                          children: _(F, {
+                                            className: `framer-1etqcbk-container`,
+                                            nodeId: `SocialMediaTag2Id`,
+                                            scopeId: `augiA20Il`,
+                                            children: _(V, {
+                                              b5FKc3lDF: `Account Management`,
+                                              height: `100%`,
+                                              id: `SocialMediaTag2Id`,
+                                              layoutId: `SocialMediaTag2Id`,
+                                              P7WHWvput: `rgb(13, 13, 13)`,
+                                              width: `100%`,
+                                              YKQkMRbk7: !1,
+                                            }),
+                                          }),
+                                        }),
+                                        _(R, {
+                                          height: 33,
+                                          children: _(F, {
+                                            className: `framer-1kt4dqt-container`,
+                                            nodeId: `SocialMediaTag3Id`,
+                                            scopeId: `augiA20Il`,
+                                            children: _(V, {
+                                              b5FKc3lDF: `Paid Social & Growth`,
+                                              height: `100%`,
+                                              id: `SocialMediaTag3Id`,
+                                              layoutId: `SocialMediaTag3Id`,
+                                              P7WHWvput: `rgb(13, 13, 13)`,
+                                              width: `100%`,
+                                              YKQkMRbk7: !1,
+                                            }),
+                                          }),
+                                        }),
+                                      ],
+                                    }),
+                                  ],
+                                }),
+                              ],
+                            }),
                           ],
                         }),
                       ],
@@ -26748,5 +26896,218 @@ e(() => {
       },
     }));
 })();
+
+function SocialMediaVisual() {
+  return h("div", {
+    className: "framer-smm-minimal",
+    style: {
+      display: "flex",
+      flexDirection: "column",
+      width: "100%",
+      height: "100%",
+      backgroundColor: "#050505",
+      border: "1px solid rgb(34, 34, 34)",
+      borderRadius: "12px",
+      overflow: "hidden",
+      fontFamily: "'Inter', sans-serif",
+      color: "white",
+      padding: "0",
+      boxSizing: "border-box"
+    },
+    children: [
+      _("style", {
+        children: `
+          @keyframes smmPulseDot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(0.85); }
+          }
+          @keyframes smmActiveGlow {
+            0%, 100% { border-color: rgba(189, 78, 255, 0.45); background-color: rgba(189, 78, 255, 0.06); }
+            50% { border-color: rgba(189, 78, 255, 0.22); background-color: rgba(189, 78, 255, 0.03); }
+          }
+          .smm-live-dot { animation: smmPulseDot 2s ease-in-out infinite; }
+          .smm-active-row { animation: smmActiveGlow 3s ease-in-out infinite; }
+          @media (prefers-reduced-motion: reduce) {
+            .smm-live-dot, .smm-active-row { animation: none; }
+          }
+        `
+      }),
+      h("div", {
+        style: {
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          padding: "14px 18px",
+          borderBottom: "1px solid rgb(34, 34, 34)",
+          backgroundColor: "transparent"
+        },
+        children: [
+          h("div", {
+            style: { display: "flex", gap: "10px", alignItems: "center" },
+            children: [
+              _("div", { style: { width: "14px", height: "14px", borderRadius: "4px", backgroundColor: "rgba(189, 78, 255, 0.45)" } }),
+              _("div", { style: { fontSize: "12px", fontWeight: "600", color: "rgba(255,255,255,0.92)", letterSpacing: "0.3px" }, children: "Campaign Hub" })
+            ]
+          }),
+          h("div", {
+            style: { display: "flex", gap: "7px", alignItems: "center" },
+            children: [
+              _("div", { className: "smm-live-dot", style: { width: "6px", height: "6px", borderRadius: "50%", backgroundColor: "#27c93f", boxShadow: "0 0 6px #27c93f" } }),
+              _("div", { style: { fontSize: "10px", color: "rgba(255,255,255,0.5)" }, children: "Live" })
+            ]
+          })
+        ]
+      }),
+      h("div", {
+        style: {
+          flex: 1,
+          padding: "14px 18px 16px 18px",
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "center",
+          gap: "12px"
+        },
+        children: [
+          h("div", {
+            style: {
+              display: "grid",
+              gridTemplateColumns: "repeat(3, 1fr)",
+              gap: "8px"
+            },
+            children: [
+              h("div", {
+                style: {
+                  padding: "9px 10px",
+                  borderRadius: "8px",
+                  border: "1px solid rgba(255,255,255,0.08)",
+                  backgroundColor: "rgba(255,255,255,0.02)"
+                },
+                children: [
+                  _("div", { style: { fontSize: "9px", color: "rgba(255,255,255,0.42)", marginBottom: "3px" }, children: "Monthly Reach" }),
+                  _("div", { style: { fontSize: "13px", fontWeight: "600", color: "#c96ef0" }, children: "48.2K" })
+                ]
+              }),
+              h("div", {
+                style: {
+                  padding: "9px 10px",
+                  borderRadius: "8px",
+                  border: "1px solid rgba(255,255,255,0.08)",
+                  backgroundColor: "rgba(255,255,255,0.02)"
+                },
+                children: [
+                  _("div", { style: { fontSize: "9px", color: "rgba(255,255,255,0.42)", marginBottom: "3px" }, children: "Engagement" }),
+                  _("div", { style: { fontSize: "13px", fontWeight: "600", color: "rgba(255,255,255,0.92)" }, children: "6.4%" })
+                ]
+              }),
+              h("div", {
+                style: {
+                  padding: "9px 10px",
+                  borderRadius: "8px",
+                  border: "1px solid rgba(255,255,255,0.08)",
+                  backgroundColor: "rgba(255,255,255,0.02)"
+                },
+                children: [
+                  _("div", { style: { fontSize: "9px", color: "rgba(255,255,255,0.42)", marginBottom: "3px" }, children: "Scheduled" }),
+                  _("div", { style: { fontSize: "13px", fontWeight: "600", color: "rgba(255,255,255,0.92)" }, children: "12 posts" })
+                ]
+              })
+            ]
+          }),
+          h("div", {
+            style: { display: "flex", flexDirection: "column", gap: "8px" },
+            children: [
+              h("div", {
+                className: "smm-active-row",
+                style: {
+                  padding: "10px 12px",
+                  borderRadius: "8px",
+                  border: "1px solid rgba(189, 78, 255, 0.42)",
+                  backgroundColor: "rgba(189, 78, 255, 0.05)",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  gap: "10px"
+                },
+                children: [
+                  h("div", {
+                    style: { display: "flex", alignItems: "center", gap: "10px" },
+                    children: [
+                      _("div", { style: { width: "8px", height: "8px", borderRadius: "2px", backgroundColor: "rgba(189, 78, 255, 0.9)", boxShadow: "0 0 8px rgba(189, 78, 255, 0.55)" } }),
+                      h("div", {
+                        style: { display: "flex", flexDirection: "column", gap: "2px" },
+                        children: [
+                          _("div", { style: { fontSize: "11px", fontWeight: "600", color: "#c96ef0" }, children: "Instagram Reel" }),
+                          _("div", { style: { fontSize: "9px", color: "rgba(255,255,255,0.42)" }, children: "Product launch teaser" })
+                        ]
+                      })
+                    ]
+                  }),
+                  _("div", { style: { fontSize: "9px", fontWeight: "500", color: "#c96ef0", border: "1px solid rgba(189, 78, 255, 0.35)", borderRadius: "4px", padding: "3px 7px", whiteSpace: "nowrap" }, children: "Scheduled" })
+                ]
+              }),
+              h("div", {
+                style: {
+                  padding: "10px 12px",
+                  borderRadius: "8px",
+                  border: "1px solid rgba(255,255,255,0.08)",
+                  backgroundColor: "rgba(255,255,255,0.02)",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  gap: "10px"
+                },
+                children: [
+                  h("div", {
+                    style: { display: "flex", alignItems: "center", gap: "10px" },
+                    children: [
+                      _("div", { style: { width: "8px", height: "8px", borderRadius: "2px", backgroundColor: "rgba(39, 201, 63, 0.75)" } }),
+                      h("div", {
+                        style: { display: "flex", flexDirection: "column", gap: "2px" },
+                        children: [
+                          _("div", { style: { fontSize: "11px", fontWeight: "600", color: "rgba(255,255,255,0.9)" }, children: "LinkedIn Carousel" }),
+                          _("div", { style: { fontSize: "9px", color: "rgba(255,255,255,0.42)" }, children: "Client growth breakdown" })
+                        ]
+                      })
+                    ]
+                  }),
+                  _("div", { style: { fontSize: "9px", fontWeight: "500", color: "rgba(255,255,255,0.55)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "4px", padding: "3px 7px", whiteSpace: "nowrap" }, children: "Published" })
+                ]
+              }),
+              h("div", {
+                style: {
+                  padding: "10px 12px",
+                  borderRadius: "8px",
+                  border: "1px solid rgba(255,255,255,0.08)",
+                  backgroundColor: "rgba(255,255,255,0.02)",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  gap: "10px"
+                },
+                children: [
+                  h("div", {
+                    style: { display: "flex", alignItems: "center", gap: "10px" },
+                    children: [
+                      _("div", { style: { width: "8px", height: "8px", borderRadius: "2px", backgroundColor: "rgba(255,255,255,0.18)" } }),
+                      h("div", {
+                        style: { display: "flex", flexDirection: "column", gap: "2px" },
+                        children: [
+                          _("div", { style: { fontSize: "11px", fontWeight: "600", color: "rgba(255,255,255,0.9)" }, children: "X Thread" }),
+                          _("div", { style: { fontSize: "9px", color: "rgba(255,255,255,0.42)" }, children: "Weekly industry insights" })
+                        ]
+                      })
+                    ]
+                  }),
+                  _("div", { style: { fontSize: "9px", fontWeight: "500", color: "rgba(255,255,255,0.45)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "4px", padding: "3px 7px", whiteSpace: "nowrap" }, children: "In Review" })
+                ]
+              })
+            ]
+          })
+        ]
+      })
+    ]
+  });
+}
+
 export { I_ as __FramerMetadata__, F_ as default };
 //# sourceMappingURL=xELU-v25.mjs.map
