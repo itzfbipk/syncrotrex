@@ -21,55 +21,51 @@
     const existing = document.getElementById('syncrotrex-success-modal');
     if (existing) existing.remove();
     const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-    const overlay = document.createElement('div');
-    overlay.id = 'syncrotrex-success-modal';
-    overlay.setAttribute('role', 'dialog');
-    overlay.setAttribute('aria-modal', 'true');
-    overlay.setAttribute('aria-labelledby', 'syncrotrex-success-title');
-    overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:999999;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;transition:opacity 0.2s ease;';
 
-    const boxBg = isLight ? '#ffffff' : '#0f0f12';
-    const boxBorder = isLight ? '#e3ddea' : 'rgba(255,255,255,0.12)';
-    const boxShadow = isLight ? '0 24px 60px rgba(48,28,80,0.18)' : '0 24px 60px rgba(0,0,0,0.85),0 0 35px rgba(129,74,200,0.28)';
+    const toast = document.createElement('div');
+    toast.id = 'syncrotrex-success-modal';
+    toast.setAttribute('role', 'status');
+    toast.setAttribute('aria-live', 'polite');
+
+    const bg = isLight ? '#ffffff' : '#0d0d0f';
+    const border = isLight ? '#e3ddea' : 'rgb(34, 34, 34)';
     const titleColor = isLight ? '#211a2b' : '#ffffff';
-    const subColor = isLight ? '#63596e' : 'rgba(255,255,255,0.68)';
-    const closeColor = isLight ? '#63596e' : 'rgba(255,255,255,0.5)';
+    const subColor = isLight ? '#63596e' : 'rgba(255,255,255,0.6)';
+    const closeColor = isLight ? '#63596e' : 'rgba(255,255,255,0.45)';
 
-    const title = kind === 'contact' ? 'Message Sent' : 'You are Subscribed';
+    toast.style.cssText =
+      'position:fixed;right:24px;bottom:80px;z-index:999999;max-width:340px;width:calc(100vw - 48px);' +
+      'background:' + bg + ';border:1px solid ' + border + ';border-left:3px solid rgb(129,74,200);' +
+      'border-radius:8px;padding:14px 16px;font-family:\'Figtree\',sans-serif;' +
+      'box-shadow:0 8px 24px rgba(0,0,0,0.35);display:flex;align-items:flex-start;justify-content:space-between;gap:12px;' +
+      'opacity:0;transform:translateY(8px);transition:opacity 0.18s ease,transform 0.18s ease;';
+
+    const title = kind === 'contact' ? 'Message sent' : 'Subscribed';
     const desc = kind === 'contact'
-      ? 'Thanks for reaching out. Our team has received your inquiry and will reply within 24 hours.'
-      : 'Thanks for subscribing to Syncrotrex updates. We will keep you posted.';
+      ? 'We received your inquiry and will reply within 24 hours.'
+      : 'You are on the list for Syncrotrex updates.';
 
-    overlay.innerHTML =
-      '<div id="syncrotrex-success-box" style="background:' + boxBg + ';border:1px solid ' + boxBorder + ';border-radius:14px;box-shadow:' + boxShadow + ';width:100%;max-width:420px;padding:30px 28px 26px;position:relative;font-family:\'Figtree\',sans-serif;color:' + titleColor + ';text-align:center;transform:scale(0.95);transition:transform 0.2s ease;">' +
-        '<button id="syncrotrex-success-close" aria-label="Close" style="position:absolute;top:16px;right:16px;background:transparent;border:none;color:' + closeColor + ';font-size:18px;cursor:pointer;line-height:1;padding:4px 8px;border-radius:6px;">&#10005;</button>' +
-        '<div style="width:52px;height:52px;margin:0 auto 18px;border-radius:50%;background:rgba(129,74,200,0.16);border:1px solid rgba(189,78,255,0.4);display:flex;align-items:center;justify-content:center;color:#c96ef0;">' +
-          '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>' +
-        '</div>' +
-        '<h3 id="syncrotrex-success-title" style="margin:0 0 8px;font-size:22px;font-weight:700;letter-spacing:-0.02em;color:' + titleColor + ';">' + title + '</h3>' +
-        '<p style="margin:0 0 22px;font-size:14px;line-height:1.55;color:' + subColor + ';">' + desc + '</p>' +
-        '<button id="syncrotrex-success-done" style="width:100%;background:rgb(129,74,200);color:#ffffff;border:1px solid rgba(255,255,255,0.15);border-radius:8px;padding:12px 20px;font-size:14px;font-weight:600;font-family:\'Figtree\',sans-serif;cursor:pointer;box-shadow:0 4px 16px rgba(129,74,200,0.35);">Done</button>' +
-      '</div>';
+    toast.innerHTML =
+      '<div style="min-width:0;">' +
+        '<div style="font-size:14px;font-weight:600;color:' + titleColor + ';line-height:1.3;margin-bottom:3px;">' + title + '</div>' +
+        '<div style="font-size:13px;color:' + subColor + ';line-height:1.4;">' + desc + '</div>' +
+      '</div>' +
+      '<button id="syncrotrex-success-close" aria-label="Dismiss" style="background:transparent;border:none;color:' + closeColor + ';font-size:16px;line-height:1;padding:2px 4px;cursor:pointer;flex-shrink:0;">&#10005;</button>';
 
-    document.body.appendChild(overlay);
+    document.body.appendChild(toast);
     requestAnimationFrame(() => {
-      overlay.style.opacity = '1';
-      const box = document.getElementById('syncrotrex-success-box');
-      if (box) box.style.transform = 'scale(1)';
+      toast.style.opacity = '1';
+      toast.style.transform = 'translateY(0)';
     });
 
+    let timer = setTimeout(close, 5000);
     function close() {
-      overlay.style.opacity = '0';
-      const box = document.getElementById('syncrotrex-success-box');
-      if (box) box.style.transform = 'scale(0.95)';
-      setTimeout(() => overlay.remove(), 200);
-      document.removeEventListener('keydown', onKey);
+      clearTimeout(timer);
+      toast.style.opacity = '0';
+      toast.style.transform = 'translateY(8px)';
+      setTimeout(() => toast.remove(), 180);
     }
-    function onKey(e) { if (e.key === 'Escape') close(); }
-    document.addEventListener('keydown', onKey);
-    overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
     document.getElementById('syncrotrex-success-close').addEventListener('click', close);
-    document.getElementById('syncrotrex-success-done').addEventListener('click', close);
   }
 
   function status(form, message, error) {
