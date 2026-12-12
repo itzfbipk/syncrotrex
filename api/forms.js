@@ -59,20 +59,25 @@ async function sendDiscord(webhookUrl, kind, fields) {
   }
   const embed = kind === 'contact'
     ? {
-        title: 'New Contact Inquiry',
+        title: '🚀 New Website Lead!',
+        description: 'A potential client just submitted the contact form.',
         color: 0x814ac8,
         fields: [
-          { name: 'Name', value: `${fields['First Name']} ${fields['Last Name']}`, inline: true },
-          { name: 'Email', value: fields.Email, inline: true },
-          { name: 'Phone', value: fields.Phone, inline: true },
-          { name: 'Message', value: fields.Message.slice(0, 1024) },
+          { name: '👤 First Name', value: fields['First Name'], inline: false },
+          { name: '👤 Last Name', value: fields['Last Name'], inline: false },
+          { name: '✉️ Email Address', value: fields.Email, inline: false },
+          { name: '📞 Phone Number', value: fields.Phone, inline: false },
+          { name: '💬 Message', value: fields.Message.slice(0, 1024), inline: false },
         ],
+        footer: { text: 'Syncrotrex Agency Form' },
         timestamp: new Date().toISOString(),
       }
     : {
-        title: 'New Newsletter Signup',
+        title: '📬 New Newsletter Subscriber!',
+        description: 'Someone just subscribed to the Syncrotrex newsletter.',
         color: 0x814ac8,
-        fields: [{ name: 'Email', value: fields.email, inline: true }],
+        fields: [{ name: '✉️ Email Address', value: fields.email, inline: false }],
+        footer: { text: 'Syncrotrex Newsletter' },
         timestamp: new Date().toISOString(),
       };
   const res = await fetch(webhookUrl, {
