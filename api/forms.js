@@ -53,6 +53,38 @@ function text(value, min, max) {
   return clean.length >= min && clean.length <= max && !/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(clean) ? clean : null;
 }
 
+async function sendDiscord(webhookUrl, kind, fields) {
+  if (!webhookUrl || !/^https:\/\/(?:canary\.|ptb\.)?discord\.com\/api\/webhooks\/\d+\/[\w-]+$/i.test(webhookUrl)) {
+    return false;
+  }
+  const embed = kind === 'contact'
+    ? {
+        title: 'New Contact Inquiry',
+        color: 0x814ac8,
+        fields: [
+          { name: 'Name', value: `${fields['First Name']} ${fields['Last Name']}`, inline: true },
+          { name: 'Email', value: fields.Email, inline: true },
+          { name: 'Phone', value: fields.Phone, inline: true },
+          { name: 'Message', value: fields.Message.slice(0, 1024) },
+        ],
+        timestamp: new Date().toISOString(),
+      }
+    : {
+        title: 'New Newsletter Signup',
+        color: 0x814ac8,
+        fields: [{ name: 'Email', value: fields.email, inline: true }],
+        timestamp: new Date().toISOString(),
+      };
+  const res = await fetch(webhookUrl, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ embeds: [embed] }),
+    signal: AbortSignal.timeout(10000),
+    redirect: 'error',
+  });
+  return res.ok;
+}
+
 async function postJSON(url, payload) {
   return fetch(url, {
     method: 'POST',
@@ -113,12 +145,13 @@ module.exports = async function handler(req, res) {
       _subject: 'New Syncrotrex website inquiry', _replyto: email, _template: 'table', _captcha: 'false',
       _url: 'https://www.syncrotrex.com/contact/' };
   } else {
-    // A newsletter must use an actual list provider, not the contact inbox.
+    // A newsletter can use Formspark or server-side Discord webhook.
     const id = process.env.NEWSLETTER_FORMSPARK_ID;
-    if (!id || !/^[A-Za-z0-9_-]{1,100}$/.test(id)) {
+    const hasDiscord = Boolean(process.env.DISCORD_WEBHOOK_URL);
+    if ((!id || !/^[A-Za-z0-9_-]{1,100}$/.test(id)) && !hasDiscord) {
       return reply(res, 503, { ok: false, error: 'Newsletter signup is temporarily unavailable. Please try again later.' });
     }
-    endpoint = 'https://submit-form.com/' + id;
+    endpoint = id && /^[A-Za-z0-9_-]{1,100}$/.test(id) ? ('https://submit-form.com/' + id) : null;
     payload = { email };
   }
 
@@ -136,18 +169,31 @@ module.exports = async function handler(req, res) {
   submissions.set(key, { fingerprint, done: false, until: now + WINDOW });
   let deliveryCode = 'PROVIDER_UNREACHABLE', providerStatus;
   try {
-    const response = await postJSON(endpoint, payload);
-    providerStatus = response.status;
-    deliveryCode = response.ok ? 'PROVIDER_INVALID_RESPONSE' : 'PROVIDER_HTTP_ERROR';
-    const result = await response.json();
-    const accepted = data.kind === 'contact'
-      ? result && (result.success === true || result.success === 'true')
-      : result && result.email === email && !result.error;
-    if (!response.ok || !accepted) {
-      const message = typeof result?.message === 'string' ? result.message : '';
-      deliveryCode = /activat|confirm your (?:form|email)/i.test(message) ? 'PROVIDER_ACTIVATION_REQUIRED'
-        : /web server|HTML files/i.test(message) ? 'PROVIDER_ORIGIN_REQUIRED'
-        : /captcha/i.test(message) ? 'PROVIDER_CAPTCHA_REQUIRED' : 'PROVIDER_REJECTED';
+    let discordOk = false;
+    const discordUrl = (process.env.DISCORD_WEBHOOK_URL || '').trim();
+    if (discordUrl) {
+      try { discordOk = await sendDiscord(discordUrl, data.kind, payload); } catch {}
+    }
+
+    let providerOk = false;
+    if (endpoint) {
+      const response = await postJSON(endpoint, payload);
+      providerStatus = response.status;
+      deliveryCode = response.ok ? 'PROVIDER_INVALID_RESPONSE' : 'PROVIDER_HTTP_ERROR';
+      const result = await response.json().catch(() => null);
+      const accepted = data.kind === 'contact'
+        ? result && (result.success === true || result.success === 'true')
+        : result && result.email === email && !result.error;
+      providerOk = Boolean(response.ok && accepted);
+      if (!providerOk && !discordOk) {
+        const message = typeof result?.message === 'string' ? result.message : '';
+        deliveryCode = /activat|confirm your (?:form|email)/i.test(message) ? 'PROVIDER_ACTIVATION_REQUIRED'
+          : /web server|HTML files/i.test(message) ? 'PROVIDER_ORIGIN_REQUIRED'
+          : /captcha/i.test(message) ? 'PROVIDER_CAPTCHA_REQUIRED' : 'PROVIDER_REJECTED';
+      }
+    }
+
+    if (!discordOk && !providerOk) {
       throw new Error('delivery');
     }
     submissions.set(key, { fingerprint, done: true, until: Date.now() + WINDOW });
