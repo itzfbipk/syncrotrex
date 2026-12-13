@@ -1,6 +1,6 @@
 /* Dark is the original design. Only explicit light mode changes its palette. */
 html { color-scheme: dark; }
-html[data-theme="light"] { color-scheme: light; background: #faf9fc; }
+html[data-theme="light"] { color-scheme: only light; background: #ffffff; }
 
 #syncrotrex-theme-toggle {
   position: fixed;
@@ -103,12 +103,15 @@ html[data-theme="light"] :is(input,textarea):focus-visible { outline-color: #c59
 html[data-theme="light"] [data-framer-name="Particles holder"] { opacity: .6 !important; mix-blend-mode: multiply; }
 html[data-theme="light"] [data-framer-name="Particles holder"] canvas { filter: invert(1) contrast(1.45); }
 /* Hide dark-backed Framer vortex in light mode and render a pure golden swirl on white */
+html[data-theme="light"] [data-framer-name="Hero section"] [style*="conic-gradient"],
 html[data-theme="light"] [data-framer-name="Hero"] [style*="conic-gradient"] {
   opacity: 0 !important;
 }
+html[data-theme="light"] [data-framer-name="Hero section"],
 html[data-theme="light"] [data-framer-name="Hero"] {
   position: relative;
 }
+html[data-theme="light"] [data-framer-name="Hero section"]::before,
 html[data-theme="light"] [data-framer-name="Hero"]::before {
   content: "";
   position: absolute;
@@ -118,7 +121,7 @@ html[data-theme="light"] [data-framer-name="Hero"]::before {
   height: min(460px, 78vw);
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  background: conic-gradient(from 0deg, transparent 0deg, rgba(197, 148, 26, 0.32) 80deg, rgba(212, 175, 55, 0.55) 150deg, transparent 240deg);
+  background: conic-gradient(from 0deg, transparent 0deg, rgba(197, 148, 26, 0.34) 80deg, rgba(212, 175, 55, 0.58) 150deg, transparent 240deg);
   filter: blur(34px);
   pointer-events: none;
   z-index: 0;
@@ -129,6 +132,7 @@ html[data-theme="light"] [data-framer-name="Hero"]::before {
   to { transform: translate(-50%, -50%) rotate(360deg); }
 }
 @media (prefers-reduced-motion: reduce) {
+  html[data-theme="light"] [data-framer-name="Hero section"]::before,
   html[data-theme="light"] [data-framer-name="Hero"]::before { animation: none; }
 }
 html[data-theme="light"] [data-theme-surface="soft"] { background-color: #f7f3e8 !important; box-shadow: 0 1px 4px #3d2c050d !important; border-color: #d8ceb8 !important; }
