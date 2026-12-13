@@ -96,12 +96,63 @@ html[data-theme="light"] :is(input:not([type="submit"]),textarea,select) {
 }
 html[data-theme="light"] :is(input,textarea)::placeholder { color: #6e6875 !important; opacity: 1; }
 html[data-theme="light"] :is(input,textarea):focus-visible { outline-color: #c5941a; }
-html[data-theme="light"] [data-framer-name="Particles holder"] { opacity: .2 !important; mix-blend-mode: multiply; }
-html[data-theme="light"] [data-framer-name="Particles holder"] canvas { filter: invert(1) sepia(0.45) saturate(1.4); }
-html[data-theme="light"] [data-theme-surface="soft"] { background-color: #f7f3e8 !important; box-shadow: 0 1px 4px #3d2c050d !important; }
-html[data-theme="light"] [data-theme-ink="true"] { color: #524e58 !important; }
+html[data-theme="light"] [data-framer-name="Particles holder"] { opacity: .6 !important; mix-blend-mode: multiply; }
+html[data-theme="light"] [data-framer-name="Particles holder"] canvas { filter: invert(1) contrast(1.45); }
+/* Shift hero black-hole/vortex purple glow to gold in light mode */
+html[data-theme="light"] [data-framer-name="Hero"] [style*="radial-gradient"],
+html[data-theme="light"] [data-framer-name="Hero"] [style*="conic-gradient"],
+html[data-theme="light"] [data-framer-name="Hero"] [style*="blur("],
+html[data-theme="light"] [data-framer-name="Background"] [style*="gradient"] {
+  filter: hue-rotate(155deg) saturate(1.55) brightness(1.08);
+  opacity: .85 !important;
+}
+html[data-theme="light"] [data-theme-surface="soft"] { background-color: #f7f3e8 !important; box-shadow: 0 1px 4px #3d2c050d !important; border-color: #d8ceb8 !important; }
+html[data-theme="light"] [data-theme-ink="true"] { color: #36323d !important; }
 html[data-theme="light"] [data-theme-bright="true"] { color: #9a6d04 !important; }
-html[data-theme="light"] [data-border] { --border-color: #e6dfd0 !important; }
+html[data-theme="light"] [data-border] { --border-color: #d8ceb8 !important; }
+
+/* Shift brand logo from purple to gold in light mode */
+html[data-theme="light"] :is(nav, footer) img[src*="logo" i],
+html[data-theme="light"] :is(nav, footer) [data-framer-name*="Logo" i] :is(img, svg),
+html[data-theme="light"] [data-framer-name="Logo"] :is(img, svg) {
+  filter: hue-rotate(155deg) saturate(1.45) brightness(1.05);
+}
+
+/* Boost contrast and shift purple accents to gold inside service visual cards */
+html[data-theme="light"] [data-framer-name="graphics"] > div {
+  filter: hue-rotate(155deg) saturate(1.35) contrast(1.18);
+}
+html[data-theme="light"] [data-framer-name="graphics"]:has(.framer-smm-minimal) > div {
+  filter: none;
+}
+html[data-theme="light"] .framer-smm-minimal {
+  background-color: #ffffff !important;
+  border-color: #d8ceb8 !important;
+  color: #121114 !important;
+}
+html[data-theme="light"] .framer-smm-minimal * {
+  border-color: #e4dac2 !important;
+}
+html[data-theme="light"] .framer-smm-minimal .smm-title-1,
+html[data-theme="light"] .framer-smm-minimal .smm-title-2,
+html[data-theme="light"] .framer-smm-minimal .smm-title-3,
+html[data-theme="light"] .framer-smm-minimal .smm-badge-1,
+html[data-theme="light"] .framer-smm-minimal .smm-badge-2,
+html[data-theme="light"] .framer-smm-minimal .smm-badge-3 {
+  color: #2b2730 !important;
+}
+html[data-theme="light"] .framer-smm-minimal .smm-row-1,
+html[data-theme="light"] .framer-smm-minimal .smm-row-2,
+html[data-theme="light"] .framer-smm-minimal .smm-row-3 {
+  background-color: #faf7ef !important;
+  border-color: #d8ceb8 !important;
+}
+html[data-theme="light"] .framer-smm-minimal .smm-dot-1,
+html[data-theme="light"] .framer-smm-minimal .smm-dot-2,
+html[data-theme="light"] .framer-smm-minimal .smm-dot-3,
+html[data-theme="light"] .framer-smm-minimal .smm-bar-shimmer {
+  background-color: #c5941a !important;
+}
 html[data-theme="light"] [style*="background"][style*="--token-a888adc2"] [data-framer-component-type="SVG"],
 html[data-theme="light"] [style*="background"][style*="129, 74, 200"] [data-framer-component-type="SVG"] { fill: #fff !important; color: #fff !important; }
 html[data-theme="light"] :is([style*="background"][style*="--token-a888adc2"],[style*="background"][style*="129, 74, 200"]) svg[stroke]:not([stroke="none"]),
