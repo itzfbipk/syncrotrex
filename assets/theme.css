@@ -98,13 +98,10 @@ html[data-theme="light"] :is(input,textarea)::placeholder { color: #6e6875 !impo
 html[data-theme="light"] :is(input,textarea):focus-visible { outline-color: #c5941a; }
 html[data-theme="light"] [data-framer-name="Particles holder"] { opacity: .6 !important; mix-blend-mode: multiply; }
 html[data-theme="light"] [data-framer-name="Particles holder"] canvas { filter: invert(1) contrast(1.45); }
-/* Shift hero black-hole/vortex purple glow to gold in light mode */
-html[data-theme="light"] [data-framer-name="Hero"] [style*="radial-gradient"],
-html[data-theme="light"] [data-framer-name="Hero"] [style*="conic-gradient"],
-html[data-theme="light"] [data-framer-name="Hero"] [style*="blur("],
-html[data-theme="light"] [data-framer-name="Background"] [style*="gradient"] {
-  filter: hue-rotate(155deg) saturate(1.55) brightness(1.08);
-  opacity: .85 !important;
+/* Shift hero black-hole/vortex purple glow to gold while keeping background pure white */
+html[data-theme="light"] [data-framer-name="Hero"] [style*="conic-gradient"] {
+  filter: invert(1) hue-rotate(195deg) saturate(1.7);
+  mix-blend-mode: multiply;
 }
 html[data-theme="light"] [data-theme-surface="soft"] { background-color: #f7f3e8 !important; box-shadow: 0 1px 4px #3d2c050d !important; border-color: #d8ceb8 !important; }
 html[data-theme="light"] [data-theme-ink="true"] { color: #36323d !important; }
