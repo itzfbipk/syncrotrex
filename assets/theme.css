@@ -122,6 +122,12 @@ html[data-theme="light"] :is([style*="color: #e3a8ff"],[style*="color: #c96ef0"]
 html[data-theme="light"] :is([style*="background-color: rgba(201, 110, 240"],[style*="background-color: rgba(223, 122, 254"],[style*="background-color: #c96ef0"],[style*="background-color: #df7afe"]) {
   background-color: #e5eefb !important;
 }
+html[data-theme="light"] [style*="background-color: rgb(201, 110, 240)"] {
+  background-color: #07337d !important;
+}
+html[data-theme="light"] [style*="box-shadow: rgb(201, 110, 240)"] {
+  box-shadow: 0 0 6px #07337d !important;
+}
 html[data-theme="light"] svg :is([fill="#5d27d8"],[fill="#4d1bbb"],[fill="#6229e3"],[fill="#c96ef0"],[fill="#df7afe"]) {
   fill: #07337d !important;
 }
