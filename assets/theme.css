@@ -102,50 +102,38 @@ html[data-theme="light"] :is(input,textarea)::placeholder { color: #6e6875 !impo
 html[data-theme="light"] :is(input,textarea):focus-visible { outline-color: #07337d; }
 html[data-theme="light"] [data-framer-name="Particles holder"] { opacity: .6 !important; mix-blend-mode: multiply; }
 html[data-theme="light"] [data-framer-name="Particles holder"] canvas { filter: invert(1) contrast(1.45); }
-/* The original dark-backed vortex is replaced by a quiet navy glow. */
+/* Keep the light hero clean; its stars provide the background detail. */
+html[data-theme="light"] [data-framer-name="Hero section"] [data-framer-name="BG"] {
+  display: none !important;
+}
 html[data-theme="light"] [data-framer-name="Hero section"] [style*="conic-gradient"],
 html[data-theme="light"] [data-framer-name="Hero"] [style*="conic-gradient"] {
   opacity: 0 !important;
-}
-html[data-theme="light"] [data-framer-name="Hero section"],
-html[data-theme="light"] [data-framer-name="Hero"] {
-  position: relative;
-}
-html[data-theme="light"] [data-framer-name="Hero section"]::before,
-html[data-theme="light"] [data-framer-name="Hero"]::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: min(460px, 78vw);
-  height: min(460px, 78vw);
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  background: conic-gradient(from 0deg, transparent 0deg, rgba(7, 51, 125, 0.14) 80deg, rgba(135, 148, 166, 0.2) 150deg, transparent 240deg);
-  filter: blur(34px);
-  opacity: .58;
-  pointer-events: none;
-  z-index: 0;
-  animation: stxLightVortex 18s linear infinite;
-}
-@keyframes stxLightVortex {
-  from { transform: translate(-50%, -50%) rotate(0deg); }
-  to { transform: translate(-50%, -50%) rotate(360deg); }
-}
-@media (prefers-reduced-motion: reduce) {
-  html[data-theme="light"] [data-framer-name="Hero section"]::before,
-  html[data-theme="light"] [data-framer-name="Hero"]::before { animation: none; }
 }
 html[data-theme="light"] [data-theme-surface="soft"] { background-color: #f3f6fa !important; box-shadow: 0 1px 4px #09244b0d !important; border-color: #d9e0eb !important; }
 html[data-theme="light"] [data-theme-ink="true"] { color: #12213b !important; }
 html[data-theme="light"] [data-theme-bright="true"] { color: #07337d !important; }
 html[data-theme="light"] [data-border] { --border-color: #d9e0eb !important; }
 
+/* Framer illustrations contain literal purple colors outside the theme tokens. */
+html[data-theme="light"] :is([style*="color: #e3a8ff"],[style*="color: #c96ef0"],[style*="color: #df7afe"],[style*="color: rgb(201, 110, 240)"],[style*="color: rgb(223, 122, 254)"]) {
+  color: #07337d !important;
+}
+html[data-theme="light"] :is([style*="background-color: rgba(201, 110, 240"],[style*="background-color: rgba(223, 122, 254"],[style*="background-color: #c96ef0"],[style*="background-color: #df7afe"]) {
+  background-color: #e5eefb !important;
+}
+html[data-theme="light"] svg :is([fill="#5d27d8"],[fill="#4d1bbb"],[fill="#6229e3"],[fill="#c96ef0"],[fill="#df7afe"]) {
+  fill: #07337d !important;
+}
+html[data-theme="light"] svg :is([stroke="#5d27d8"],[stroke="#4d1bbb"],[stroke="#6229e3"],[stroke="#c96ef0"],[stroke="#df7afe"]) {
+  stroke: #07337d !important;
+}
+
 /* Use the supplied artwork in light mode; keep the original logo in dark mode. */
 html[data-theme="light"] a[data-framer-name="Logo"]:has(> [data-framer-name="Graphic"]) {
   position: relative;
-  background: url('/images/syncrotrex-light-horizontal.png') center center / 245px auto no-repeat !important;
-  min-width: 245px;
+  background: url('/images/syncrotrex-light-horizontal.png') center center / 190px auto no-repeat !important;
+  min-width: 190px;
 }
 html[data-theme="light"][data-theme-logo-ready="true"] a[data-framer-name="Logo"]:has(> [data-framer-name="Graphic"]) > * { visibility: hidden !important; }
 @media (forced-colors: active) {
@@ -181,8 +169,8 @@ html[data-theme="light"] footer[data-framer-name="Footer"] a[data-framer-name="L
 }
 @media (max-width: 809px) {
   html[data-theme="light"] a[data-framer-name="Logo"]:has(> [data-framer-name="Graphic"]) {
-    min-width: 175px;
-    background-size: 175px auto !important;
+    min-width: 145px;
+    background-size: 145px auto !important;
   }
 }
 html[data-theme="light"] [data-framer-name="graphics"]:has(.framer-smm-minimal) > div {
