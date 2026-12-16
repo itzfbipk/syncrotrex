@@ -194,7 +194,7 @@ module.exports = async function handler(req, res) {
         const message = typeof result?.message === 'string' ? result.message : '';
         deliveryCode = /activat|confirm your (?:form|email)/i.test(message) ? 'PROVIDER_ACTIVATION_REQUIRED'
           : /web server|HTML files/i.test(message) ? 'PROVIDER_ORIGIN_REQUIRED'
-          : /captcha/i.test(message) ? 'PROVIDER_CAPTCHA_REQUIRED' : 'PROVIDER_REJECTED';
+          : /captcha/i.test(message) ? 'PROVIDER_CAPTCHA_REQUIRED' : response.ok ? 'PROVIDER_REJECTED' : 'PROVIDER_HTTP_ERROR';
       }
     }
 

@@ -29,15 +29,15 @@
     overlay.setAttribute('aria-labelledby', 'syncrotrex-success-title');
 
     const bg = isLight
-      ? 'radial-gradient(ellipse 70% 45% at 50% 0%, rgba(129,74,200,0.12), transparent), #faf9fc'
+      ? 'radial-gradient(ellipse 70% 45% at 50% 0%, rgba(7,51,125,0.09), transparent), #ffffff'
       : 'radial-gradient(ellipse 70% 45% at 50% 0%, rgba(129,74,200,0.18), transparent), #050507';
-    const titleColor = isLight ? '#211a2b' : '#ffffff';
-    const subColor = isLight ? '#63596e' : 'rgba(255,255,255,0.68)';
-    const iconBg = isLight ? 'rgba(129,74,200,0.08)' : 'rgba(255,255,255,0.04)';
-    const iconBorder = isLight ? 'rgba(129,74,200,0.22)' : 'rgba(255,255,255,0.1)';
+    const titleColor = isLight ? '#12213b' : '#ffffff';
+    const subColor = isLight ? '#4c5870' : 'rgba(255,255,255,0.68)';
+    const iconBg = isLight ? 'rgba(7,51,125,0.08)' : 'rgba(255,255,255,0.04)';
+    const iconBorder = isLight ? 'rgba(7,51,125,0.22)' : 'rgba(255,255,255,0.1)';
     const pillBg = isLight ? 'rgba(0,0,0,0.03)' : 'rgba(255,255,255,0.03)';
-    const pillBorder = isLight ? '#ddd5e8' : 'rgba(255,255,255,0.12)';
-    const pillColor = isLight ? '#211a2b' : 'rgba(255,255,255,0.85)';
+    const pillBorder = isLight ? '#d9e0eb' : 'rgba(255,255,255,0.12)';
+    const pillColor = isLight ? '#12213b' : 'rgba(255,255,255,0.85)';
 
     overlay.style.cssText =
       'position:fixed;inset:0;background:' + bg + ';z-index:999999;display:flex;align-items:center;justify-content:center;' +
@@ -62,7 +62,7 @@
       '<canvas id="syncrotrex-success-stars" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;"></canvas>' +
       '<button id="syncrotrex-success-close" aria-label="Close" style="position:fixed;top:24px;right:24px;z-index:2;background:transparent;border:1px solid ' + pillBorder + ';color:' + subColor + ';font-size:15px;cursor:pointer;line-height:1;width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;">&#10005;</button>' +
       '<div id="syncrotrex-success-box" style="position:relative;z-index:1;width:100%;max-width:520px;text-align:center;transform:translateY(10px);transition:transform 0.22s ease;">' +
-        '<div class="stx-tick-box" style="width:44px;height:44px;margin:0 auto 24px;border-radius:11px;background:' + iconBg + ';border:1px solid ' + iconBorder + ';display:flex;align-items:center;justify-content:center;color:#9d7af0;">' +
+        '<div class="stx-tick-box" style="width:44px;height:44px;margin:0 auto 24px;border-radius:11px;background:' + iconBg + ';border:1px solid ' + iconBorder + ';display:flex;align-items:center;justify-content:center;color:' + (isLight ? '#07337d' : '#9d7af0') + ';">' +
           '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline class="stx-tick-path" points="20 6 9 17 4 12"></polyline></svg>' +
         '</div>' +
         '<h2 id="syncrotrex-success-title" style="margin:0 0 16px;font-size:clamp(28px,5vw,40px);font-weight:700;letter-spacing:-0.03em;line-height:1.12;color:' + titleColor + ';">' + title + '</h2>' +
@@ -110,8 +110,8 @@
           ctx.beginPath();
           ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
           ctx.fillStyle = s.purple
-            ? (isLight ? 'rgba(116,64,182,' + s.a + ')' : 'rgba(201,110,240,' + s.a + ')')
-            : (isLight ? 'rgba(33,26,43,' + (s.a * 0.45) + ')' : 'rgba(255,255,255,' + s.a + ')');
+            ? (isLight ? 'rgba(7,51,125,' + s.a + ')' : 'rgba(201,110,240,' + s.a + ')')
+            : (isLight ? 'rgba(18,33,59,' + (s.a * 0.45) + ')' : 'rgba(255,255,255,' + s.a + ')');
           ctx.fill();
         }
         if (!reduced) rafId = requestAnimationFrame(draw);

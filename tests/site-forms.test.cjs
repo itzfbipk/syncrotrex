@@ -19,21 +19,25 @@ async function submit(apiResult, providerResult) {
     reset() { fields.forEach(f => { f.value = ''; }); }
   }
   const form = new Form();
-  const context = { window: {}, document: { documentElement: {}, querySelectorAll: () => [], addEventListener: (_, fn) => { listener = fn; }, createElement: () => ({ style: {}, attrs: {}, setAttribute(k, v) { this.attrs[k] = v; } }) },
+  const document = { documentElement: { getAttribute: () => 'light' }, body: { appendChild(node) { this.modal = node; } },
+    getElementById: id => id === 'syncrotrex-success-close' ? { addEventListener() {} } : null,
+    querySelectorAll: () => [], addEventListener: (_, fn) => { listener = fn; },
+    createElement: () => ({ style: {}, attrs: {}, setAttribute(k, v) { this.attrs[k] = v; } }) };
+  const context = { window: {}, document,
     MutationObserver: class { observe() {} }, requestAnimationFrame: fn => fn(), HTMLFormElement: Form,
     crypto: require('node:crypto').webcrypto, AbortController, setTimeout, clearTimeout,
     fetch: async (url, options) => { calls.push({ url, payload: JSON.parse(options.body) }); const value = calls.length === 1 ? apiResult : providerResult; if (value instanceof Error) throw value; return { status: value.status, ok: value.status >= 200 && value.status < 300, json: async () => value.body }; },
   };
   vm.runInNewContext(source, context);
   await listener({ target: form, preventDefault() {}, stopImmediatePropagation() {} });
-  return { calls, form, fields, button };
+  return { calls, form, fields, button, document };
 }
 const perimeter = { status: 502, body: { ok: false, code: 'PROVIDER_HTTP_ERROR', providerStatus: 403 } };
 test('browser fallback only follows confirmed provider perimeter rejection and checks acceptance', async () => {
   const r = await submit(perimeter, { status: 200, body: { success: 'true' } });
   assert.equal(r.calls.length, 2); assert.equal(r.calls[1].url, 'https://formsubmit.co/ajax/support@syncrotrex.com');
   assert.equal(r.calls[1].payload['First Name'], 'Jane'); assert.equal(r.calls[1].payload.Email, 'jane@example.invalid');
-  assert.equal(r.form.status.attrs.role, 'status'); assert.equal(r.fields[4].value, ''); assert.equal(r.button.disabled, true);
+  assert.equal(r.document.body.modal.attrs.role, 'dialog'); assert.equal(r.fields[4].value, ''); assert.equal(r.button.disabled, true);
 });
 test('browser fallback rejection preserves data and enables retry', async () => {
   for (const provider of [{ status: 200, body: { success: 'false' } }, { status: 500, body: { success: 'true' } }, new Error('Provider offline')]) {

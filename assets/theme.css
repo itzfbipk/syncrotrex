@@ -27,13 +27,13 @@ html[data-theme="light"] { color-scheme: only light; background: #ffffff; }
 }
 #syncrotrex-theme-toggle span { display: inline-flex; }
 #syncrotrex-theme-toggle :is(span,svg) { opacity: 1 !important; }
-html[data-theme="light"] #syncrotrex-theme-toggle:hover { border-color: #c5941a; }
-html[data-theme="light"] #syncrotrex-theme-toggle:focus-visible { outline: 3px solid #c5941a; outline-offset: 4px; }
+html[data-theme="light"] #syncrotrex-theme-toggle:hover { border-color: #07337d; }
+html[data-theme="light"] #syncrotrex-theme-toggle:focus-visible { outline: 3px solid #07337d; outline-offset: 4px; }
 html[data-theme="light"] #syncrotrex-theme-toggle {
   background: #fff;
-  border-color: #e4dac2;
-  color: #9a6d04;
-  box-shadow: 0 4px 20px #3d2c0514;
+  border-color: #d5dce8;
+  color: #07337d;
+  box-shadow: 0 4px 20px #09244b1a;
 }
 @media (max-width: 809px) {
   #syncrotrex-theme-toggle { right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); min-width: 86px; }
@@ -41,24 +41,24 @@ html[data-theme="light"] #syncrotrex-theme-toggle {
 
 html[data-theme="light"], html[data-theme="light"] body {
   --bg-black: #ffffff;
-  --text-white: #121114;
-  --text-muted: #524e58;
-  --text-dim: #6e6875;
-  --border-subtle: #e6dfd0;
-  --purple-text: #9a6d04;
+  --text-white: #12213b;
+  --text-muted: #4c5870;
+  --text-dim: #68758b;
+  --border-subtle: #d9e0eb;
+  --purple-text: #07337d;
   --token-aae92d1e-1be4-447e-8038-565c6944f982: #ffffff !important;
   --token-b2fb23d9-6070-4f2d-b3d0-2fe68c4f2aab: #ffffff !important;
-  --token-55fce8bf-ab86-42dc-8b77-6335cf9cf588: #121114 !important;
-  --token-cfb0af42-62a5-486a-837b-9870b5e7030b: #f7f3e8 !important;
-  --token-d072d1f5-ef86-4b7c-bae1-6c9f6238e10b: #524e58 !important;
-  --token-313dd4d6-9859-4bdd-889b-954a849d13e3: #e6dfd0 !important;
-  --token-5ca39c84-aa81-4600-807d-fc1e6e718e60: #1f1c16 !important;
-  --token-73ebc18b-e0a6-4828-83ca-5395b5fe5857: #524e58 !important;
-  --token-2cf088f3-ce85-4dcc-af29-885125de2d17: #524e58 !important;
-  --token-6839e435-35f3-4ab3-b723-e98c27e525bc: #e2d7be !important;
-  --token-a888adc2-3d05-4d6f-88b7-8dab97418795: #c5941a !important;
-  --token-5987ca59-a0c2-4562-861a-b7e9d2d04a6e: #b8860b !important;
-  --token-cd9ad879-0340-4881-8da6-7efa110062d4: #d4af37 !important;
+  --token-55fce8bf-ab86-42dc-8b77-6335cf9cf588: #12213b !important;
+  --token-cfb0af42-62a5-486a-837b-9870b5e7030b: #f3f6fa !important;
+  --token-d072d1f5-ef86-4b7c-bae1-6c9f6238e10b: #4c5870 !important;
+  --token-313dd4d6-9859-4bdd-889b-954a849d13e3: #d9e0eb !important;
+  --token-5ca39c84-aa81-4600-807d-fc1e6e718e60: #12213b !important;
+  --token-73ebc18b-e0a6-4828-83ca-5395b5fe5857: #4c5870 !important;
+  --token-2cf088f3-ce85-4dcc-af29-885125de2d17: #4c5870 !important;
+  --token-6839e435-35f3-4ab3-b723-e98c27e525bc: #cbd5e2 !important;
+  --token-a888adc2-3d05-4d6f-88b7-8dab97418795: #07337d !important;
+  --token-5987ca59-a0c2-4562-861a-b7e9d2d04a6e: #06265c !important;
+  --token-cd9ad879-0340-4881-8da6-7efa110062d4: #8794a6 !important;
 }
 html[data-theme="light"] body,
 html[data-theme="light"] #main,
@@ -72,18 +72,18 @@ html[data-theme="light"] :is(h1,h2,h3,h4,h5,h6,p,li,span).framer-text {
 }
 html[data-theme="light"] :is(p,li).framer-text { color: #524e58 !important; }
 html[data-theme="light"] :is(h1,h2,h3,h4,h5,h6) .framer-text { color: inherit !important; }
-html[data-theme="light"] .framer-text a { color: #9a6d04 !important; }
+html[data-theme="light"] .framer-text a { color: #07337d !important; }
 html[data-theme="light"] nav { background: #ffffff !important; border-color: #e6dfd0 !important; }
 html[data-theme="light"] nav .framer-text { color: #121114 !important; }
 html[data-theme="light"] nav [data-framer-name^="line"] { background-color: #1f1c16 !important; }
 html[data-theme="light"] [data-framer-name="Logos"] [data-framer-component-type="SVG"] { filter: brightness(0); opacity: .8; }
 
-/* Preserve white labels on gold brand actions, rather than inverting them. */
+/* Keep white labels on the navy brand actions. */
 html[data-theme="light"] [style*="background"][style*="--token-a888adc2"],
 html[data-theme="light"] [style*="background"][style*="129, 74, 200"],
 html[data-theme="light"] [style*="background"][style*="116, 64, 182"] {
-  background-color: #c5941a !important;
-  border-color: #b8860b !important;
+  background-color: #07337d !important;
+  border-color: #06265c !important;
 }
 html[data-theme="light"] [style*="background"][style*="--token-a888adc2"] :is(.framer-text,svg),
 html[data-theme="light"] [style*="background"][style*="129, 74, 200"] :is(.framer-text,svg),
@@ -91,18 +91,18 @@ html[data-theme="light"] [style*="background"][style*="116, 64, 182"] :is(.frame
   color: #fff !important;
   --framer-text-color: #fff !important;
 }
-html[data-theme="light"] input[type="submit"] { color: #fff !important; background: #c5941a !important; }
+html[data-theme="light"] input[type="submit"] { color: #fff !important; background: #07337d !important; }
 html[data-theme="light"] :is(input:not([type="submit"]),textarea,select) {
   background-color: #fff !important;
   color: #121114 !important;
   --framer-input-placeholder-color: #6e6875;
-  border-color: #e4dac2 !important;
+  border-color: #d9e0eb !important;
 }
 html[data-theme="light"] :is(input,textarea)::placeholder { color: #6e6875 !important; opacity: 1; }
-html[data-theme="light"] :is(input,textarea):focus-visible { outline-color: #c5941a; }
+html[data-theme="light"] :is(input,textarea):focus-visible { outline-color: #07337d; }
 html[data-theme="light"] [data-framer-name="Particles holder"] { opacity: .6 !important; mix-blend-mode: multiply; }
 html[data-theme="light"] [data-framer-name="Particles holder"] canvas { filter: invert(1) contrast(1.45); }
-/* Hide dark-backed Framer vortex in light mode and render a pure golden swirl on white */
+/* The original dark-backed vortex is replaced by a quiet navy glow. */
 html[data-theme="light"] [data-framer-name="Hero section"] [style*="conic-gradient"],
 html[data-theme="light"] [data-framer-name="Hero"] [style*="conic-gradient"] {
   opacity: 0 !important;
@@ -121,13 +121,14 @@ html[data-theme="light"] [data-framer-name="Hero"]::before {
   height: min(460px, 78vw);
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  background: conic-gradient(from 0deg, transparent 0deg, rgba(197, 148, 26, 0.34) 80deg, rgba(212, 175, 55, 0.58) 150deg, transparent 240deg);
+  background: conic-gradient(from 0deg, transparent 0deg, rgba(7, 51, 125, 0.14) 80deg, rgba(135, 148, 166, 0.2) 150deg, transparent 240deg);
   filter: blur(34px);
+  opacity: .58;
   pointer-events: none;
   z-index: 0;
-  animation: stxGoldVortex 18s linear infinite;
+  animation: stxLightVortex 18s linear infinite;
 }
-@keyframes stxGoldVortex {
+@keyframes stxLightVortex {
   from { transform: translate(-50%, -50%) rotate(0deg); }
   to { transform: translate(-50%, -50%) rotate(360deg); }
 }
@@ -135,39 +136,62 @@ html[data-theme="light"] [data-framer-name="Hero"]::before {
   html[data-theme="light"] [data-framer-name="Hero section"]::before,
   html[data-theme="light"] [data-framer-name="Hero"]::before { animation: none; }
 }
-html[data-theme="light"] [data-theme-surface="soft"] { background-color: #f7f3e8 !important; box-shadow: 0 1px 4px #3d2c050d !important; border-color: #d8ceb8 !important; }
-html[data-theme="light"] [data-theme-ink="true"] { color: #36323d !important; }
-html[data-theme="light"] [data-theme-bright="true"] { color: #9a6d04 !important; }
-html[data-theme="light"] [data-border] { --border-color: #d8ceb8 !important; }
+html[data-theme="light"] [data-theme-surface="soft"] { background-color: #f3f6fa !important; box-shadow: 0 1px 4px #09244b0d !important; border-color: #d9e0eb !important; }
+html[data-theme="light"] [data-theme-ink="true"] { color: #12213b !important; }
+html[data-theme="light"] [data-theme-bright="true"] { color: #07337d !important; }
+html[data-theme="light"] [data-border] { --border-color: #d9e0eb !important; }
 
-/* Shift brand logo from purple to gold in light mode */
-html[data-theme="light"] :is(nav, footer) img[src*="logo" i],
-html[data-theme="light"] :is(nav, footer) [data-framer-name*="Logo" i] :is(img, svg),
-html[data-theme="light"] [data-framer-name="Logo"] :is(img, svg) {
-  filter: hue-rotate(155deg) saturate(1.45) brightness(1.05);
+/* Use the supplied artwork in light mode; keep the original logo in dark mode. */
+html[data-theme="light"] a[data-framer-name="Logo"]:has(> [data-framer-name="Graphic"]) {
+  position: relative;
+  background: url('/images/syncrotrex-light-horizontal.png') center center / 245px auto no-repeat !important;
+  min-width: 245px;
 }
-
-/* Boost contrast and shift purple accents to gold inside service & process visual cards */
-html[data-theme="light"] [data-framer-name="graphics"] > div,
-html[data-theme="light"] [data-framer-name="Process"] [data-framer-name="Card"] > div:last-child {
-  filter: hue-rotate(155deg) saturate(1.35) contrast(1.18);
+html[data-theme="light"] a[data-framer-name="Logo"]:has(> [data-framer-name="Graphic"]) > * { visibility: hidden !important; }
+html[data-theme="light"] a[data-framer-name="Logo"]:has(> [data-framer-name="Graphic"])::after {
+  content: 'Syncrotrex'; position: absolute; inset: 0; font-size: 0;
 }
-html[data-theme="light"] [data-framer-name="Process"] [style*="189, 78, 255"],
-html[data-theme="light"] [data-framer-name="Process"] [style*="201, 110, 240"],
-html[data-theme="light"] [data-framer-name="Process"] [style*="129, 74, 200"],
-html[data-theme="light"] [data-framer-name="Process"] [style*="168, 85, 247"] {
-  filter: hue-rotate(155deg) saturate(1.4);
+html[data-theme="light"] body #main footer[data-framer-name="Footer"] {
+  background: #ffffff !important;
+  border-color: #d9e0eb !important;
+}
+html[data-theme="light"] footer[data-framer-name="Footer"] :is(h1,h2,h3,h4,h5,h6,p,li,span,a,.framer-text) {
+  color: #12213b !important;
+  --framer-text-color: #12213b !important;
+  --extracted-r6o4lv: #12213b !important;
+}
+html[data-theme="light"] body #main footer[data-framer-name="Footer"] .framer-text {
+  color: #12213b !important;
+  --framer-text-color: #12213b !important;
+  --extracted-r6o4lv: #12213b !important;
+}
+html[data-theme="light"] body #main footer[data-framer-name="Footer"] :is(button,input[type="submit"]) {
+  color: #ffffff !important;
+}
+html[data-theme="light"] footer[data-framer-name="Footer"] a[data-framer-name="Logo"]:has(> [data-framer-name="Graphic"]) {
+  background-image: url('/images/syncrotrex-light-stacked.png') !important;
+  background-size: 220px auto !important;
+  background-position: center center !important;
+  width: 220px;
+  min-width: 220px;
+  height: 105px;
+}
+@media (max-width: 809px) {
+  html[data-theme="light"] a[data-framer-name="Logo"]:has(> [data-framer-name="Graphic"]) {
+    min-width: 175px;
+    background-size: 175px auto !important;
+  }
 }
 html[data-theme="light"] [data-framer-name="graphics"]:has(.framer-smm-minimal) > div {
   filter: none;
 }
 html[data-theme="light"] .framer-smm-minimal {
   background-color: #ffffff !important;
-  border-color: #d8ceb8 !important;
+  border-color: #d9e0eb !important;
   color: #121114 !important;
 }
 html[data-theme="light"] .framer-smm-minimal * {
-  border-color: #e4dac2 !important;
+  border-color: #d9e0eb !important;
 }
 html[data-theme="light"] .framer-smm-minimal .smm-title-1,
 html[data-theme="light"] .framer-smm-minimal .smm-title-2,
@@ -180,14 +204,14 @@ html[data-theme="light"] .framer-smm-minimal .smm-badge-3 {
 html[data-theme="light"] .framer-smm-minimal .smm-row-1,
 html[data-theme="light"] .framer-smm-minimal .smm-row-2,
 html[data-theme="light"] .framer-smm-minimal .smm-row-3 {
-  background-color: #faf7ef !important;
-  border-color: #d8ceb8 !important;
+  background-color: #f3f6fa !important;
+  border-color: #d9e0eb !important;
 }
 html[data-theme="light"] .framer-smm-minimal .smm-dot-1,
 html[data-theme="light"] .framer-smm-minimal .smm-dot-2,
 html[data-theme="light"] .framer-smm-minimal .smm-dot-3,
 html[data-theme="light"] .framer-smm-minimal .smm-bar-shimmer {
-  background-color: #c5941a !important;
+  background-color: #07337d !important;
 }
 html[data-theme="light"] [style*="background"][style*="--token-a888adc2"] [data-framer-component-type="SVG"],
 html[data-theme="light"] [style*="background"][style*="129, 74, 200"] [data-framer-component-type="SVG"] { fill: #fff !important; color: #fff !important; }
@@ -198,7 +222,7 @@ html[data-theme="light"] svg :is([fill="white"],[fill="#fff"],[fill="#ffffff"],[
 html[data-theme="light"] #syncrotrex-modal-box { background: #fff !important; color: #121114 !important; border-color: #e6dfd0 !important; box-shadow: 0 24px 60px #3d2c0526 !important; }
 html[data-theme="light"] #syncrotrex-modal-box :is(h3,p) { color: #121114 !important; }
 html[data-theme="light"] #syncrotrex-close-modal { color: #524e58 !important; }
-html[data-theme="light"] #syncrotrex-email-pill { background: #f7f3e8 !important; color: #121114 !important; border-color: #e6dfd0 !important; }
+html[data-theme="light"] #syncrotrex-email-pill { background: #f3f6fa !important; color: #12213b !important; border-color: #d9e0eb !important; }
 
 @media (prefers-reduced-motion: reduce) {
   #syncrotrex-theme-toggle { transition: none; }
