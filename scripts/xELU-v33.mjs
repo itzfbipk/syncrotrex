@@ -26257,12 +26257,6 @@ e(() => {
                       ],
                     }),
                     h(`section`, {
-                      className: `framer-11ujoq5`,
-                      "data-framer-name": `Pricing`,
-                      id: he,
-                      ref: N,
-                      children: [_(co, { id: ge, layoutId: "Hl0IwDren", style: { width: "100%" } })]}),
-                    h(`section`, {
                       className: `framer-1f1fssz`,
                       "data-framer-name": `Testimonials`,
                       children: [
@@ -26913,7 +26907,7 @@ e(() => {
             framerAcceptsLayoutTemplate: `true`,
             framerColorSyntax: `true`,
             framerResponsiveScreen: ``,
-            framerScrollSections: `{"shuBCQJ3E":{"pattern":":shuBCQJ3E","name":"services"},"frb2UA_Bc":{"pattern":":frb2UA_Bc","name":"workflow-automation"},"yvyVUvNav":{"pattern":":yvyVUvNav","name":"ai-assistant"},"HKj7t7ald":{"pattern":":HKj7t7ald","name":"sales-and-marketing"},"cSpqxPMrH":{"pattern":":cSpqxPMrH","name":"custom-projects"},"WupIYJn0v":{"pattern":":WupIYJn0v","name":"process"},"VbpvSESbT":{"pattern":":VbpvSESbT","name":"cases"},"tLZ8fl8WB":{"pattern":":tLZ8fl8WB","name":"benefits"},"qb45zXZQN":{"pattern":":qb45zXZQN","name":"benefittrigger"},"qizyG_qil":{"pattern":":qizyG_qil","name":"pricing"},"Hl0IwDren":{"pattern":":Hl0IwDren","name":"pricingtrigger"}}`,
+            framerScrollSections: `{"shuBCQJ3E":{"pattern":":shuBCQJ3E","name":"services"},"frb2UA_Bc":{"pattern":":frb2UA_Bc","name":"workflow-automation"},"yvyVUvNav":{"pattern":":yvyVUvNav","name":"ai-assistant"},"HKj7t7ald":{"pattern":":HKj7t7ald","name":"sales-and-marketing"},"cSpqxPMrH":{"pattern":":cSpqxPMrH","name":"custom-projects"},"WupIYJn0v":{"pattern":":WupIYJn0v","name":"process"},"VbpvSESbT":{"pattern":":VbpvSESbT","name":"cases"},"tLZ8fl8WB":{"pattern":":tLZ8fl8WB","name":"benefits"},"qb45zXZQN":{"pattern":":qb45zXZQN","name":"benefittrigger"},"qizyG_qil":{"pattern":":qizyG_qil","name":"social-media-marketing"},"Hl0IwDren":{"pattern":":Hl0IwDren","name":"pricingtrigger"}}`,
             framerIntrinsicHeight: `9891`,
             framerImmutableVariables: `true`,
           },

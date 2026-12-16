@@ -189,6 +189,8 @@ html[data-theme="light"] .framer-smm-minimal {
   background-color: #ffffff !important;
   border-color: #d9e0eb !important;
   color: #121114 !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
 }
 html[data-theme="light"] .framer-smm-minimal * {
   border-color: #d9e0eb !important;
@@ -199,7 +201,14 @@ html[data-theme="light"] .framer-smm-minimal .smm-title-3,
 html[data-theme="light"] .framer-smm-minimal .smm-badge-1,
 html[data-theme="light"] .framer-smm-minimal .smm-badge-2,
 html[data-theme="light"] .framer-smm-minimal .smm-badge-3 {
-  color: #2b2730 !important;
+  color: #12213b !important;
+}
+html[data-theme="light"] .framer-smm-minimal div[style*="font-size: 9px"],
+html[data-theme="light"] .framer-smm-minimal div[style*="font-size: 10px"] {
+  color: #55627a !important;
+}
+html[data-theme="light"] .framer-smm-minimal div[style*="201, 110, 240"] {
+  color: #07337d !important;
 }
 html[data-theme="light"] .framer-smm-minimal .smm-row-1,
 html[data-theme="light"] .framer-smm-minimal .smm-row-2,
@@ -212,6 +221,26 @@ html[data-theme="light"] .framer-smm-minimal .smm-dot-2,
 html[data-theme="light"] .framer-smm-minimal .smm-dot-3,
 html[data-theme="light"] .framer-smm-minimal .smm-bar-shimmer {
   background-color: #07337d !important;
+}
+html[data-theme="light"] .framer-smm-minimal .smm-bar-shimmer {
+  background-image: linear-gradient(90deg, transparent, #07337d, transparent) !important;
+}
+html[data-theme="light"] .framer-smm-minimal .smm-conn-1,
+html[data-theme="light"] .framer-smm-minimal .smm-conn-2 {
+  background-color: #07337d !important;
+}
+html[data-theme="light"] .framer-smm-minimal > div:first-of-type > div:first-child > div:first-child {
+  background-color: #07337d !important;
+}
+html[data-theme="light"] .framer-smm-minimal :is(.smm-row-1,.smm-row-2,.smm-row-3,.smm-dot-1,.smm-dot-2,.smm-dot-3,.smm-badge-1,.smm-badge-2,.smm-badge-3,.smm-title-1,.smm-title-2,.smm-title-3) {
+  animation: none !important;
+}
+#social-media-marketing { scroll-margin-top: 92px; }
+footer a[href*="#social-media-marketing"] {
+  display: inline-block;
+  max-width: 125px;
+  white-space: normal !important;
+  line-height: 1.3;
 }
 html[data-theme="light"] [style*="background"][style*="--token-a888adc2"] [data-framer-component-type="SVG"],
 html[data-theme="light"] [style*="background"][style*="129, 74, 200"] [data-framer-component-type="SVG"] { fill: #fff !important; color: #fff !important; }

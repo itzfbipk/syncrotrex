@@ -17,7 +17,7 @@ function r(e, n) {
       HKj7t7ald: `sales-and-marketing`,
       Hl0IwDren: `pricingtrigger`,
       qb45zXZQN: `benefittrigger`,
-      qizyG_qil: `pricing`,
+      qizyG_qil: `social-media-marketing`,
       shuBCQJ3E: `services`,
       tLZ8fl8WB: `benefits`,
       VbpvSESbT: `cases`,

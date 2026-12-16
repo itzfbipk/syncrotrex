@@ -1,0 +1,32 @@
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const root = path.resolve(__dirname, '..');
+const read = file => fs.readFileSync(path.join(root, file), 'utf8');
+
+test('homepage renders the social media service and no pricing section', () => {
+  const page = read('index.html');
+  const runtime = read('scripts/xELU-v33.mjs');
+  const entry = read('scripts/main-v25.mjs');
+  assert.match(entry, /xELU-v33\.mjs/);
+  assert.match(page, /href="\/scripts\/xELU-v33\.mjs"/);
+  assert.match(runtime, /id: `social-media-marketing`/);
+  assert.match(runtime, /children: _\(SocialMediaVisual/);
+  assert.doesNotMatch(page, /data-framer-name="Pricing"|id="pricing"/);
+  assert.doesNotMatch(runtime, /"data-framer-name": `Pricing`/);
+});
+
+test('footer links to social media marketing on every exported page', () => {
+  const files = ['index.html', 'about/index.html', 'contact/index.html', 'blog/index.html',
+    'privacy/index.html', 'terms/index.html', 'cookies/index.html', '404/index.html', 'animation.html',
+    ...fs.readdirSync(path.join(root, 'blog'), { withFileTypes: true })
+      .filter(entry => entry.isDirectory()).map(entry => `blog/${entry.name}/index.html`)];
+  for (const file of files) {
+    const html = read(file);
+    assert.match(html, /href="[^"]*#social-media-marketing">Social Media Marketing<\/a>/, file);
+    assert.doesNotMatch(html, /href="[^"]*#pricing"|>Pricing<\/a>/, file);
+  }
+  assert.match(read('scripts/main-v25.mjs'), /children:`Social Media Marketing`/);
+  assert.match(read('scripts/chunk-04.mjs'), /qizyG_qil: `social-media-marketing`/);
+});
