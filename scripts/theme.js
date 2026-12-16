@@ -2,6 +2,11 @@
   'use strict';
   if (document.getElementById('syncrotrex-theme-toggle')) return;
   const root = document.documentElement;
+  if (typeof Image === 'function') {
+    const lightLogo = new Image();
+    lightLogo.onload = () => root.setAttribute('data-theme-logo-ready', 'true');
+    lightLogo.src = '/images/syncrotrex-light-horizontal.png';
+  }
   const button = document.createElement('button');
   button.id = 'syncrotrex-theme-toggle';
   button.type = 'button';

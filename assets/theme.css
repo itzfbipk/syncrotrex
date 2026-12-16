@@ -1,6 +1,6 @@
 /* Dark is the original design. Only explicit light mode changes its palette. */
 html { color-scheme: dark; }
-html[data-theme="light"] { color-scheme: only light; background: #ffffff; }
+html[data-theme="light"] { color-scheme: only light; forced-color-adjust: none; background: #ffffff; }
 
 #syncrotrex-theme-toggle {
   position: fixed;
@@ -147,7 +147,10 @@ html[data-theme="light"] a[data-framer-name="Logo"]:has(> [data-framer-name="Gra
   background: url('/images/syncrotrex-light-horizontal.png') center center / 245px auto no-repeat !important;
   min-width: 245px;
 }
-html[data-theme="light"] a[data-framer-name="Logo"]:has(> [data-framer-name="Graphic"]) > * { visibility: hidden !important; }
+html[data-theme="light"][data-theme-logo-ready="true"] a[data-framer-name="Logo"]:has(> [data-framer-name="Graphic"]) > * { visibility: hidden !important; }
+@media (forced-colors: active) {
+  html[data-theme="light"] a[data-framer-name="Logo"]:has(> [data-framer-name="Graphic"]) > * { visibility: visible !important; }
+}
 html[data-theme="light"] a[data-framer-name="Logo"]:has(> [data-framer-name="Graphic"])::after {
   content: 'Syncrotrex'; position: absolute; inset: 0; font-size: 0;
 }
