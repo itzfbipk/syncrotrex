@@ -101,7 +101,11 @@ html[data-theme="light"] :is(input:not([type="submit"]),textarea,select) {
 html[data-theme="light"] :is(input,textarea)::placeholder { color: #6e6875 !important; opacity: 1; }
 html[data-theme="light"] :is(input,textarea):focus-visible { outline-color: #07337d; }
 html[data-theme="light"] [data-framer-name="Particles holder"] { opacity: .6 !important; mix-blend-mode: multiply; }
-html[data-theme="light"] [data-framer-name="Particles holder"] canvas { filter: invert(1) contrast(1.45); }
+html[data-theme="light"] [data-framer-name="Particles holder"] canvas {
+  filter: invert(1) contrast(1.45);
+  -webkit-mask-image: radial-gradient(circle 260px at 50% 47%, transparent 68%, #000 100%);
+  mask-image: radial-gradient(circle 260px at 50% 47%, transparent 68%, #000 100%);
+}
 /* Keep the light hero clean; its stars provide the background detail. */
 html[data-theme="light"] [data-framer-name="Hero section"] [data-framer-name="BG"] {
   display: none !important;
