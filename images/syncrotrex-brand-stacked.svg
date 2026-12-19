@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 180" role="img" aria-labelledby="title">
+  <title id="title">Syncrotrex</title>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(121 0)">
+    <ellipse cx="50" cy="50" rx="43" ry="22" transform="rotate(-22 50 50)" stroke="#9199a7" stroke-width="4"/>
+    <path d="M62 15H39L16 36l24 21h23" stroke="#07337d" stroke-width="10"/>
+    <path d="M38 85h23l23-21-24-21H37" stroke="#0b4898" stroke-width="10"/>
+    <path d="m46 31 19 18-18 17" stroke="#07337d" stroke-width="8"/>
+  </g>
+  <text x="170" y="128" text-anchor="middle" fill="#07337d" font-family="Arial, Helvetica, sans-serif" font-size="37" font-weight="800" letter-spacing="-2">SYNCROTREX</text>
+  <text x="170" y="151" text-anchor="middle" fill="#66748b" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="700" letter-spacing="1.2">DIGITAL  |  WEB  |  SOFTWARE  |  MARKETING</text>
+</svg>

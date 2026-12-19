@@ -203,10 +203,31 @@ html[data-theme="light"] #benefits [data-framer-name="Benefit"] :is(p,span,.fram
   --extracted-r6o4lv: #12213b !important;
 }
 
+/* Keep decorative gradients and task icons in the blue brand palette. */
+html[data-theme="light"] [data-framer-name="CTA"] {
+  background-image: linear-gradient(149deg, #dce8f9 0%, #ffffff 30%, #ffffff 72%, #dce8f9 100%) !important;
+}
+html[data-theme="light"] [data-framer-name="Stats"] {
+  background-image: radial-gradient(50% 75% at 98.9% 100%, #dce8f9 0%, #ffffff 100%) !important;
+}
+html[data-theme="light"] :is([data-framer-name="Values grid"],[data-framer-name="AI automation"]) {
+  background-image: radial-gradient(circle at 50% 20%, #dce8f9, transparent 70%) !important;
+}
+html[data-theme="light"] [style*="radial-gradient"][style*="189, 78, 255"] {
+  background-image: radial-gradient(circle at 50% 0%, #dce8f9, transparent 70%) !important;
+}
+html[data-theme="light"] svg g[color="rgba(129, 74, 200, 0.6)"] {
+  color: #07337d !important;
+  fill: #07337d !important;
+}
+html[data-theme="light"] #process [style*="pulseDotPurple"] {
+  box-shadow: 0 0 6px #07337d33 !important;
+}
+
 /* Use the supplied artwork in light mode; keep the original logo in dark mode. */
 html[data-theme="light"] nav a[data-framer-name="Logo"]:has(> [data-framer-name="Graphic"]) {
   position: relative;
-  background: url('/images/syncrotrex-light-horizontal.png') center center / 174px auto no-repeat !important;
+  background: url('/images/syncrotrex-brand-horizontal.svg') center center / 174px auto no-repeat !important;
   width: 174px;
   min-width: 174px;
   height: 52px !important;
@@ -236,7 +257,7 @@ html[data-theme="light"] body #main footer[data-framer-name="Footer"] :is(button
   color: #ffffff !important;
 }
 html[data-theme="light"] footer[data-framer-name="Footer"] a[data-framer-name="Logo"]:has(> [data-framer-name="Graphic"]) {
-  background-image: url('/images/syncrotrex-light-stacked.png') !important;
+  background-image: url('/images/syncrotrex-brand-stacked.svg') !important;
   background-size: 220px auto !important;
   background-position: center center !important;
   width: 220px;
