@@ -193,6 +193,15 @@ html[data-theme="light"] #main [data-framer-name="Testimonial card"] :is(p,span,
   --framer-text-color: #12213b !important;
   --extracted-r6o4lv: #12213b !important;
 }
+html[data-theme="light"] #benefits [data-framer-name="Benefit"] {
+  background-color: #e5eefb !important;
+  background-image: linear-gradient(145deg, #f4f7fc, #dce8f9) !important;
+}
+html[data-theme="light"] #benefits [data-framer-name="Benefit"] :is(p,span,.framer-text) {
+  color: #12213b !important;
+  --framer-text-color: #12213b !important;
+  --extracted-r6o4lv: #12213b !important;
+}
 
 /* Use the supplied artwork in light mode; keep the original logo in dark mode. */
 html[data-theme="light"] nav a[data-framer-name="Logo"]:has(> [data-framer-name="Graphic"]) {
