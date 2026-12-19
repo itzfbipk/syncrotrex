@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 195 44" role="img" aria-label="NovaFlow">
+  <path d="M5 30c8-17 16-17 25 0M7 34c9-13 18-13 27 0" fill="none" stroke="#12336d" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="19" cy="13" r="3" fill="#12336d"/>
+  <text x="46" y="29" fill="#12336d" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" letter-spacing=".3">NovaFlow</text>
+</svg>

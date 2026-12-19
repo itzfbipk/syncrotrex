@@ -78,6 +78,39 @@ html[data-theme="light"] nav .framer-text { color: #121114 !important; }
 html[data-theme="light"] nav [data-framer-name^="line"] { background-color: #1f1c16 !important; }
 html[data-theme="light"] [data-framer-name="Logos"] [data-framer-component-type="SVG"] { filter: brightness(0); opacity: .8; }
 
+/* Replace the template marks in the client marquee with names shown in testimonials. */
+section[data-framer-name="Logos"] [data-framer-name^="sample logo"] {
+  height: 36px !important;
+  background-position: center !important;
+  background-size: contain !important;
+  background-repeat: no-repeat !important;
+  image-rendering: auto !important;
+}
+section[data-framer-name="Logos"] [data-framer-name="sample logo 1"] {
+  width: 172px !important;
+  background-image: url('/images/client-magnimont.svg') !important;
+}
+section[data-framer-name="Logos"] [data-framer-name="sample logo 2"] {
+  width: 147px !important;
+  background-image: url('/images/client-larpix.svg') !important;
+}
+section[data-framer-name="Logos"] [data-framer-name="sample logo 3"] {
+  width: 160px !important;
+  background-image: url('/images/client-aidaptics.svg') !important;
+}
+section[data-framer-name="Logos"] [data-framer-name="sample logo 4"] {
+  width: 160px !important;
+  background-image: url('/images/client-novaflow.svg') !important;
+}
+html[data-theme="light"] section[data-framer-name="Logos"] [data-framer-name^="sample logo"] {
+  filter: none !important;
+  opacity: .85;
+}
+html:not([data-theme="light"]) section[data-framer-name="Logos"] [data-framer-name^="sample logo"] {
+  filter: brightness(0) invert(1) !important;
+  opacity: .7;
+}
+
 /* Keep white labels on the navy brand actions. */
 html[data-theme="light"] [style*="background"][style*="--token-a888adc2"],
 html[data-theme="light"] [style*="background"][style*="129, 74, 200"],

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 195 44" role="img" aria-label="AIdaptics">
+  <path d="M5 34 19 8l14 26M11 24h16" fill="none" stroke="#12336d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="35" cy="10" r="3" fill="#12336d"/>
+  <text x="47" y="29" fill="#12336d" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" letter-spacing=".3">AIdaptics</text>
+</svg>

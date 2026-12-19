@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 44" role="img" aria-label="Larpix">
+  <g fill="none" stroke="#12336d" stroke-width="3" stroke-linejoin="round">
+    <path d="M7 9h25v25H7z"/>
+    <path d="M14 15v13h13"/>
+  </g>
+  <text x="43" y="29" fill="#12336d" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" letter-spacing="1">LARPIX</text>
+</svg>
