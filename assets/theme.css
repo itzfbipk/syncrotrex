@@ -201,6 +201,9 @@ html[data-theme="light"] #process :is([style*="border: 1px solid rgba(189, 78, 2
 html[data-theme="light"] #process [style*="box-shadow: rgba(201, 110, 240"] {
   box-shadow: 0 0 8px #07337d33 !important;
 }
+html[data-theme="light"] #process [style*="floatIso"] {
+  box-shadow: 0 0 12px #07337d33 !important;
+}
 html[data-theme="light"] #process [style*="background-color: rgba(189, 78, 255, 0.8"] {
   background-color: #07337d !important;
 }
