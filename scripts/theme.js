@@ -74,7 +74,7 @@
   });
   window.addEventListener('storage', function (event) {
     if (event.key !== 'syncrotrex-theme') return;
-    root.setAttribute('data-theme', event.newValue === 'light' ? 'light' : 'dark');
+    root.setAttribute('data-theme', event.newValue === 'dark' ? 'dark' : 'light');
     refresh();
   });
   document.body.appendChild(button);

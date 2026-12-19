@@ -18,21 +18,21 @@ function boot(stored, blocked = false) {
   vm.runInNewContext(init, context); vm.runInNewContext(source, context);
   return { attrs, events, writes, meta, button };
 }
-test('first visit stays dark and has an accessible light-mode action', () => {
-  const r = boot(null); assert.equal(r.attrs['data-theme'], 'dark'); assert.equal(r.button.attrs['aria-label'], 'Switch to light mode'); assert.equal(r.button.attrs['aria-pressed'], 'false'); assert.equal(r.meta.content, '#000000');
+test('first visit starts light and has an accessible dark-mode action', () => {
+  const r = boot(null); assert.equal(r.attrs['data-theme'], 'light'); assert.equal(r.button.attrs['aria-label'], 'Switch to dark mode'); assert.equal(r.button.attrs['aria-pressed'], 'true'); assert.equal(r.meta.content, '#faf9fc');
 });
-test('explicit light preference is applied before paint and can be toggled back', () => {
-  const r = boot('light'); assert.equal(r.attrs['data-theme'], 'light'); assert.equal(r.meta.content, '#faf9fc');
-  r.button.click(); assert.equal(r.attrs['data-theme'], 'dark'); assert.equal(r.writes[0].value, 'dark'); assert.equal(r.button.attrs['aria-label'], 'Switch to light mode');
+test('explicit dark preference is applied before paint and can be toggled back', () => {
+  const r = boot('dark'); assert.equal(r.attrs['data-theme'], 'dark'); assert.equal(r.meta.content, '#000000');
+  r.button.click(); assert.equal(r.attrs['data-theme'], 'light'); assert.equal(r.writes[0].value, 'light'); assert.equal(r.button.attrs['aria-label'], 'Switch to dark mode');
 });
-test('invalid storage values default to dark', () => { assert.equal(boot('system').attrs['data-theme'], 'dark'); });
+test('invalid storage values default to light', () => { assert.equal(boot('system').attrs['data-theme'], 'light'); });
 test('storage denial never prevents theme switching', () => {
-  const r = boot(null, true); assert.equal(r.attrs['data-theme'], 'dark'); assert.doesNotThrow(() => r.button.click()); assert.equal(r.attrs['data-theme'], 'light');
+  const r = boot(null, true); assert.equal(r.attrs['data-theme'], 'light'); assert.doesNotThrow(() => r.button.click()); assert.equal(r.attrs['data-theme'], 'dark');
 });
 test('theme selection synchronizes across tabs without reacting to other keys', () => {
-  const r = boot(null); r.events.storage({ key: 'unrelated', newValue: 'light' }); assert.equal(r.attrs['data-theme'], 'dark');
-  r.events.storage({ key: 'syncrotrex-theme', newValue: 'light' }); assert.equal(r.attrs['data-theme'], 'light'); assert.equal(r.button.attrs['aria-label'], 'Switch to dark mode');
-  r.events.storage({ key: 'syncrotrex-theme', newValue: null }); assert.equal(r.attrs['data-theme'], 'dark');
+  const r = boot(null); r.events.storage({ key: 'unrelated', newValue: 'dark' }); assert.equal(r.attrs['data-theme'], 'light');
+  r.events.storage({ key: 'syncrotrex-theme', newValue: 'dark' }); assert.equal(r.attrs['data-theme'], 'dark'); assert.equal(r.button.attrs['aria-label'], 'Switch to light mode');
+  r.events.storage({ key: 'syncrotrex-theme', newValue: null }); assert.equal(r.attrs['data-theme'], 'light');
 });
 test('all exported pages load theme initialization before styles and hydration', () => {
   function walk(d) { return fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.name.startsWith('.')||['node_modules','tests','docs'].includes(e.name)?[]:e.isDirectory()?walk(path.join(d,e.name)):[path.join(d,e.name)]); }

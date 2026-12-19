@@ -1,5 +1,6 @@
-/* Dark is the original design. Only explicit light mode changes its palette. */
-html { color-scheme: dark; }
+/* Light is the default; explicit dark mode keeps the original palette. */
+html { color-scheme: light; background: #ffffff; }
+html[data-theme="dark"] { color-scheme: dark; background: #000000; }
 html[data-theme="light"] { color-scheme: only light; forced-color-adjust: none; background: #ffffff; }
 
 #syncrotrex-theme-toggle {
@@ -166,6 +167,31 @@ html[data-theme="light"] svg :is([fill="#5d27d8"],[fill="#4d1bbb"],[fill="#6229e
 }
 html[data-theme="light"] svg :is([stroke="#5d27d8"],[stroke="#4d1bbb"],[stroke="#6229e3"],[stroke="#c96ef0"],[stroke="#df7afe"]) {
   stroke: #07337d !important;
+}
+
+/* Replace the last purple dashboard, publish, and pipeline details. */
+html[data-theme="light"] :is(#ai-assistant,#sales-and-marketing,#custom-projects) [style*="background-color: rgba(189, 78, 255"] {
+  background-color: #e5eefb !important;
+}
+html[data-theme="light"] :is(#ai-assistant,#sales-and-marketing,#custom-projects) :is([style*="background-color: rgba(189, 78, 255, 0.4"],[style*="background-color: rgba(189, 78, 255, 0.8"]) {
+  background-color: #7395ce !important;
+}
+html[data-theme="light"] :is(#ai-assistant,#sales-and-marketing,#custom-projects) [style*="border: 1px solid rgba(189, 78, 255"] {
+  border-color: #9bb8df !important;
+}
+html[data-theme="light"] :is(#ai-assistant,#sales-and-marketing,#custom-projects) [style*="box-shadow: rgba(189, 78, 255"] {
+  box-shadow: 0 0 8px #07337d33 !important;
+}
+
+/* Testimonial copy needs a dark ink color over its light card. */
+html[data-theme="light"] #main [data-framer-name="Testimonial card"] {
+  background-color: #f3f6fa !important;
+  background-image: radial-gradient(circle at 100% 100%, #dce8f9, #f7f9fc 60%) !important;
+}
+html[data-theme="light"] #main [data-framer-name="Testimonial card"] :is(p,span,.framer-text) {
+  color: #12213b !important;
+  --framer-text-color: #12213b !important;
+  --extracted-r6o4lv: #12213b !important;
 }
 
 /* Use the supplied artwork in light mode; keep the original logo in dark mode. */
