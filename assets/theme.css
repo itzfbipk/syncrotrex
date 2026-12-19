@@ -113,15 +113,15 @@ html:not([data-theme="light"]) section[data-framer-name="Logos"] [data-framer-na
 }
 
 /* Keep white labels on the navy brand actions. */
-html[data-theme="light"] [style*="background"][style*="--token-a888adc2"],
-html[data-theme="light"] [style*="background"][style*="129, 74, 200"],
-html[data-theme="light"] [style*="background"][style*="116, 64, 182"] {
+html[data-theme="light"] [style*="background-color: var(--token-a888adc2"],
+html[data-theme="light"] [style*="background-color: rgb(129, 74, 200"],
+html[data-theme="light"] [style*="background-color: rgba(129, 74, 200"],
+html[data-theme="light"] [style*="background-color: rgb(116, 64, 182"],
+html[data-theme="light"] [style*="background-color: rgba(116, 64, 182"] {
   background-color: #07337d !important;
   border-color: #06265c !important;
 }
-html[data-theme="light"] [style*="background"][style*="--token-a888adc2"] :is(.framer-text,svg),
-html[data-theme="light"] [style*="background"][style*="129, 74, 200"] :is(.framer-text,svg),
-html[data-theme="light"] [style*="background"][style*="116, 64, 182"] :is(.framer-text,svg) {
+html[data-theme="light"] :is([style*="background-color: var(--token-a888adc2"],[style*="background-color: rgb(129, 74, 200"],[style*="background-color: rgba(129, 74, 200"],[style*="background-color: rgb(116, 64, 182"],[style*="background-color: rgba(116, 64, 182"]) :is(.framer-text,svg) {
   color: #fff !important;
   --framer-text-color: #fff !important;
 }
@@ -259,6 +259,16 @@ html[data-theme="light"] body #main footer[data-framer-name="Footer"] .framer-te
 html[data-theme="light"] body #main footer[data-framer-name="Footer"] :is(button,input[type="submit"]) {
   color: #ffffff !important;
 }
+/* The shared brand footer uses the white logo on a navy surface. */
+html[data-theme="light"] #main footer:has(a[data-framer-name="Logo"]) {
+  background: #07337d !important;
+  border-color: #06265c !important;
+}
+html[data-theme="light"] #main footer:has(a[data-framer-name="Logo"]) :is(h1,h2,h3,h4,h5,h6,p,li,span,a,.framer-text) {
+  color: #ffffff !important;
+  --framer-text-color: #ffffff !important;
+  --extracted-r6o4lv: #ffffff !important;
+}
 html[data-theme="light"] footer a[data-framer-name="Logo"]:has(> [data-framer-name="Graphic"]) {
   background: url('/images/syncrotrex-brand-horizontal-white.svg') center center / 220px auto no-repeat !important;
   background-position: center center !important;
@@ -367,10 +377,9 @@ footer a[href*="#social-media-marketing"] {
   white-space: normal !important;
   line-height: 1.3;
 }
-html[data-theme="light"] [style*="background"][style*="--token-a888adc2"] [data-framer-component-type="SVG"],
-html[data-theme="light"] [style*="background"][style*="129, 74, 200"] [data-framer-component-type="SVG"] { fill: #fff !important; color: #fff !important; }
-html[data-theme="light"] :is([style*="background"][style*="--token-a888adc2"],[style*="background"][style*="129, 74, 200"]) svg[stroke]:not([stroke="none"]),
-html[data-theme="light"] :is([style*="background"][style*="--token-a888adc2"],[style*="background"][style*="129, 74, 200"]) svg [stroke]:not([stroke="none"]) { stroke: #fff !important; }
+html[data-theme="light"] :is([style*="background-color: var(--token-a888adc2"],[style*="background-color: rgb(129, 74, 200"],[style*="background-color: rgba(129, 74, 200"]) [data-framer-component-type="SVG"] { fill: #fff !important; color: #fff !important; }
+html[data-theme="light"] :is([style*="background-color: var(--token-a888adc2"],[style*="background-color: rgb(129, 74, 200"],[style*="background-color: rgba(129, 74, 200"]) svg[stroke]:not([stroke="none"]),
+html[data-theme="light"] :is([style*="background-color: var(--token-a888adc2"],[style*="background-color: rgb(129, 74, 200"],[style*="background-color: rgba(129, 74, 200"]) svg [stroke]:not([stroke="none"]) { stroke: #fff !important; }
 html[data-theme="light"] svg :is([fill="white"],[fill="#fff"],[fill="#ffffff"],[fill="rgb(255, 255, 255)"]) { fill: #1f1c16; }
 
 html[data-theme="light"] #syncrotrex-modal-box { background: #fff !important; color: #121114 !important; border-color: #e6dfd0 !important; box-shadow: 0 24px 60px #3d2c0526 !important; }
