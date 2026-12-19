@@ -136,10 +136,12 @@ html[data-theme="light"] svg :is([stroke="#5d27d8"],[stroke="#4d1bbb"],[stroke="
 }
 
 /* Use the supplied artwork in light mode; keep the original logo in dark mode. */
-html[data-theme="light"] a[data-framer-name="Logo"]:has(> [data-framer-name="Graphic"]) {
+html[data-theme="light"] nav a[data-framer-name="Logo"]:has(> [data-framer-name="Graphic"]) {
   position: relative;
-  background: url('/images/syncrotrex-light-horizontal.png') center center / 190px auto no-repeat !important;
-  min-width: 190px;
+  background: url('/images/syncrotrex-light-horizontal.png') center center / 174px auto no-repeat !important;
+  width: 174px;
+  min-width: 174px;
+  height: 52px !important;
 }
 html[data-theme="light"][data-theme-logo-ready="true"] a[data-framer-name="Logo"]:has(> [data-framer-name="Graphic"]) > * { visibility: hidden !important; }
 @media (forced-colors: active) {
@@ -174,9 +176,11 @@ html[data-theme="light"] footer[data-framer-name="Footer"] a[data-framer-name="L
   height: 105px;
 }
 @media (max-width: 809px) {
-  html[data-theme="light"] a[data-framer-name="Logo"]:has(> [data-framer-name="Graphic"]) {
-    min-width: 145px;
-    background-size: 145px auto !important;
+  html[data-theme="light"] nav a[data-framer-name="Logo"]:has(> [data-framer-name="Graphic"]) {
+    width: 132px;
+    min-width: 132px;
+    height: 44px !important;
+    background-size: 132px auto !important;
   }
 }
 html[data-theme="light"] [data-framer-name="graphics"]:has(.framer-smm-minimal) > div {
