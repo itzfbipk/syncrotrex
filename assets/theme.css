@@ -182,6 +182,35 @@ html[data-theme="light"] footer[data-framer-name="Footer"] a[data-framer-name="L
 html[data-theme="light"] [data-framer-name="graphics"]:has(.framer-smm-minimal) > div {
   filter: none;
 }
+/* The original dark-card fade makes light illustrations and their small labels disappear. */
+html[data-theme="light"] #services [data-framer-name="graphics"] > div,
+html[data-theme="light"] #services [data-framer-name="graphics"] [style*="mask-image"] {
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+html[data-theme="light"] #services [data-framer-name="graphics"] :is([style*="color: white"],[style*="color: rgba(255, 255, 255"],[style*="color: rgb(255, 255, 255"]) {
+  color: #33415e !important;
+}
+/* Some process highlights use literal purple values outside the theme tokens. */
+html[data-theme="light"] #process [style*="background-color: rgba(189, 78, 255"] {
+  background-color: #e5eefb !important;
+}
+html[data-theme="light"] #process :is([style*="border: 1px solid rgba(189, 78, 255"],[style*="border: 1px solid rgba(201, 110, 240"]) {
+  border-color: #9bb8df !important;
+}
+html[data-theme="light"] #process [style*="box-shadow: rgba(201, 110, 240"] {
+  box-shadow: 0 0 8px #07337d33 !important;
+}
+html[data-theme="light"] #process [style*="background-color: rgba(189, 78, 255, 0.8"] {
+  background-color: #07337d !important;
+}
+html[data-theme="light"] #process [style*="box-shadow: rgba(189, 78, 255"] {
+  box-shadow: 0 0 8px #07337d33 !important;
+}
+html[data-theme="light"] :is(#services,#process) svg[style*="129, 74, 200"] {
+  color: #07337d !important;
+  fill: #07337d !important;
+}
 html[data-theme="light"] .framer-smm-minimal {
   background-color: #ffffff !important;
   border-color: #d9e0eb !important;
