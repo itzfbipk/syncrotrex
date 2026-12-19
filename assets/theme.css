@@ -181,6 +181,7 @@ html[data-theme="light"] footer[data-framer-name="Footer"] a[data-framer-name="L
     min-width: 132px;
     height: 44px !important;
     background-size: 132px auto !important;
+    top: -6px;
   }
 }
 html[data-theme="light"] [data-framer-name="graphics"]:has(.framer-smm-minimal) > div {
