@@ -78,9 +78,29 @@
     refresh();
   });
   document.body.appendChild(button);
+  function addSocialMediaNavLink() {
+    for (const links of document.querySelectorAll('nav [data-framer-name="Links"]')) {
+      if (links.querySelector('a[href="/#social-media-marketing"]')) continue;
+      const blog = [...links.querySelectorAll('a')].find(link => link.textContent.trim() === 'Blog');
+      if (!blog) continue;
+      const social = blog.cloneNode(true);
+      social.href = '/#social-media-marketing';
+      social.setAttribute('data-framer-name', 'Social Media Marketing');
+      social.removeAttribute('data-framer-page-link-current');
+      const label = social.querySelector('p');
+      if (label) label.textContent = 'Social Media Marketing';
+      const inner = social.querySelector('[data-framer-name]');
+      if (inner) inner.setAttribute('data-framer-name', 'Social Media Marketing');
+      blog.after(social);
+    }
+  }
+  addSocialMediaNavLink();
   const pending = new Set();
   let scheduled = false;
   new MutationObserver(records => {
+    if (records.some(record => record.target.closest?.('nav') || [...record.addedNodes].some(node => node.nodeType === 1 && (node.matches?.('nav') || node.querySelector?.('nav'))))) {
+      addSocialMediaNavLink();
+    }
     if (root.getAttribute('data-theme') !== 'light') return;
     for (const record of records) for (const node of record.addedNodes) if (node.nodeType === 1) pending.add(node);
     if (scheduled || !pending.size) return;
