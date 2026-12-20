@@ -25,15 +25,16 @@ const mobile = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.
 </svg>\n`;
 fs.writeFileSync(path.join(__dirname, '../images/syncrotrex-mobile.svg'), mobile);
 
-// Keep the same shapes, but lift navy and silver tones for contrast on black.
+// Keep the same shapes in neutral white and silver for the dark theme.
 const darkArtwork = artwork.replace(/fill="#([0-9a-f]{6})"/gi, (_, hex) => {
   const [r, g, b] = [0, 2, 4].map(offset => parseInt(hex.slice(offset, offset + 2), 16));
   let channels;
   if (b > r * 1.35 && b > g * 1.2) {
     const lift = Math.min(1, b / 160);
-    channels = [95 + lift * 35, 145 + lift * 35, 215 + lift * 30];
+    const white = 230 + lift * 20;
+    channels = [white, white, white];
   } else {
-    const silver = 195 + ((r + g + b) / 3) * .23;
+    const silver = 170 + ((r + g + b) / 3) * .33;
     channels = [silver, silver, silver];
   }
   return `fill="#${channels.map(value => Math.round(value).toString(16).padStart(2, '0')).join('')}"`;

@@ -15,6 +15,10 @@ test('supplied vector logo is used across both site layouts', () => {
   assert.deepEqual(paths(mobile), paths(original).slice(1));
   assert.deepEqual(paths(dark).map(item => item.match(/d="([^"]+)"/)[1]),
     paths(original).slice(1).map(item => item.match(/d="([^"]+)"/)[1]));
+  for (const [, hex] of dark.matchAll(/fill="#([0-9a-f]{6})"/gi)) {
+    assert.equal(hex.slice(0, 2), hex.slice(2, 4));
+    assert.equal(hex.slice(2, 4), hex.slice(4, 6));
+  }
   assert.notEqual(dark, mobile);
   assert.match(mobile, /viewBox="245 510 1120 135"/);
   assert.match(read('assets/theme.css'), /syncrotrex-horizontal\.svg/);
