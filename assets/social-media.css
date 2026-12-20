@@ -50,8 +50,8 @@ html[data-theme="dark"] .social-page .closing-panel{border-color:#244064;backgro
 .social-page .site-footer{--footer-ink:#27334a;--footer-line:#d8e1ec;border-top:2px solid var(--footer-line);background:radial-gradient(ellipse 55% 85% at 50% 0%,#e8f0fc 0%,#fff 72%)!important;color:var(--footer-ink)!important}
 html[data-theme="dark"] .social-page .site-footer{--footer-ink:#f4f6fb;--footer-line:#30343d;border-top-color:var(--footer-line);background:radial-gradient(ellipse 55% 85% at 50% 0%,#142239 0%,#050608 72%)!important;color:var(--footer-ink)!important}
 .social-page .footer-main{display:grid;grid-template-columns:minmax(250px,2.2fr) repeat(4,minmax(105px,1fr));gap:28px;padding-block:62px 60px}
-.social-page .footer-brand img{width:220px;height:auto;display:block;background:transparent;border-radius:0;padding:0}
-html[data-theme="dark"] .social-page .footer-brand img{background:#fff;border-radius:3px;padding:3px}
+.social-page .footer-brand img{width:220px;height:auto;display:block;background:transparent;border-radius:0;padding:0;mix-blend-mode:multiply}
+html[data-theme="dark"] .social-page .footer-brand img{background:#fff;border-radius:3px;padding:3px;mix-blend-mode:normal}
 .social-page .footer-brand p{max-width:280px;margin-top:22px;font-size:15px;line-height:1.5}
 .social-page .footer-group h2{margin-bottom:12px;font-size:15px;font-weight:600;color:var(--footer-ink)!important}
 .social-page .footer-group a{display:block;width:fit-content;margin-top:8px;font-size:15px;line-height:1.4}
