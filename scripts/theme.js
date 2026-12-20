@@ -97,6 +97,14 @@
     }
   }
   addSocialMediaNavLink();
+  document.addEventListener('click', function (event) {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest?.('nav a[href="/social-media-marketing/"]');
+    if (!link) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    window.location.assign(link.href);
+  }, true);
   const pending = new Set();
   let scheduled = false;
   new MutationObserver(records => {
