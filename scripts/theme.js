@@ -83,7 +83,9 @@
       if (links.querySelector('a[href="/#social-media-marketing"]')) continue;
       const blog = [...links.querySelectorAll('a')].find(link => link.textContent.trim() === 'Blog');
       if (!blog) continue;
-      const social = blog.cloneNode(true);
+      const item = blog.parentElement === links ? blog : blog.parentElement;
+      const copy = item.cloneNode(true);
+      const social = copy.matches('a') ? copy : copy.querySelector('a');
       social.href = '/#social-media-marketing';
       social.setAttribute('data-framer-name', 'Social Media Marketing');
       social.removeAttribute('data-framer-page-link-current');
@@ -91,7 +93,7 @@
       if (label) label.textContent = 'Social Media Marketing';
       const inner = social.querySelector('[data-framer-name]');
       if (inner) inner.setAttribute('data-framer-name', 'Social Media Marketing');
-      blog.after(social);
+      item.after(copy);
     }
   }
   addSocialMediaNavLink();
