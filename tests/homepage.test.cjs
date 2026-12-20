@@ -13,12 +13,17 @@ test('supplied vector logo is used across both site layouts', () => {
   const paths = svg => [...svg.matchAll(/<path\b[^>]*\/>/g)].map(match => match[0]);
   assert.deepEqual(paths(horizontal), paths(original).slice(1));
   assert.deepEqual(paths(mobile), paths(original).slice(1));
-  assert.deepEqual(paths(dark).map(item => item.match(/d="([^"]+)"/)[1]),
-    paths(original).slice(1).map(item => item.match(/d="([^"]+)"/)[1]));
-  for (const [, hex] of dark.matchAll(/fill="#([0-9a-f]{6})"/gi)) {
+  const darkPaths = paths(dark);
+  const geometry = paths(original).slice(1).map(item => item.match(/d="([^"]+)"/)[1]);
+  assert.equal(darkPaths.length, geometry.length * 2);
+  assert.deepEqual(darkPaths.slice(0, geometry.length).map(item => item.match(/d="([^"]+)"/)[1]), geometry);
+  assert.deepEqual(darkPaths.slice(geometry.length).map(item => item.match(/d="([^"]+)"/)[1]), geometry);
+  const wordmark = dark.match(/<g id="wordmark">([\s\S]*?)<\/g>/)[1];
+  for (const [, hex] of wordmark.matchAll(/fill="#([0-9a-f]{6})"/gi)) {
     assert.equal(hex.slice(0, 2), hex.slice(2, 4));
     assert.equal(hex.slice(2, 4), hex.slice(4, 6));
   }
+  assert.match(dark.match(/<g id="symbol">([\s\S]*?)<\/g>/)[1], /fill="#[0-9a-f]{6}"/i);
   assert.notEqual(dark, mobile);
   assert.match(mobile, /viewBox="245 510 1120 135"/);
   assert.match(read('assets/theme.css'), /syncrotrex-horizontal\.svg/);

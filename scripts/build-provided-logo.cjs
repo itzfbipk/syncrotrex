@@ -25,19 +25,30 @@ const mobile = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.
 </svg>\n`;
 fs.writeFileSync(path.join(__dirname, '../images/syncrotrex-mobile.svg'), mobile);
 
-// Keep the same shapes in neutral white and silver for the dark theme.
-const darkArtwork = artwork.replace(/fill="#([0-9a-f]{6})"/gi, (_, hex) => {
+// The original dark treatment uses a purple symbol and white wordmark.
+function recolor(darkMark) {
+  return artwork.replace(/fill="#([0-9a-f]{6})"/gi, (_, hex) => {
   const [r, g, b] = [0, 2, 4].map(offset => parseInt(hex.slice(offset, offset + 2), 16));
   let channels;
   if (b > r * 1.35 && b > g * 1.2) {
     const lift = Math.min(1, b / 160);
-    const white = 230 + lift * 20;
-    channels = [white, white, white];
+    if (darkMark) channels = [105 + lift * 45, 45 + lift * 35, 180 + lift * 45];
+    else {
+      const white = 230 + lift * 20;
+      channels = [white, white, white];
+    }
   } else {
     const silver = 170 + ((r + g + b) / 3) * .33;
     channels = [silver, silver, silver];
   }
   return `fill="#${channels.map(value => Math.round(value).toString(16).padStart(2, '0')).join('')}"`;
-});
-fs.writeFileSync(path.join(__dirname, '../images/syncrotrex-horizontal-dark.svg'), output.replace(artwork, darkArtwork));
-fs.writeFileSync(path.join(__dirname, '../images/syncrotrex-mobile-dark.svg'), mobile.replace(artwork, darkArtwork));
+  });
+}
+function darkVersion(svg) {
+  return svg.replace(`<g id="original-artwork">${artwork}</g>`,
+    `<g id="symbol">${recolor(true)}</g><g id="wordmark">${recolor(false)}</g>`)
+    .replace('xlink:href="#original-artwork"', 'xlink:href="#symbol"')
+    .replace('xlink:href="#original-artwork"', 'xlink:href="#wordmark"');
+}
+fs.writeFileSync(path.join(__dirname, '../images/syncrotrex-horizontal-dark.svg'), darkVersion(output));
+fs.writeFileSync(path.join(__dirname, '../images/syncrotrex-mobile-dark.svg'), darkVersion(mobile));
