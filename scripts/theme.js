@@ -5,7 +5,7 @@
   if (typeof Image === 'function') {
     const lightLogo = new Image();
     lightLogo.onload = () => root.setAttribute('data-theme-logo-ready', 'true');
-    lightLogo.src = '/images/syncrotrex-brand-horizontal.svg';
+    lightLogo.src = '/images/syncrotrex-light-horizontal.png';
   }
   const button = document.createElement('button');
   button.id = 'syncrotrex-theme-toggle';

@@ -227,10 +227,11 @@ html[data-theme="light"] #process [style*="pulseDotPurple"] {
   box-shadow: 0 0 6px #07337d33 !important;
 }
 
-/* Use the supplied artwork in light mode; keep the original logo in dark mode. */
+/* Use the supplied original mark and wordmark in light mode. */
 html[data-theme="light"] nav a[data-framer-name="Logo"]:has(> [data-framer-name="Graphic"]) {
   position: relative;
-  background: url('/images/syncrotrex-brand-horizontal.svg') center center / 190px auto no-repeat !important;
+  background: url('/images/syncrotrex-light-horizontal.png') center center / 108% auto no-repeat !important;
+  mix-blend-mode: multiply;
   width: 190px;
   min-width: 190px;
   height: 52px !important;
@@ -258,8 +259,9 @@ html[data-theme="light"] footer[name="Copyright"] {
   border-top: 1px solid #d9e0eb !important;
 }
 html[data-theme="light"] footer a[data-framer-name="Logo"]:has(> [data-framer-name="Graphic"]) {
-  background: url('/images/syncrotrex-brand-horizontal.svg') center center / 220px auto no-repeat !important;
+  background: url('/images/syncrotrex-light-horizontal.png') center center / 108% auto no-repeat !important;
   background-position: center center !important;
+  mix-blend-mode: multiply;
   width: 220px;
   min-width: 220px;
   height: 65px !important;
@@ -269,7 +271,7 @@ html[data-theme="light"] footer a[data-framer-name="Logo"]:has(> [data-framer-na
     width: 160px;
     min-width: 160px;
     height: 44px !important;
-    background-size: 160px auto !important;
+    background-size: 108% auto !important;
     top: -6px;
   }
 }
