@@ -242,35 +242,23 @@ html[data-theme="light"][data-theme-logo-ready="true"] a[data-framer-name="Logo"
 html[data-theme="light"] a[data-framer-name="Logo"]:has(> [data-framer-name="Graphic"])::after {
   content: 'Syncrotrex'; position: absolute; inset: 0; font-size: 0;
 }
-html[data-theme="light"] body #main footer[data-framer-name="Footer"] {
-  background: #ffffff !important;
-  border-color: #d9e0eb !important;
-}
-html[data-theme="light"] footer[data-framer-name="Footer"] :is(h1,h2,h3,h4,h5,h6,p,li,span,a,.framer-text) {
-  color: #12213b !important;
-  --framer-text-color: #12213b !important;
-  --extracted-r6o4lv: #12213b !important;
-}
-html[data-theme="light"] body #main footer[data-framer-name="Footer"] .framer-text {
-  color: #12213b !important;
-  --framer-text-color: #12213b !important;
-  --extracted-r6o4lv: #12213b !important;
-}
-html[data-theme="light"] body #main footer[data-framer-name="Footer"] :is(button,input[type="submit"]) {
-  color: #ffffff !important;
-}
-/* The shared brand footer uses the white logo on a navy surface. */
+/* Match the dark footer's gradient and dividing lines in the light palette. */
 html[data-theme="light"] #main footer:has(a[data-framer-name="Logo"]) {
-  background: #07337d !important;
-  border-color: #06265c !important;
+  background-color: #ffffff !important;
+  background-image: radial-gradient(50% 50% at 50% 3.4%, #dce8f9 0%, rgba(220, 232, 249, 0) 100%) !important;
+  border-top: 1px solid #d9e0eb !important;
 }
 html[data-theme="light"] #main footer:has(a[data-framer-name="Logo"]) :is(h1,h2,h3,h4,h5,h6,p,li,span,a,.framer-text) {
-  color: #ffffff !important;
-  --framer-text-color: #ffffff !important;
-  --extracted-r6o4lv: #ffffff !important;
+  color: #12213b !important;
+  --framer-text-color: #12213b !important;
+  --extracted-r6o4lv: #12213b !important;
+}
+html[data-theme="light"] #main footer[name="Copyright"] {
+  background: #ffffff !important;
+  border-top: 1px solid #d9e0eb !important;
 }
 html[data-theme="light"] footer a[data-framer-name="Logo"]:has(> [data-framer-name="Graphic"]) {
-  background: url('/images/syncrotrex-brand-horizontal-white.svg') center center / 220px auto no-repeat !important;
+  background: url('/images/syncrotrex-brand-horizontal.svg') center center / 220px auto no-repeat !important;
   background-position: center center !important;
   width: 220px;
   min-width: 220px;
