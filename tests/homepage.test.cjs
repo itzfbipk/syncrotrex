@@ -30,3 +30,15 @@ test('footer links to social media marketing on every exported page', () => {
   assert.match(read('scripts/main-v25.mjs'), /children:`Social Media Marketing`/);
   assert.match(read('scripts/chunk-04.mjs'), /qizyG_qil: `social-media-marketing`/);
 });
+
+test('social media navigation opens a dedicated service page', () => {
+  const page = read('social-media-marketing/index.html');
+  const nav = read('scripts/theme.js');
+  assert.match(nav, /social\.href = '\/social-media-marketing\/'/);
+  assert.match(page, /<h1>Grow Your Brand Online<\/h1>/);
+  assert.match(page, /Content Strategy/);
+  assert.match(page, /Account Management/);
+  assert.match(page, /Paid Social &amp; Growth/);
+  assert.match(page, /href="\/social-media-marketing\/" aria-current="page"/);
+  assert.match(read('sitemap.xml'), /https:\/\/www\.syncrotrex\.com\/social-media-marketing\//);
+});

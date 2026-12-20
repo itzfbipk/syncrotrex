@@ -80,13 +80,13 @@
   document.body.appendChild(button);
   function addSocialMediaNavLink() {
     for (const links of document.querySelectorAll('nav [data-framer-name="Links"]')) {
-      if (links.querySelector('a[href="/#social-media-marketing"]')) continue;
+      if (links.querySelector('a[href="/social-media-marketing/"]')) continue;
       const blog = [...links.querySelectorAll('a')].find(link => link.textContent.trim() === 'Blog');
       if (!blog) continue;
       const item = blog.parentElement === links ? blog : blog.parentElement;
       const copy = item.cloneNode(true);
       const social = copy.matches('a') ? copy : copy.querySelector('a');
-      social.href = '/#social-media-marketing';
+      social.href = '/social-media-marketing/';
       social.setAttribute('data-framer-name', 'Social Media Marketing');
       social.removeAttribute('data-framer-page-link-current');
       const label = social.querySelector('p');
