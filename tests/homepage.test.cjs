@@ -36,6 +36,16 @@ test('homepage renders the social media service and no pricing section', () => {
   assert.doesNotMatch(runtime, /"data-framer-name": `Pricing`/);
 });
 
+test('light hero reuses the rotating circles in blue', () => {
+  const runtime = read('scripts/xELU-v33.mjs');
+  const theme = read('assets/theme.css');
+  assert.match(runtime, /"data-framer-name": `Big Circle`/);
+  assert.match(runtime, /"data-framer-name": `Small circle`/);
+  assert.match(theme, /\[data-framer-name="BG"\] \{\s*display: flex !important/);
+  assert.match(theme, /\[data-framer-name="Big Circle"\] \{\s*background: linear-gradient\([^;]*#23549b/);
+  assert.match(theme, /prefers-reduced-motion: reduce/);
+});
+
 test('footer links to social media marketing on every exported page', () => {
   const files = ['index.html', 'about/index.html', 'contact/index.html', 'blog/index.html',
     'privacy/index.html', 'terms/index.html', 'cookies/index.html', '404/index.html', 'animation.html',
