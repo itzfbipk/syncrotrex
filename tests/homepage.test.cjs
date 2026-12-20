@@ -42,7 +42,7 @@ test('light hero reuses the rotating circles in blue', () => {
   assert.match(runtime, /"data-framer-name": `Big Circle`/);
   assert.match(runtime, /"data-framer-name": `Small circle`/);
   assert.match(theme, /\[data-framer-name="BG"\] \{\s*display: flex !important/);
-  assert.match(theme, /\[data-framer-name="Big Circle"\] \{\s*background: linear-gradient\([^;]*#23549b/);
+  assert.match(theme, /\[data-framer-name="Big Circle"\] \{\s*background: linear-gradient\([^;]*#0a3d83/);
   assert.match(theme, /prefers-reduced-motion: reduce/);
 });
 

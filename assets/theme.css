@@ -142,14 +142,14 @@ html[data-theme="light"] [data-framer-name="Hero section"] [data-framer-name="Vo
 }
 html[data-theme="light"] [data-framer-name="Hero section"] [data-framer-name="BG"] {
   display: flex !important;
-  opacity: .42 !important;
+  opacity: .6 !important;
   pointer-events: none;
 }
 html[data-theme="light"] [data-framer-name="Hero section"] [data-framer-name="Big Circle"] {
-  background: linear-gradient(229deg, #b7d1f6 13%, rgba(38, 91, 165, 0) 35%, rgba(38, 91, 165, 0) 64%, #23549b 88%) !important;
+  background: linear-gradient(229deg, #8fb5e8 13%, rgba(15, 68, 137, 0) 35%, rgba(15, 68, 137, 0) 64%, #0a3d83 88%) !important;
 }
 html[data-theme="light"] [data-framer-name="Hero section"] [data-framer-name="Small circle"] {
-  background: linear-gradient(141deg, #b7d1f6 13%, rgba(38, 91, 165, 0) 35%, rgba(38, 91, 165, 0) 64%, #23549b 88%) !important;
+  background: linear-gradient(141deg, #8fb5e8 13%, rgba(15, 68, 137, 0) 35%, rgba(15, 68, 137, 0) 64%, #0a3d83 88%) !important;
 }
 @media (prefers-reduced-motion: reduce) {
   html[data-theme="light"] [data-framer-name="Hero section"] [data-framer-name="BG"] { display: none !important; }
