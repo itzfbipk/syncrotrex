@@ -40,10 +40,12 @@ test('social media navigation opens a dedicated service page', () => {
   assert.match(page, /Account Management/);
   assert.match(page, /Paid Social &amp; Growth/);
   assert.match(page, /Influencer Promotions/);
-  for (const name of ['content-strategy', 'account-management', 'paid-growth', 'influencer-promotions']) {
-    assert.match(page, new RegExp(`src="/images/social-${name}\\.svg"`));
-    assert.ok(fs.existsSync(path.join(root, `images/social-${name}.svg`)));
+  for (const name of ['content', 'management', 'growth', 'influencer']) {
+    assert.match(page, new RegExp(`src="/images/social-${name}-photo\\.jpg"`));
+    assert.ok(fs.existsSync(path.join(root, `images/social-${name}-photo.jpg`)));
   }
+  for (const heading of ['Links', 'Pages', 'Legal', 'Socials']) assert.match(page, new RegExp(`<h2>${heading}</h2>`));
+  assert.match(page, /Join our newsletter/);
   assert.match(page, /href="\/social-media-marketing\/" aria-current="page"/);
   assert.match(read('sitemap.xml'), /https:\/\/www\.syncrotrex\.com\/social-media-marketing\//);
 });
