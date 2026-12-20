@@ -12,7 +12,7 @@ html[data-theme="dark"] body.social-page{--page-bg:#050608;--page-text:#f4f6fb;-
 .social-page .nav-shell{height:68px;width:min(1220px,calc(100% - 48px));margin:auto;display:flex;align-items:center;justify-content:space-between;gap:24px;background:var(--page-bg)}
 .social-page .brand,.social-page .footer-brand a{display:flex;align-items:center;flex:none}
 .social-page .brand img{display:block;width:184px;height:auto;max-height:54px;object-fit:contain}
-html[data-theme="dark"] .social-page .brand img,html[data-theme="dark"] .social-page .footer-brand img{filter:brightness(0) invert(1)}
+.social-page .logo-dark{display:none}html[data-theme="dark"] .social-page .logo-light{display:none}html[data-theme="dark"] .social-page .logo-dark{display:block}
 .social-page .nav-actions,.social-page .nav-links{display:flex;align-items:center}
 .social-page .nav-actions{gap:26px}
 .social-page .nav-links{gap:27px;white-space:nowrap}

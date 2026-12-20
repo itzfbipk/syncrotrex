@@ -24,3 +24,19 @@ const mobile = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.
 <svg x="280" y="64" width="920" height="111" viewBox="245 510 1120 135"><use xlink:href="#original-artwork"/></svg>
 </svg>\n`;
 fs.writeFileSync(path.join(__dirname, '../images/syncrotrex-mobile.svg'), mobile);
+
+// Keep the same shapes, but lift navy and silver tones for contrast on black.
+const darkArtwork = artwork.replace(/fill="#([0-9a-f]{6})"/gi, (_, hex) => {
+  const [r, g, b] = [0, 2, 4].map(offset => parseInt(hex.slice(offset, offset + 2), 16));
+  let channels;
+  if (b > r * 1.35 && b > g * 1.2) {
+    const lift = Math.min(1, b / 160);
+    channels = [95 + lift * 35, 145 + lift * 35, 215 + lift * 30];
+  } else {
+    const silver = 195 + ((r + g + b) / 3) * .23;
+    channels = [silver, silver, silver];
+  }
+  return `fill="#${channels.map(value => Math.round(value).toString(16).padStart(2, '0')).join('')}"`;
+});
+fs.writeFileSync(path.join(__dirname, '../images/syncrotrex-horizontal-dark.svg'), output.replace(artwork, darkArtwork));
+fs.writeFileSync(path.join(__dirname, '../images/syncrotrex-mobile-dark.svg'), mobile.replace(artwork, darkArtwork));
