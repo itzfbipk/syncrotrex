@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" role="img" aria-labelledby="title">
+<title id="title">Example creator collaboration and promotional content</title>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#e7f1fe"/><stop offset="1" stop-color="#f8fbff"/></linearGradient><linearGradient id="post" x2="0" y2="1"><stop stop-color="#6da1da"/><stop offset="1" stop-color="#0c438d"/></linearGradient></defs>
+<rect width="640" height="400" fill="url(#bg)"/>
+<circle cx="80" cy="55" r="118" fill="#c5dcf7" opacity=".55"/>
+<rect x="70" y="50" width="213" height="300" rx="17" fill="#fff" stroke="#ccdbed"/>
+<rect x="85" y="65" width="183" height="192" rx="10" fill="url(#post)"/>
+<circle cx="177" cy="131" r="37" fill="#d7e7f7"/>
+<path d="M121 222c6-37 27-54 56-54s50 17 56 54" fill="#d7e7f7"/>
+<rect x="99" y="274" width="126" height="8" rx="4" fill="#517398"/><rect x="99" y="290" width="147" height="6" rx="3" fill="#b5c9df"/><rect x="99" y="303" width="100" height="6" rx="3" fill="#d2deeb"/>
+<circle cx="100" cy="330" r="6" fill="#1d5da9"/><path d="M96 329l3 3 5-5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="114" y="334" fill="#456587" font-family="Arial,sans-serif" font-size="11" font-weight="700">Creator content</text>
+<path d="M291 199h43" stroke="#5d8dc6" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 8"/>
+<circle cx="337" cy="199" r="20" fill="#0a438e"/><path d="M331 199h12m-5-5 5 5-5 5" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M360 199h30" stroke="#5d8dc6" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 8"/>
+<rect x="394" y="72" width="175" height="256" rx="16" fill="#fff" stroke="#ccdbed"/>
+<text x="412" y="102" fill="#10294e" font-family="Arial,sans-serif" font-size="13" font-weight="700">Brand campaign</text>
+<rect x="412" y="120" width="139" height="108" rx="9" fill="#d6e7fa"/>
+<rect x="427" y="138" width="108" height="13" rx="4" fill="#fff"/><rect x="427" y="160" width="77" height="7" rx="3.5" fill="#4381c6"/><rect x="427" y="175" width="92" height="7" rx="3.5" fill="#8cb5e2"/>
+<rect x="427" y="196" width="66" height="18" rx="5" fill="#0b458f"/>
+<rect x="412" y="244" width="121" height="7" rx="3.5" fill="#587696"/><rect x="412" y="259" width="139" height="6" rx="3" fill="#b6c9df"/><rect x="412" y="272" width="102" height="6" rx="3" fill="#d2deeb"/>
+<rect x="412" y="292" width="112" height="23" rx="7" fill="#e1edfb"/>
+<text x="425" y="307" fill="#0c488f" font-family="Arial,sans-serif" font-size="10" font-weight="700">Sponsored post</text>
+</svg>

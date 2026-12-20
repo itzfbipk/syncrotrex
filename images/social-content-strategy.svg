@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" role="img" aria-labelledby="title">
+<title id="title">Example content calendar and post planning board</title>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#f6f9ff"/><stop offset="1" stop-color="#d9e8fb"/></linearGradient><linearGradient id="art" x2="1" y2="1"><stop stop-color="#1c5bab"/><stop offset="1" stop-color="#072657"/></linearGradient></defs>
+<rect width="640" height="400" fill="url(#bg)"/>
+<circle cx="550" cy="45" r="126" fill="#b9d2f4" opacity=".55"/>
+<rect x="54" y="42" width="532" height="316" rx="18" fill="#fff" stroke="#cbdaf0"/>
+<rect x="54" y="42" width="532" height="54" rx="18" fill="#eff5fd"/>
+<path d="M54 78h532" stroke="#d7e3f2"/>
+<circle cx="80" cy="69" r="5" fill="#7da8db"/><circle cx="97" cy="69" r="5" fill="#a4c2e6"/><circle cx="114" cy="69" r="5" fill="#c1d5ec"/>
+<text x="144" y="75" fill="#10294e" font-family="Arial,sans-serif" font-size="16" font-weight="700">Content calendar</text>
+<rect x="76" y="114" width="168" height="218" rx="12" fill="#f3f7fc"/>
+<text x="92" y="141" fill="#455c7b" font-family="Arial,sans-serif" font-size="12" font-weight="700">YOUR PLAN</text>
+<rect x="91" y="157" width="137" height="44" rx="8" fill="#fff" stroke="#d7e3f2"/>
+<rect x="103" y="169" width="27" height="20" rx="5" fill="#b9d3f3"/>
+<rect x="139" y="170" width="70" height="6" rx="3" fill="#6f88aa"/>
+<rect x="139" y="181" width="53" height="5" rx="2.5" fill="#c0d0e4"/>
+<rect x="91" y="211" width="137" height="44" rx="8" fill="#fff" stroke="#d7e3f2"/>
+<rect x="103" y="223" width="27" height="20" rx="5" fill="#8ab7e9"/>
+<rect x="139" y="224" width="64" height="6" rx="3" fill="#6f88aa"/>
+<rect x="139" y="235" width="44" height="5" rx="2.5" fill="#c0d0e4"/>
+<rect x="91" y="269" width="137" height="41" rx="8" fill="#dceafa"/>
+<text x="108" y="294" fill="#0b448d" font-family="Arial,sans-serif" font-size="12" font-weight="700">+ Add a post</text>
+<text x="272" y="138" fill="#455c7b" font-family="Arial,sans-serif" font-size="12" font-weight="700">WEEKLY PREVIEW</text>
+<rect x="271" y="155" width="136" height="158" rx="10" fill="#fff" stroke="#d5e2f1"/>
+<rect x="282" y="166" width="114" height="92" rx="7" fill="url(#art)"/>
+<circle cx="372" cy="186" r="20" fill="#77a6e0" opacity=".6"/>
+<path d="M294 237l32-36 20 21 15-14 25 29" fill="none" stroke="#d9eaff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="283" y="272" width="98" height="6" rx="3" fill="#6b84a3"/><rect x="283" y="284" width="70" height="5" rx="2.5" fill="#c4d1e1"/>
+<rect x="420" y="155" width="136" height="158" rx="10" fill="#fff" stroke="#d5e2f1"/>
+<rect x="431" y="166" width="114" height="92" rx="7" fill="#b8d3f2"/>
+<rect x="447" y="181" width="82" height="18" rx="4" fill="#fff" opacity=".85"/>
+<rect x="447" y="207" width="62" height="7" rx="3.5" fill="#3772ba"/>
+<rect x="447" y="222" width="74" height="7" rx="3.5" fill="#7aa7dc"/>
+<rect x="432" y="272" width="94" height="6" rx="3" fill="#6b84a3"/><rect x="432" y="284" width="68" height="5" rx="2.5" fill="#c4d1e1"/>
+</svg>
