@@ -16,3 +16,11 @@ const output = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.
 <svg x="280" y="48" width="920" height="164" viewBox="245 505 1120 200"><use xlink:href="#original-artwork"/></svg>
 </svg>\n`;
 fs.writeFileSync(path.join(__dirname, '../images/syncrotrex-horizontal.svg'), output);
+
+// On small screens, omit the tiny tagline and give the wordmark more space.
+const mobile = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="240" viewBox="0 0 1200 240" role="img" aria-label="Syncrotrex">
+<defs><g id="original-artwork">${artwork}</g></defs>
+<svg x="0" y="5" width="260" height="230" viewBox="510 30 540 480"><use xlink:href="#original-artwork"/></svg>
+<svg x="280" y="64" width="920" height="111" viewBox="245 510 1120 135"><use xlink:href="#original-artwork"/></svg>
+</svg>\n`;
+fs.writeFileSync(path.join(__dirname, '../images/syncrotrex-mobile.svg'), mobile);

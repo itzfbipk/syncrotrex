@@ -8,11 +8,17 @@ const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 test('supplied vector logo is used across both site layouts', () => {
   const original = read('images/syncrotrex-provided-logo.svg');
   const horizontal = read('images/syncrotrex-horizontal.svg');
+  const mobile = read('images/syncrotrex-mobile.svg');
   const paths = svg => [...svg.matchAll(/<path\b[^>]*\/>/g)].map(match => match[0]);
   assert.deepEqual(paths(horizontal), paths(original).slice(1));
+  assert.deepEqual(paths(mobile), paths(original).slice(1));
+  assert.match(mobile, /viewBox="245 510 1120 135"/);
   assert.match(read('assets/theme.css'), /syncrotrex-horizontal\.svg/);
+  assert.match(read('assets/theme.css'), /syncrotrex-mobile\.svg/);
   assert.match(read('scripts/theme.js'), /syncrotrex-horizontal\.svg/);
+  assert.match(read('scripts/theme.js'), /syncrotrex-mobile\.svg/);
   assert.equal((read('social-media-marketing/index.html').match(/syncrotrex-horizontal\.svg/g) || []).length, 2);
+  assert.equal((read('social-media-marketing/index.html').match(/syncrotrex-mobile\.svg/g) || []).length, 2);
 });
 
 test('homepage renders the social media service and no pricing section', () => {

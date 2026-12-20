@@ -3,9 +3,14 @@
   if (document.getElementById('syncrotrex-theme-toggle')) return;
   const root = document.documentElement;
   if (typeof Image === 'function') {
-    const lightLogo = new Image();
-    lightLogo.onload = () => root.setAttribute('data-theme-logo-ready', 'true');
-    lightLogo.src = '/images/syncrotrex-horizontal.svg';
+    let loaded = 0;
+    for (const source of ['/images/syncrotrex-horizontal.svg', '/images/syncrotrex-mobile.svg']) {
+      const logo = new Image();
+      logo.onload = () => {
+        if (++loaded === 2) root.setAttribute('data-theme-logo-ready', 'true');
+      };
+      logo.src = source;
+    }
   }
   const button = document.createElement('button');
   button.id = 'syncrotrex-theme-toggle';

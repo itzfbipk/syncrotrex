@@ -268,11 +268,14 @@ html footer a[data-framer-name="Logo"]:has(> [data-framer-name="Graphic"]) {
 html[data-theme="dark"] footer a[data-framer-name="Logo"]:has(> [data-framer-name="Graphic"]) { filter: brightness(0) invert(1); }
 @media (max-width: 809px) {
   html nav a[data-framer-name="Logo"]:has(> [data-framer-name="Graphic"]) {
-    width: 160px;
-    min-width: 160px;
-    height: 44px !important;
+    background-image: url('/images/syncrotrex-mobile.svg') !important;
+    width: min(230px, calc(100vw - 112px));
+    min-width: 0;
+    height: 48px !important;
     background-size: contain !important;
-    top: -6px;
+  }
+  html footer a[data-framer-name="Logo"]:has(> [data-framer-name="Graphic"]) {
+    background-image: url('/images/syncrotrex-mobile.svg') !important;
   }
 }
 html[data-theme="light"] [data-framer-name="graphics"]:has(.framer-smm-minimal) > div {
