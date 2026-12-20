@@ -5,6 +5,16 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 
+test('supplied vector logo is used across both site layouts', () => {
+  const original = read('images/syncrotrex-provided-logo.svg');
+  const horizontal = read('images/syncrotrex-horizontal.svg');
+  const paths = svg => [...svg.matchAll(/<path\b[^>]*\/>/g)].map(match => match[0]);
+  assert.deepEqual(paths(horizontal), paths(original).slice(1));
+  assert.match(read('assets/theme.css'), /syncrotrex-horizontal\.svg/);
+  assert.match(read('scripts/theme.js'), /syncrotrex-horizontal\.svg/);
+  assert.equal((read('social-media-marketing/index.html').match(/syncrotrex-horizontal\.svg/g) || []).length, 2);
+});
+
 test('homepage renders the social media service and no pricing section', () => {
   const page = read('index.html');
   const runtime = read('scripts/xELU-v33.mjs');

@@ -12,7 +12,7 @@ html[data-theme="dark"] body.social-page{--page-bg:#050608;--page-text:#f4f6fb;-
 .social-page .nav-shell{height:68px;width:min(1220px,calc(100% - 48px));margin:auto;display:flex;align-items:center;justify-content:space-between;gap:24px;background:var(--page-bg)}
 .social-page .brand,.social-page .footer-brand a{display:flex;align-items:center;flex:none}
 .social-page .brand img{display:block;width:184px;height:auto;max-height:54px;object-fit:contain}
-html[data-theme="dark"] .social-page .brand img,html[data-theme="dark"] .social-page .footer-brand img{background:#fff;border-radius:3px;padding:4px}
+html[data-theme="dark"] .social-page .brand img,html[data-theme="dark"] .social-page .footer-brand img{filter:brightness(0) invert(1)}
 .social-page .nav-actions,.social-page .nav-links{display:flex;align-items:center}
 .social-page .nav-actions{gap:26px}
 .social-page .nav-links{gap:27px;white-space:nowrap}
@@ -51,7 +51,7 @@ html[data-theme="dark"] .social-page .closing-panel{border-color:#244064;backgro
 html[data-theme="dark"] .social-page .site-footer{--footer-ink:#f4f6fb;--footer-line:#30343d;border-top-color:var(--footer-line);background:radial-gradient(ellipse 55% 85% at 50% 0%,#142239 0%,#050608 72%)!important;color:var(--footer-ink)!important}
 .social-page .footer-main{display:grid;grid-template-columns:minmax(250px,2.2fr) repeat(4,minmax(105px,1fr));gap:28px;padding-block:62px 60px}
 .social-page .footer-brand img{width:220px;height:auto;display:block;background:transparent;border-radius:0;padding:0;mix-blend-mode:multiply}
-html[data-theme="dark"] .social-page .footer-brand img{background:#fff;border-radius:3px;padding:3px;mix-blend-mode:normal}
+html[data-theme="dark"] .social-page .footer-brand img{background:transparent;border-radius:0;padding:0;mix-blend-mode:normal}
 .social-page .footer-brand p{max-width:280px;margin-top:22px;font-size:15px;line-height:1.5}
 .social-page .footer-group h2{margin-bottom:12px;font-size:15px;font-weight:600;color:var(--footer-ink)!important}
 .social-page .footer-group a{display:block;width:fit-content;margin-top:8px;font-size:15px;line-height:1.4}

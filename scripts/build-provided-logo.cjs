@@ -1,0 +1,18 @@
+const fs = require('node:fs');
+const path = require('node:path');
+
+const source = fs.readFileSync(path.join(__dirname, '../images/syncrotrex-provided-logo.svg'), 'utf8');
+const paths = [...source.matchAll(/<path\b[^>]*\/>/g)].map(match => match[0]);
+if (paths.length < 2 || !paths[0].includes('fill="#FDFDFD"')) {
+  throw new Error('Unexpected supplied logo format');
+}
+
+// The supplied artwork stacks the mark above the wordmark. Reuse its exact
+// vector paths in a horizontal layout that fits the existing navigation.
+const artwork = paths.slice(1).join('');
+const output = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="260" viewBox="0 0 1200 260" role="img" aria-label="Syncrotrex">
+<defs><g id="original-artwork">${artwork}</g></defs>
+<svg x="0" y="15" width="260" height="230" viewBox="510 30 540 480"><use xlink:href="#original-artwork"/></svg>
+<svg x="280" y="48" width="920" height="164" viewBox="245 505 1120 200"><use xlink:href="#original-artwork"/></svg>
+</svg>\n`;
+fs.writeFileSync(path.join(__dirname, '../images/syncrotrex-horizontal.svg'), output);
