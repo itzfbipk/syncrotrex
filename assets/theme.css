@@ -243,17 +243,17 @@ html[data-theme="light"] a[data-framer-name="Logo"]:has(> [data-framer-name="Gra
   content: 'Syncrotrex'; position: absolute; inset: 0; font-size: 0;
 }
 /* Match the dark footer's gradient and dividing lines in the light palette. */
-html[data-theme="light"] #main footer:has(a[data-framer-name="Logo"]) {
+html[data-theme="light"] footer:has(a[data-framer-name="Logo"]) {
   background-color: #ffffff !important;
   background-image: radial-gradient(50% 50% at 50% 3.4%, #dce8f9 0%, rgba(220, 232, 249, 0) 100%) !important;
   border-top: 1px solid #d9e0eb !important;
 }
-html[data-theme="light"] #main footer:has(a[data-framer-name="Logo"]) :is(h1,h2,h3,h4,h5,h6,p,li,span,a,.framer-text) {
+html[data-theme="light"] footer:has(a[data-framer-name="Logo"]) :is(h1,h2,h3,h4,h5,h6,p,li,span,a,.framer-text) {
   color: #12213b !important;
   --framer-text-color: #12213b !important;
   --extracted-r6o4lv: #12213b !important;
 }
-html[data-theme="light"] #main footer[name="Copyright"] {
+html[data-theme="light"] footer[name="Copyright"] {
   background: #ffffff !important;
   border-top: 1px solid #d9e0eb !important;
 }
