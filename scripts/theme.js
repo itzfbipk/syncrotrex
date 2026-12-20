@@ -5,10 +5,10 @@
   if (typeof Image === 'function') {
     let loaded = 0;
     for (const source of ['/images/syncrotrex-horizontal.svg', '/images/syncrotrex-mobile.svg',
-      '/images/syncrotrex-horizontal-dark.svg', '/images/syncrotrex-mobile-dark.svg']) {
+      '/images/syncrotrex-logo-horizontal-darkmode.png']) {
       const logo = new Image();
       logo.onload = () => {
-        if (++loaded === 4) root.setAttribute('data-theme-logo-ready', 'true');
+        if (++loaded === 3) root.setAttribute('data-theme-logo-ready', 'true');
       };
       logo.src = source;
     }

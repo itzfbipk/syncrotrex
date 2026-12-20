@@ -9,31 +9,19 @@ test('supplied vector logo is used across both site layouts', () => {
   const original = read('images/syncrotrex-provided-logo.svg');
   const horizontal = read('images/syncrotrex-horizontal.svg');
   const mobile = read('images/syncrotrex-mobile.svg');
-  const dark = read('images/syncrotrex-mobile-dark.svg');
   const paths = svg => [...svg.matchAll(/<path\b[^>]*\/>/g)].map(match => match[0]);
   assert.deepEqual(paths(horizontal), paths(original).slice(1));
   assert.deepEqual(paths(mobile), paths(original).slice(1));
-  const darkPaths = paths(dark);
-  const geometry = paths(original).slice(1).map(item => item.match(/d="([^"]+)"/)[1]);
-  assert.equal(darkPaths.length, geometry.length * 2);
-  assert.deepEqual(darkPaths.slice(0, geometry.length).map(item => item.match(/d="([^"]+)"/)[1]), geometry);
-  assert.deepEqual(darkPaths.slice(geometry.length).map(item => item.match(/d="([^"]+)"/)[1]), geometry);
-  const wordmark = dark.match(/<g id="wordmark">([\s\S]*?)<\/g>/)[1];
-  for (const [, hex] of wordmark.matchAll(/fill="#([0-9a-f]{6})"/gi)) {
-    assert.equal(hex.slice(0, 2), hex.slice(2, 4));
-    assert.equal(hex.slice(2, 4), hex.slice(4, 6));
-  }
-  assert.match(dark.match(/<g id="symbol">([\s\S]*?)<\/g>/)[1], /fill="#[0-9a-f]{6}"/i);
-  assert.notEqual(dark, mobile);
+  assert.ok(fs.statSync(path.join(root, 'images/syncrotrex-logo-horizontal-darkmode.png')).size > 10000);
   assert.match(mobile, /viewBox="245 510 1120 135"/);
   assert.match(read('assets/theme.css'), /syncrotrex-horizontal\.svg/);
   assert.match(read('assets/theme.css'), /syncrotrex-mobile\.svg/);
-  assert.match(read('assets/theme.css'), /syncrotrex-mobile-dark\.svg/);
+  assert.match(read('assets/theme.css'), /syncrotrex-logo-horizontal-darkmode\.png/);
   assert.match(read('scripts/theme.js'), /syncrotrex-horizontal\.svg/);
   assert.match(read('scripts/theme.js'), /syncrotrex-mobile\.svg/);
   assert.equal((read('social-media-marketing/index.html').match(/syncrotrex-horizontal\.svg/g) || []).length, 2);
   assert.equal((read('social-media-marketing/index.html').match(/syncrotrex-mobile\.svg/g) || []).length, 2);
-  assert.equal((read('social-media-marketing/index.html').match(/syncrotrex-mobile-dark\.svg/g) || []).length, 2);
+  assert.equal((read('social-media-marketing/index.html').match(/syncrotrex-logo-horizontal-darkmode\.png/g) || []).length, 2);
 });
 
 test('homepage renders the social media service and no pricing section', () => {

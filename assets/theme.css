@@ -236,7 +236,7 @@ html nav a[data-framer-name="Logo"]:has(> [data-framer-name="Graphic"]) {
   height: 52px !important;
 }
 html[data-theme="dark"] nav a[data-framer-name="Logo"]:has(> [data-framer-name="Graphic"]) {
-  background-image: url('/images/syncrotrex-horizontal-dark.svg') !important;
+  background-image: url('/images/syncrotrex-logo-horizontal-darkmode.png') !important;
 }
 html[data-theme-logo-ready="true"] a[data-framer-name="Logo"]:has(> [data-framer-name="Graphic"]) > * { visibility: hidden !important; }
 @media (forced-colors: active) {
@@ -268,7 +268,7 @@ html footer a[data-framer-name="Logo"]:has(> [data-framer-name="Graphic"]) {
   height: 65px !important;
 }
 html[data-theme="dark"] footer a[data-framer-name="Logo"]:has(> [data-framer-name="Graphic"]) {
-  background-image: url('/images/syncrotrex-horizontal-dark.svg') !important;
+  background-image: url('/images/syncrotrex-logo-horizontal-darkmode.png') !important;
 }
 @media (max-width: 809px) {
   html nav a[data-framer-name="Logo"]:has(> [data-framer-name="Graphic"]) {
@@ -285,7 +285,7 @@ html[data-theme="dark"] footer a[data-framer-name="Logo"]:has(> [data-framer-nam
   }
   html[data-theme="dark"] nav a[data-framer-name="Logo"]:has(> [data-framer-name="Graphic"]),
   html[data-theme="dark"] footer a[data-framer-name="Logo"]:has(> [data-framer-name="Graphic"]) {
-    background-image: url('/images/syncrotrex-mobile-dark.svg') !important;
+    background-image: url('/images/syncrotrex-logo-horizontal-darkmode.png') !important;
   }
 }
 html[data-theme="light"] [data-framer-name="graphics"]:has(.framer-smm-minimal) > div {
