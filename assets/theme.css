@@ -273,6 +273,8 @@ html[data-theme="dark"] footer a[data-framer-name="Logo"]:has(> [data-framer-nam
     min-width: 0;
     height: 48px !important;
     background-size: contain !important;
+    top: -5px;
+    left: -6px;
   }
   html footer a[data-framer-name="Logo"]:has(> [data-framer-name="Graphic"]) {
     background-image: url('/images/syncrotrex-mobile.svg') !important;
