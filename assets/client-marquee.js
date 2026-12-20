@@ -11,8 +11,8 @@
     if (!strip) return;
 
     const caption = strip.querySelector("p.framer-text");
-    if (caption && caption.textContent !== "Trusted by 50+ businesses") {
-      caption.textContent = "Trusted by 50+ businesses";
+    if (caption && caption.textContent !== "Trusted by 20 businesses") {
+      caption.textContent = "Trusted by 20 businesses";
     }
 
     for (const logo of strip.querySelectorAll('[data-framer-name^="sample logo"]')) {

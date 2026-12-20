@@ -28,6 +28,14 @@ test('homepage renders the social media service and no pricing section', () => {
   const page = read('index.html');
   const runtime = read('scripts/xELU-v33.mjs');
   const entry = read('scripts/main-v25.mjs');
+  assert.match(page, /Trusted by 20 businesses/);
+  assert.match(runtime, /Trusted by 20 businesses/);
+  assert.match(read('assets/client-marquee.js'), /Trusted by 20 businesses/);
+  assert.doesNotMatch(page + runtime, /50\+ business(?:es)?/);
+  for (const file of ['about/index.html', 'animation.html', 'scripts/xELU-v25.mjs',
+    'scripts/xELU-v38.mjs', 'scripts/2snrshBMMPU1ahGKcLDDD4HdYotrc32ImZBjdInFUZ0-v3.mjs']) {
+    assert.match(read(file), /Trusted by 20 businesses/, file);
+  }
   assert.match(entry, /xELU-v33\.mjs/);
   assert.match(page, /href="\/scripts\/xELU-v33\.mjs"/);
   assert.match(runtime, /id: `social-media-marketing`/);

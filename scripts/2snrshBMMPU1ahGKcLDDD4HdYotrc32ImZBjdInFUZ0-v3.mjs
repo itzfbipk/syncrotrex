@@ -1758,7 +1758,7 @@ e(() => {
                               children: l(`p`, {
                                 className: `framer-styles-preset-x6ge9v`,
                                 "data-styles-preset": `D1fS_zrfW`,
-                                children: `Over 50+ business trust us`,
+                                children: `Trusted by 20 businesses`,
                               }),
                             }),
                             className: `framer-iae2b1`,
