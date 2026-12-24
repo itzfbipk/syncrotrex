@@ -84,6 +84,13 @@
     refresh();
   });
   document.body.appendChild(button);
+  const lightMenu = document.querySelector('#light-home .lh-mobile-menu');
+  if (lightMenu?.tagName === 'DETAILS') {
+    lightMenu.addEventListener('click', event => {
+      if (event.target.closest('nav a')) lightMenu.open = false;
+    });
+    button.addEventListener('click', () => { lightMenu.open = false; });
+  }
   function addSocialMediaNavLink() {
     for (const links of document.querySelectorAll('nav [data-framer-name="Links"]')) {
       if (links.querySelector('a[href="/social-media-marketing/"]')) continue;
