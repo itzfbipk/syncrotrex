@@ -39,7 +39,7 @@
     const nodes = container.querySelectorAll ? [container, ...container.querySelectorAll('div,span,a,button,section,nav,footer,h1,h2,h3,h4,h5,h6,p,strong,b,li,label')] : [];
     const updates = [];
     for (const node of nodes) {
-      if (!(node instanceof HTMLElement) || node === document.body || inspected.has(node) || node.closest('#syncrotrex-theme-toggle')) continue;
+      if (!(node instanceof HTMLElement) || node === document.body || inspected.has(node) || node.closest('#syncrotrex-theme-toggle') || node.closest('#light-home')) continue;
       inspected.add(node);
       const style = getComputedStyle(node);
       const bg = channels(style.backgroundColor);

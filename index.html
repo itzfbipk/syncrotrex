@@ -1,8 +1,9 @@
-<!DOCTYPE html><!-- Published Apr 2, 2026, 11:59 AM UTC --><html lang="en-US" class="lenis"><head>
+<!DOCTYPE html><!-- Published Apr 2, 2026, 11:59 AM UTC --><html lang="en-US" class="lenis" data-theme="light"><head>
 <script src="/scripts/theme-init.js"></script>
 <link rel="stylesheet" href="/assets/theme.css">
 <link rel="stylesheet" href="/assets/light-home.css">
 <script defer src="/scripts/theme.js"></script>
+<script defer src="/scripts/light-home.js"></script>
   <script id="core-loader-file-protocol-shim">(function(){if(location.protocol!=="file:")return;var M={"/cookies":"cookies/index.html","/terms":"terms/index.html","/privacy":"privacy/index.html","/404":"404/index.html","/about":"about/index.html","/blog/5-essential-saas-tools-to-streamline-your-business":"blog/5-essential-saas-tools-to-streamline-your-business/index.html","/blog/custom-software-vs-manual-work-how-automation-saves-time-money":"blog/custom-software-vs-manual-work-how-automation-saves-time-money/index.html","/blog/how-custom-software-is-transforming-operations":"blog/how-custom-software-is-transforming-operations/index.html","/blog":"blog/index.html","/blog/the-future-of-custom-software-how-custom-systems-drive-growth":"blog/the-future-of-custom-software-how-custom-systems-drive-growth/index.html","/contact":"contact/index.html","/":"index.html"};function norm(p){p=(p||"").split("?")[0].split("#")[0];return p.replace(/\/+$/,"")||"/"}function targetFor(route){var r=norm(route);var rel=M[r];if(!rel)return null;try{return new URL(rel,location.href)}catch(e){return null}}function go(route,useHistory){var t=targetFor(route);if(!t)return false;if(t.href===location.href){if(useHistory){try{history.replaceState(null,"",route)}catch(e){}}return true}location.href=t.href;return true}function patchHistory(fn){return function(s,t,u){if(typeof u!=="string"||u.charAt(0)!=="/"||u.charAt(1)==="/")return fn.apply(history,arguments);var t=targetFor(u);if(!t)return fn.apply(history,arguments);if(t.href===location.href)return fn.call(history,s,t,u);location.href=t.href}}history.pushState=patchHistory(history.pushState);history.replaceState=patchHistory(history.replaceState);document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(!a)return;var h=a.getAttribute("href");if(!h||h.charAt(0)!=="/"||h.charAt(1)==="/")return;e.preventDefault();go(h,false)},true);go("/",true)})();</script>
   <script id="core-loader-framercms-shim">(function(){function sliceBuf(ab,rangeParam){var u8=new Uint8Array(ab),parts=rangeParam.split(","),total=0,i,p,from,to,chunk;for(i=0;i<parts.length;i++){p=parts[i].split("-");from=+p[0];to=+p[1]+1;total+=to-from;}var out=new Uint8Array(total),off=0;for(i=0;i<parts.length;i++){p=parts[i].split("-");from=+p[0];to=+p[1]+1;chunk=u8.subarray(from,to);out.set(chunk,off);off+=chunk.length;}return out.buffer;}function getUrl(input){if(typeof input==="string")return input;if(input&&typeof input.url==="string")return input.url;return null;}function parse(u){try{return new URL(u,location.href)}catch(e){return null;}}function fixPath(u){var s=u.toString();if(s.indexOf("/assets/assets/")>=0)return new URL(s.replace("/assets/assets/","/assets/"));if(s.indexOf("/cms/")>=0&&/\.framercms/i.test(s))return new URL(s.replace("/cms/","/assets/"));return u;}function needs(u){return u&&/\.framercms$/i.test(u.pathname)&&u.searchParams.has("range");}function strip(u){u=fixPath(u);var range=u.searchParams.get("range");u.searchParams.delete("range");return{clean:u.toString(),range:range};}function responseFromSlice(res,ab,range){var body=sliceBuf(ab,range);var h=new Headers(res.headers);h.delete("content-length");h.delete("content-range");return new Response(body,{status:200,statusText:res.statusText,headers:h});}var nativeFetch=window.fetch;if(!nativeFetch)return;function loadSlice(clean,range,init){return nativeFetch(clean,init).then(function(res){if(!res.ok)return res;return res.arrayBuffer().then(function(ab){return responseFromSlice(res,ab,range);});});}window.fetch=function(input,init){var url=getUrl(input);if(!url)return nativeFetch.apply(this,arguments);var u=parse(url);if(!needs(u))return nativeFetch.apply(this,arguments);var s=strip(u);return loadSlice(s.clean,s.range,init);};var XO=XMLHttpRequest.prototype.open,XS=XMLHttpRequest.prototype.send;XMLHttpRequest.prototype.open=function(m,url){this._feUrl=url;return XO.apply(this,arguments);};XMLHttpRequest.prototype.send=function(body){var url=this._feUrl;if(typeof url!=="string")return XS.apply(this,arguments);var u=parse(url);if(!needs(u))return XS.apply(this,arguments);var s=strip(u),xhr=this;loadSlice(s.clean,s.range).then(function(res){return res.arrayBuffer();}).then(function(ab){Object.defineProperty(xhr,"status",{value:200});Object.defineProperty(xhr,"readyState",{value:4});Object.defineProperty(xhr,"response",{value:ab});Object.defineProperty(xhr,"responseURL",{value:url});xhr.dispatchEvent(new Event("load"));xhr.dispatchEvent(new Event("loadend"));}).catch(function(){XS.call(xhr,body);});};})();</script>
   <script id="core-loader-cdn-map" type="application/json">{"/assets/5vvr9Vy74if2I6bQbJvbw7SY1pQ.woff2":"/fonts/5vvr9Vy74if2I6bQbJvbw7SY1pQ.woff2","/assets/EOr0mi4hNtlgWNn9if640EZzXCo.woff2":"/fonts/EOr0mi4hNtlgWNn9if640EZzXCo.woff2","/assets/Y9k9QrlZAqio88Klkmbd8VoMQc.woff2":"/fonts/Y9k9QrlZAqio88Klkmbd8VoMQc.woff2","/assets/OYrD2tBIBPvoJXiIHnLoOXnY9M.woff2":"/fonts/OYrD2tBIBPvoJXiIHnLoOXnY9M.woff2","/assets/JeYwfuaPfZHQhEG8U5gtPDZ7WQ.woff2":"/fonts/JeYwfuaPfZHQhEG8U5gtPDZ7WQ.woff2","/assets/vQyevYAyHtARFwPqUzQGpnDs.woff2":"/fonts/vQyevYAyHtARFwPqUzQGpnDs.woff2","/assets/b6Y37FthZeALduNqHicBT6FutY.woff2":"/fonts/b6Y37FthZeALduNqHicBT6FutY.woff2","/images/RbbQOrBDhKQ01vkCTCFVdRpeM.png":"/images/RbbQOrBDhKQ01vkCTCFVdRpeM.png","/images/RbbQOrBDhKQ01vkCTCFVdRpeM":"/images/RbbQOrBDhKQ01vkCTCFVdRpeM.png","/images/DrI82c0fjdocE3c8uvx3UMQ60.jpg":"/images/DrI82c0fjdocE3c8uvx3UMQ60.jpg","/images/DrI82c0fjdocE3c8uvx3UMQ60":"/images/DrI82c0fjdocE3c8uvx3UMQ60.jpg","/images/mZvxBrM560XFp25BJFeuugotaNk.png":"/images/mZvxBrM560XFp25BJFeuugotaNk.png","/images/mZvxBrM560XFp25BJFeuugotaNk":"/images/mZvxBrM560XFp25BJFeuugotaNk.png","/images/j5lXnL5djhR8orvNcpRh6LSncY.png":"/images/j5lXnL5djhR8orvNcpRh6LSncY.png","/images/j5lXnL5djhR8orvNcpRh6LSncY":"/images/j5lXnL5djhR8orvNcpRh6LSncY.png","/images/NXjUGkhb1Qk6O8iTyi1xHE7w.png":"/images/NXjUGkhb1Qk6O8iTyi1xHE7w.png","/images/NXjUGkhb1Qk6O8iTyi1xHE7w":"/images/NXjUGkhb1Qk6O8iTyi1xHE7w.png","/images/HMAXl2OBQIIUUaPBbnSBuo5EQYE.png":"/images/HMAXl2OBQIIUUaPBbnSBuo5EQYE.png","/images/HMAXl2OBQIIUUaPBbnSBuo5EQYE":"/images/HMAXl2OBQIIUUaPBbnSBuo5EQYE.png","/assets/GrgcKwrN6d3Uz8EwcLHZxwEfC4.woff2":"/fonts/GrgcKwrN6d3Uz8EwcLHZxwEfC4.woff2","/assets/hyOgCu0Xnghbimh0pE8QTvtt2AU.woff2":"/fonts/hyOgCu0Xnghbimh0pE8QTvtt2AU.woff2","/assets/NeGmSOXrPBfEFIy5YZeHq17LEDA.woff2":"/fonts/NeGmSOXrPBfEFIy5YZeHq17LEDA.woff2","/assets/oYaAX5himiTPYuN8vLWnqBbfD2s.woff2":"/fonts/oYaAX5himiTPYuN8vLWnqBbfD2s.woff2","/assets/lEJLP4R0yuCaMCjSXYHtJw72M.woff2":"/fonts/lEJLP4R0yuCaMCjSXYHtJw72M.woff2","/assets/cRJyLNuTJR5jbyKzGi33wU9cqIQ.woff2":"/fonts/cRJyLNuTJR5jbyKzGi33wU9cqIQ.woff2","/assets/1ZFS7N918ojhhd0nQWdj3jz4w.woff2":"/fonts/1ZFS7N918ojhhd0nQWdj3jz4w.woff2","/assets/A0Wcc7NgXMjUuFdquHDrIZpzZw0.woff2":"/fonts/A0Wcc7NgXMjUuFdquHDrIZpzZw0.woff2","/third-party-assets/fontshare/wf/P2LQKHE6KA6ZP4AAGN72KDWMHH6ZH3TA/ZC32TK2P7FPS5GFTL46EU6KQJA24ZYDB/7AHDUZ4A7LFLVFUIFSARGIWCRQJHISQP.woff2":"/fonts/7AHDUZ4A7LFLVFUIFSARGIWCRQJHISQP.woff2","/images/imjZYprWSGPmSiOiAq7Ll9pZY5Q.png":"/images/imjZYprWSGPmSiOiAq7Ll9pZY5Q.png","/images/imjZYprWSGPmSiOiAq7Ll9pZY5Q":"/images/imjZYprWSGPmSiOiAq7Ll9pZY5Q.png","/modules/4WYCt9pREkUdenk16cy1/TQA6lELuKuUdGW673L26/VGIpJvAdb.js":"/assets/VGIpJvAdb.js","/images/UP5MBuAKMmwm1lH2TSmMzhDVs.png":"/images/UP5MBuAKMmwm1lH2TSmMzhDVs.png","/images/UP5MBuAKMmwm1lH2TSmMzhDVs":"/images/UP5MBuAKMmwm1lH2TSmMzhDVs.png","/images/hhCTgvMvhY3Bw921AqhothtYY2k.png":"/images/hhCTgvMvhY3Bw921AqhothtYY2k.png","/images/hhCTgvMvhY3Bw921AqhothtYY2k":"/images/hhCTgvMvhY3Bw921AqhothtYY2k.png","/images/MpdVjcPBQi5ssk8t2M4pZ8TQDk.png":"/images/MpdVjcPBQi5ssk8t2M4pZ8TQDk.png","/images/MpdVjcPBQi5ssk8t2M4pZ8TQDk":"/images/MpdVjcPBQi5ssk8t2M4pZ8TQDk.png","/images/Q74WtJuuMM5qrE7n8pkecEiFqU.png":"/images/Q74WtJuuMM5qrE7n8pkecEiFqU.png","/images/Q74WtJuuMM5qrE7n8pkecEiFqU":"/images/Q74WtJuuMM5qrE7n8pkecEiFqU.png","/third-party-assets/fontshare/":"/assets/fontshare.bin","/images/pGiXYozQ3mE4cilNOItfe2L2fUA.svg":"/images/pGiXYozQ3mE4cilNOItfe2L2fUA.svg","/images/pGiXYozQ3mE4cilNOItfe2L2fUA":"/images/pGiXYozQ3mE4cilNOItfe2L2fUA.svg","/images/6tTbkXggWgQCAJ4DO2QEdXXmgM.svg":"/images/6tTbkXggWgQCAJ4DO2QEdXXmgM.svg","/images/6tTbkXggWgQCAJ4DO2QEdXXmgM":"/images/6tTbkXggWgQCAJ4DO2QEdXXmgM.svg","/images/11KSGbIZoRSg4pjdnUoif6MKHI.svg":"/images/11KSGbIZoRSg4pjdnUoif6MKHI.svg","/images/11KSGbIZoRSg4pjdnUoif6MKHI":"/images/11KSGbIZoRSg4pjdnUoif6MKHI.svg","/images/wZ4QywsLlJwC6C7w4D9W92Oqug.jpeg":"/images/wZ4QywsLlJwC6C7w4D9W92Oqug.jpeg","/images/wZ4QywsLlJwC6C7w4D9W92Oqug":"/images/wZ4QywsLlJwC6C7w4D9W92Oqug.jpeg","/images/syncrotrex-logo-v2.svg":"/images/syncrotrex-logo-v2.svg","/images/z9LpkMxEAhAZUReskTlqLmORPM":"/images/syncrotrex-logo-v2.svg","/images/CDxS3e61UksiMm0oJGi80w7vEA.jpeg":"/images/CDxS3e61UksiMm0oJGi80w7vEA.jpeg","/images/CDxS3e61UksiMm0oJGi80w7vEA":"/images/CDxS3e61UksiMm0oJGi80w7vEA.jpeg","/images/HeVgVTWNCzHL4jsg0JEZnn0j6Ho.svg":"/images/HeVgVTWNCzHL4jsg0JEZnn0j6Ho.svg","/images/HeVgVTWNCzHL4jsg0JEZnn0j6Ho":"/images/HeVgVTWNCzHL4jsg0JEZnn0j6Ho.svg","/images/JK0fwwNQempKT9E5v6SvIj81ag.jpeg":"/images/JK0fwwNQempKT9E5v6SvIj81ag.jpeg","/images/JK0fwwNQempKT9E5v6SvIj81ag":"/images/JK0fwwNQempKT9E5v6SvIj81ag.jpeg","/images/TbStOE6QtWLglNJaSOxQJqyQJOE.jpeg":"/images/TbStOE6QtWLglNJaSOxQJqyQJOE.jpeg","/images/TbStOE6QtWLglNJaSOxQJqyQJOE":"/images/TbStOE6QtWLglNJaSOxQJqyQJOE.jpeg","/images/PlhcfjMsw28O2q69RR2QIDQCDX4.svg":"/images/PlhcfjMsw28O2q69RR2QIDQCDX4.svg","/images/PlhcfjMsw28O2q69RR2QIDQCDX4":"/images/PlhcfjMsw28O2q69RR2QIDQCDX4.svg","/images/Ja6vnrdyxR6DoP2iS9CRMnsQXSo.jpg":"/images/Ja6vnrdyxR6DoP2iS9CRMnsQXSo.jpg","/images/Ja6vnrdyxR6DoP2iS9CRMnsQXSo":"/images/Ja6vnrdyxR6DoP2iS9CRMnsQXSo.jpg","/images/prJVkx4ybEf6YSyZs9EZDABPto.jpg":"/images/prJVkx4ybEf6YSyZs9EZDABPto.jpg","/images/prJVkx4ybEf6YSyZs9EZDABPto":"/images/prJVkx4ybEf6YSyZs9EZDABPto.jpg","/images/HDIEzwzzph6mZtBFYG3fS721U.jpg":"/images/HDIEzwzzph6mZtBFYG3fS721U.jpg","/images/HDIEzwzzph6mZtBFYG3fS721U":"/images/HDIEzwzzph6mZtBFYG3fS721U.jpg","/assets/j5lXnL5djhR8orvNcpRh6LSncY.png":"/images/j5lXnL5djhR8orvNcpRh6LSncY_51.png","/assets/HMAXl2OBQIIUUaPBbnSBuo5EQYE.png":"/images/HMAXl2OBQIIUUaPBbnSBuo5EQYE_52.png","/modules/JHGgSWkfJo95JvR97fPJ/SVend41pDd3SKmdHyJLD/arrow-right.js":"/assets/arrow-right.js","/modules/NqbHAxe1q4oCvfxs8cFr/MyJa4Cd2sccLzywenqZ1/arrow-up-right.js":"/assets/arrow-up-right.js","/modules/AhnyM7URmJvpfxy3l7ns/OJM7IYL1VJ3uEHtG85xx/CurrencyCircleDollar.js":"/assets/CurrencyCircleDollar.js","/modules/FLYlv2nSKDLY5BKGRZqD/mf6ooMuYUvShDuvIWYqB/Clock.js":"/assets/Clock.js","/modules/FaNxrRRfV6MBquVE9gwg/ZHyyTcR2fmX273UqfatW/Users.js":"/assets/Users.js","/modules/EPwYmhlCSu835FE9RRGa/P0EhIy8clKBPSaZZP8Da/Check.js":"/assets/Check.js","/modules/I1PeKvq6nJrYhlroJmAL/FauMoUlWFXzQ2VlSrBhD/X.js":"/assets/X.js","/modules/Co6pl2OMoQ1Ljog9gpy2/wQu5dCfZVJxhDAbMwyq8/Notepad.js":"/assets/Notepad.js","/modules/e4iRU4jfXUfUnqx5j9im/FEeis1FSphsCmAXgl7yo/List.js":"/assets/List.js","/modules/lEgmim2C6190MfOmPla3/QNHeUf1ASzJNBxXXyCYj/Alarm.js":"/assets/Alarm.js","/modules/b0MazBDGS0fzWrf7nACl/wvgkoQ4kVXn8aLi89Y5J/Spinner.js":"/assets/Spinner.js","/modules/gUzgzuI9RXx2QyRQ97C5/a0iYLy2BegsLuDvJPcEK/PaperPlaneRight.js":"/assets/PaperPlaneRight.js","/modules/bu4y3QVeBglFdBfTwkq4/KZmHyUrTBckvDswsoh9g/Image.js":"/assets/Image.js","/modules/UNPG3iwXt5YFeGPtdi5q/lKaDyVE0x2GxE7FzUOn3/Plus.js":"/assets/Plus.js","/modules/wePdHA5X679pHjdWQpRa/wS6d2hkUw2LcmQ24pHsU/FileMagnifyingGlass.js":"/assets/FileMagnifyingGlass.js","/modules/Wpn7WKfPuzKFYbn720zl/ASEWOTPvoSA6cbIBKWjU/ChartLine.js":"/assets/ChartLine.js","/modules/uOC8jpxeeVEUR4DnYzXF/SNRc2AtXg44YsJNQFqiB/CircleNotch.js":"/assets/CircleNotch.js","/modules/foj6ODUa5Dq1CmROvYHP/ny2hP2racA5lfiGNovWE/SlidersHorizontal.js":"/assets/SlidersHorizontal.js","/modules/H7KqrkZPkQ0QvAvrGejx/wcG04MXw9x583owjAS8k/Robot.js":"/assets/Robot.js","/modules/IrKMaJeje0YxSqW5VkcQ/VtflK470mu16MTOhunTu/CalendarDots.js":"/assets/CalendarDots.js","/modules/UEh8pftXBoyHuDJStCBo/oIOoyI5bc3wmJD2XL63M/VideoCamera.js":"/assets/VideoCamera.js","/modules/TDJ1a3uCYJAXM0giLa87/r3cTl8m2Vwshgj0KdRFW/DotsThreeVertical.js":"/assets/DotsThreeVertical.js","/modules/N3oyiiWPpyjKg97CgoF3/ydx8LjkL3wM7AT6d0Qhb/FlowArrow.js":"/assets/FlowArrow.js","/modules/uCCpm9VU7JflHgLkvQdY/qctXYJqnqBHJqLi4lvkT/Cpu.js":"/assets/Cpu.js","/modules/Nj6pR1pG1cc5xj1JdAbw/SWUFq4e8h7690OYvEvIk/Shield.js":"/assets/Shield.js","/modules/OglPYzdKunBJANj9C5bn/0qdsmcPJmcrSaceOMCzf/FinnTheHuman.js":"/assets/FinnTheHuman.js","/modules/nTfMMit1KPEIsr82Z1H7/Gf7klRzv8UnTPkKwx8eh/Speedometer.js":"/assets/Speedometer.js","/modules/JHcQA0v6Xiw4bSvk1meJ/rUegxpCqpEBGhYS0MjxM/Repeat.js":"/assets/Repeat.js","/modules/ONm9jMUgANzvfN4aCBBq/meiJHuEisL0wVC4Lu5EU/ArrowLeft.js":"/assets/ArrowLeft.js","/modules/K3PeUzM4qhL5IiaYcDem/hZzGgUtf1YrXicbBr18G/ArrowRight.js":"/assets/ArrowRight.js","/modules/BaDcxcYzsFh3fjLl046x/g9MUAMzdUpH0n3sQRmtg/Cards.js":"/assets/Cards.js","/modules/zE8dlWVzsX2bRqfRy6KS/2IAhuaXRMznsf6SxSMDd/Minus.js":"/assets/Minus.js","/modules/B8C6B81NsGdVBNVfZj30/YecfyuvlsmgXsOUEVpn8/File.js":"/assets/File.js","/modules/RLdu3tvxXYrIRnRLzbBK/z0nsl5ePCgZ3TPEmECwN/MagnifyingGlass.js":"/assets/MagnifyingGlass.js","/modules/R0xZqjEacpgUgXUjQtJC/TpORySfo3l8kKGdW9kir/PuzzlePiece.js":"/assets/PuzzlePiece.js","/modules/iS4RQLlkZKfX0sEwwgI2/gFcFwgMr37F7Xq8ZZRrb/Chat.js":"/assets/Chat.js","/modules/oHD5a23IkMxMwkqfAHb9/MKM2iyoi6recsVXfRkwA/Gear.js":"/assets/Gear.js","/modules/aErtZ3rhAIIABMaRkrom/QnsQvIJwCugSXmKxGN5c/ArrowUp.js":"/assets/ArrowUp.js","/modules/RRNOSfjRiaYJ4IlYaoPr/LeAgp0hmkR3kPXPezJEr/Funnel.js":"/assets/Funnel.js","/modules/Ziam9Pfi1sUKxEevobXl/EuVICo25NHVWN9yzJ9KU/DotOutline.js":"/assets/DotOutline.js","/modules/AZde9EKhHYqNbfSI9q7K/uCa6Grcnl7veTgu5M02V/Lightning.js":"/assets/Lightning.js","/modules/8gc1OBJsml8RcM6CfjdY/1EfSZ7p9Xz0ZOh9m12T3/ChartDonut.js":"/assets/ChartDonut.js","/modules/ufb0RdnAdCrP6s4itk33/5M3omwnRgi9kyzZZPxGe/CurrencyDollarSimple.js":"/assets/CurrencyDollarSimple.js","/modules/sNtJnKPoNzXmO5lIOLAj/QU2zZQz1giSGo5RTSpWg/ChartBar.js":"/assets/ChartBar.js","/modules/WdnqBlrpvZrDZDJ1UvaI/qNJ5dxZfaBixce3gjxU0/RocketLaunch.js":"/assets/RocketLaunch.js","/modules/wh9oIWSA5qVyaj1bWpws/7YdRoCrW9DrFACFi7ekv/Handshake.js":"/assets/Handshake.js","/modules/cknGoZIZUSkfUBDt2Olg/iVjOqO0mvXtvjiCphsKw/CrownSimple.js":"/assets/CrownSimple.js","/modules/0d6gYUal6P0KhcGqNsjI/C6ET1rTt0njfaJOANC67/Star.js":"/assets/Star.js","/modules/eKe8eUinUxgx4ANiuZFY/FQMGqhOxO0veGu8dmFqf/CaretDown.js":"/assets/CaretDown.js","/modules/Ykyhiq4u5GEj6eUl276t/oXNc44dfBJVvPipOKbla/CurrencyDollar.js":"/assets/CurrencyDollar.js","/modules/Qg6YGcItQXdY93StLXCo/NYMAND6DgBRJa9ofA5TB/Lightbulb.js":"/assets/Lightbulb.js","/modules/tee6kHv8jFWGQMdGb2Xd/IIR9IOACnkgXg7a65Wib/LinkedinLogo.js":"/assets/LinkedinLogo.js","/cms/4WYCt9pREkUdenk16cy1/TQA6lELuKuUdGW673L26/VGIpJvAdb-chunk-default-v2.framercms":"/assets/VGIpJvAdb-chunk-default-v2.framercms"}</script>
@@ -377,7 +378,7 @@ a[href*="framercommerce.com"] {
     </style>
 <script>document.documentElement.classList.add('js-active');</script><style>html.js-active .ssr-variant { display: none !important; }</style><script defer src="/scripts/site-forms.js"></script>
 <link rel="canonical" href="https://www.syncrotrex.com/">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#faf9fc">
 </head>
 <body>
 <div id="light-home">
@@ -385,55 +386,487 @@ a[href*="framercommerce.com"] {
   <header class="lh-header">
     <div class="lh-shell lh-header-inner">
       <a class="lh-brand" href="/" aria-label="Syncrotrex home"><picture><source media="(max-width: 640px)" srcset="/images/syncrotrex-mobile.svg"><img src="/images/syncrotrex-horizontal.svg" alt="Syncrotrex" width="220" height="48"></picture></a>
-      <nav class="lh-nav" aria-label="White theme navigation"><a href="#lh-services">Services</a><a href="#lh-approach">Our approach</a><a href="#lh-about">About us</a><a href="/social-media-marketing/">Social media</a><a href="/blog/">Blog</a></nav>
+      <nav class="lh-nav" aria-label="Light theme navigation">
+        <a href="#lh-services">Services</a>
+        <a href="#lh-about">About us</a>
+        <a href="#lh-approach">Our approach</a>
+        <a href="#lh-team">Team</a>
+        <a href="/social-media-marketing/">Social media</a>
+        <a href="/blog/">Blog</a>
+      </nav>
       <a class="lh-button lh-button-small" href="/contact/">Let’s talk <span aria-hidden="true">↗</span></a>
-      <details class="lh-mobile-menu"><summary aria-label="Open menu"><span></span><span></span><span></span></summary><nav aria-label="Mobile navigation"><a href="#lh-services">Services</a><a href="#lh-approach">Our approach</a><a href="#lh-about">About us</a><a href="/social-media-marketing/">Social media</a><a href="/blog/">Blog</a><a href="/contact/">Contact</a></nav></details>
+      <details class="lh-mobile-menu">
+        <summary aria-label="Open menu"><span></span><span></span><span></span></summary>
+        <nav aria-label="Mobile navigation">
+          <a href="#lh-services">Services</a>
+          <a href="#lh-about">About us</a>
+          <a href="#lh-approach">Our approach</a>
+          <a href="#lh-team">Team</a>
+          <a href="/social-media-marketing/">Social media</a>
+          <a href="/blog/">Blog</a>
+          <a href="/contact/">Contact us ↗</a>
+        </nav>
+      </details>
     </div>
   </header>
+
   <main id="lh-main">
+    <!-- Hero (PDF Page 1) -->
     <section class="lh-hero" aria-labelledby="lh-title">
+      <svg class="lh-hero-ribbon" viewBox="0 0 800 500" fill="none" aria-hidden="true">
+        <path d="M840 -40C620 40 500 220 340 280C210 328 110 290 -20 440" stroke="url(#lhRib1)" stroke-width="56" stroke-linecap="round" opacity=".16"/>
+        <path d="M860 30C630 120 510 290 320 350C170 398 90 380 -10 510" stroke="url(#lhRib2)" stroke-width="18" stroke-linecap="round" opacity=".28"/>
+        <defs>
+          <linearGradient id="lhRib1" x1="840" y1="-40" x2="-20" y2="440" gradientUnits="userSpaceOnUse"><stop stop-color="#072863"/><stop offset="1" stop-color="#2f89f5"/></linearGradient>
+          <linearGradient id="lhRib2" x1="860" y1="30" x2="-10" y2="510" gradientUnits="userSpaceOnUse"><stop stop-color="#2f89f5"/><stop offset="1" stop-color="#072863"/></linearGradient>
+        </defs>
+      </svg>
+
       <div class="lh-shell lh-hero-grid">
         <div class="lh-hero-copy">
-          <div class="lh-eyebrow"><span class="lh-eyebrow-dot"></span> DIGITAL · WEB · SOFTWARE · MARKETING</div>
+          <div class="lh-eyebrow"><span class="lh-eyebrow-dot" aria-hidden="true"></span> DIGITAL &middot; WEB &middot; SOFTWARE &middot; MARKETING</div>
           <h1 id="lh-title">One partner for your <em>digital growth.</em></h1>
-          <p class="lh-lead">We build the websites, software, campaigns, and automations that help businesses work smarter and reach more people.</p>
-          <div class="lh-actions"><a class="lh-button" href="/contact/">Tell us what you need <span aria-hidden="true">↗</span></a><a class="lh-text-link" href="#lh-services">Explore our services <span aria-hidden="true">↓</span></a></div>
-          <div class="lh-hero-proof"><strong>20</strong><span>businesses trust Syncrotrex</span><i aria-hidden="true"></i><span>Working with businesses since 2020</span></div>
+          <p class="lh-lead">We build the websites, custom software, digital campaigns, and automations that help modern businesses work smarter and reach more people.</p>
+          <div class="lh-actions">
+            <a class="lh-button" href="/contact/">Tell us what you need <span aria-hidden="true">↗</span></a>
+            <a class="lh-text-link" href="#lh-services">Explore our services <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="lh-hero-metrics" aria-label="Company highlights">
+            <div class="lh-metric-pill"><strong data-lh-count="20">20</strong><span>businesses trust Syncrotrex</span></div>
+            <div class="lh-metric-pill"><strong data-lh-count="2020" data-lh-start="2015">2020</strong><span>delivering digital solutions since</span></div>
+            <div class="lh-metric-pill"><strong data-lh-count="6">6</strong><span>core growth &amp; tech disciplines</span></div>
+          </div>
         </div>
-        <div class="lh-hero-visual" aria-label="Illustration of digital services">
-          <div class="lh-visual-arc" aria-hidden="true"></div>
-          <img class="lh-hero-photo" src="/images/social-management-photo.jpg" alt="Professional planning digital work across laptop and mobile" width="1200" height="750" fetchpriority="high">
-          <div class="lh-visual-card lh-visual-card-top"><span class="lh-card-icon" aria-hidden="true">↗</span><div><small>GROW YOUR REACH</small><strong>Digital marketing</strong></div></div>
-          <div class="lh-visual-card lh-visual-card-bottom"><span class="lh-card-icon" aria-hidden="true">▦</span><div><small>BUILD WHAT YOU NEED</small><strong>Software &amp; websites</strong></div></div>
-          <div class="lh-visual-caption">THINK BEYOND. <b>BUILD BEYOND.</b></div>
+
+        <div class="lh-hero-visual" aria-label="Syncrotrex digital company showcase">
+          <div class="lh-visual-halo" aria-hidden="true"></div>
+          <svg class="lh-orbit-svg" viewBox="0 0 600 600" fill="none" aria-hidden="true">
+            <circle cx="300" cy="300" r="272" stroke="url(#lhOrb1)" stroke-width="2" stroke-dasharray="14 14"/>
+            <circle cx="300" cy="300" r="242" stroke="#1259c3" stroke-width="10" stroke-linecap="round" stroke-dasharray="210 620" opacity=".28"/>
+            <circle cx="300" cy="300" r="242" stroke="#072863" stroke-width="4" stroke-linecap="round" stroke-dasharray="90 740" stroke-dashoffset="-300" opacity=".35"/>
+            <defs>
+              <linearGradient id="lhOrb1" x1="0" y1="0" x2="600" y2="600" gradientUnits="userSpaceOnUse"><stop stop-color="#1259c3" stop-opacity=".55"/><stop offset="1" stop-color="#2f89f5" stop-opacity=".1"/></linearGradient>
+            </defs>
+          </svg>
+
+          <div class="lh-visual-stage">
+            <img class="lh-hero-photo" src="/images/pdf-hero-building.webp" alt="Syncrotrex modern glass headquarters building" width="956" height="746" fetchpriority="high">
+            <div class="lh-hero-stage-bar">
+              <span class="lh-stage-brand"><i aria-hidden="true"></i> SYNCROTREX STUDIO</span>
+              <span class="lh-stage-tagline">THINK BEYOND. BUILD BEYOND.</span>
+            </div>
+          </div>
+
+          <div class="lh-visual-card lh-visual-card-top">
+            <span class="lh-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span>
+            <div><small>GROW YOUR REACH</small><strong>Digital marketing</strong></div>
+          </div>
+          <div class="lh-visual-card lh-visual-card-mid">
+            <span class="lh-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></svg></span>
+            <div><small>WORK SMARTER</small><strong>Automation &amp; CRM</strong></div>
+          </div>
+          <div class="lh-visual-card lh-visual-card-bottom">
+            <span class="lh-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></span>
+            <div><small>BUILD WHAT YOU NEED</small><strong>Software &amp; websites</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <svg class="lh-hero-wave" viewBox="0 0 1440 110" preserveAspectRatio="none" fill="none" aria-hidden="true">
+        <path class="lh-wave-back" d="M0 78C260 18 520 10 800 54C1060 95 1270 88 1440 32V110H0V78Z" fill="#0d459e"/>
+        <path class="lh-wave-front" d="M0 88C300 44 580 34 860 72C1120 106 1300 94 1440 52V110H0V88Z" fill="#f8fbff"/>
+      </svg>
+    </section>
+
+    <!-- Trusted By Animated Marquee -->
+    <div class="lh-proof-bar">
+      <div class="lh-shell lh-proof-inner">
+        <span class="lh-proof-label">Trusted by 20 businesses across industries</span>
+        <div class="lh-marquee" aria-label="Selected clients">
+          <div class="lh-marquee-track">
+            <div class="lh-marquee-group">
+              <img src="/images/client-magnimont.svg" alt="Magnimont" loading="lazy">
+              <img src="/images/client-larpix.svg" alt="Larpix" loading="lazy">
+              <img src="/images/client-aidaptics.svg" alt="AIdaptics" loading="lazy">
+              <img src="/images/client-novaflow.svg" alt="NovaFlow" loading="lazy">
+            </div>
+            <div class="lh-marquee-group" aria-hidden="true">
+              <img src="/images/client-magnimont.svg" alt="" loading="lazy">
+              <img src="/images/client-larpix.svg" alt="" loading="lazy">
+              <img src="/images/client-aidaptics.svg" alt="" loading="lazy">
+              <img src="/images/client-novaflow.svg" alt="" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Services Showcase (ALL 6 cards with clean PDF visuals!) -->
+    <section id="lh-services" class="lh-section lh-services" aria-labelledby="lh-services-title">
+      <div class="lh-shell">
+        <div class="lh-section-head" data-lh-reveal>
+          <div>
+            <p class="lh-kicker">What we do</p>
+            <h2 id="lh-services-title">The right solution for every stage of growth.</h2>
+          </div>
+          <p>From your first online presence to the systems behind your operations, our team connects strategy, design, technology, and marketing.</p>
+        </div>
+
+        <div class="lh-service-grid">
+          <article class="lh-service-card" data-lh-reveal style="--lh-delay:0ms">
+            <div class="lh-service-stage lh-ads-stage">
+              <span class="lh-stage-pill">META &middot; GOOGLE</span>
+              <div class="lh-ads-phone">
+                <img src="/images/pdf-phone-blank.webp" alt="Smartphone running paid ad campaigns" width="439" height="745" loading="lazy">
+                <div class="lh-ads-screen" aria-hidden="true">
+                  <span class="lh-ad-badge lh-ad-meta">Meta Ads</span>
+                  <span class="lh-ad-badge lh-ad-google">Google Ads</span>
+                </div>
+              </div>
+              <div class="lh-ads-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="lh-service-content">
+              <span class="lh-number">01 / REACH</span>
+              <h3>Digital marketing &amp; paid ads</h3>
+              <p>Reach the right audience with Meta and Google campaigns, lead generation, ongoing optimization, and clear reporting.</p>
+              <a href="/contact/">Discuss a campaign <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="lh-service-card" data-lh-reveal style="--lh-delay:70ms">
+            <div class="lh-service-stage">
+              <span class="lh-stage-pill">MULTI-CHANNEL</span>
+              <img src="/images/pdf-social-phone.webp" alt="Smartphone with floating Instagram, Facebook, TikTok, YouTube, LinkedIn, WhatsApp, and Linktree icons" width="518" height="766" loading="lazy">
+            </div>
+            <div class="lh-service-content">
+              <span class="lh-number">02 / CONNECT</span>
+              <h3>Social media, branding &amp; content</h3>
+              <p>Show up consistently with brand identity, content planning, design, publishing, and community management across platforms.</p>
+              <a href="/social-media-marketing/">Explore social media <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="lh-service-card" data-lh-reveal style="--lh-delay:140ms">
+            <div class="lh-service-stage">
+              <span class="lh-stage-pill">CREATOR STUDIO</span>
+              <img src="/images/pdf-creator-camera.webp" alt="Camera on tripod filming an influencer promotional video" width="478" height="629" loading="lazy">
+            </div>
+            <div class="lh-service-content">
+              <span class="lh-number">03 / CREATE</span>
+              <h3>Influencer &amp; creator campaigns</h3>
+              <p>Find the right creators, plan collaborations, and turn trusted voices into promotional videos with real engagement.</p>
+              <a href="/social-media-marketing/">See what we offer <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="lh-service-card" data-lh-reveal style="--lh-delay:0ms">
+            <div class="lh-service-stage lh-laptop-stage">
+              <span class="lh-stage-pill">WEB &amp; E-COMMERCE</span>
+              <div class="lh-laptop-mock">
+                <img class="lh-laptop-frame" src="/images/pdf-laptop-blank.webp" alt="Laptop displaying a responsive Syncrotrex business website" width="840" height="563" loading="lazy">
+                <div class="lh-laptop-screen" aria-hidden="true">
+                  <img src="/images/pdf-mountain-screen.webp" alt="" width="636" height="296" loading="lazy">
+                  <div class="lh-laptop-overlay">
+                    <strong>Grow Your Business Online</strong>
+                    <span>Web &middot; E-commerce</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="lh-service-content">
+              <span class="lh-number">04 / LAUNCH</span>
+              <h3>Website development</h3>
+              <p>Fast, responsive corporate websites, landing pages, ecommerce experiences, and custom web applications built around your goals.</p>
+              <a href="/contact/">Plan a website <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="lh-service-card" data-lh-reveal style="--lh-delay:70ms">
+            <div class="lh-service-stage">
+              <span class="lh-stage-pill">BUSINESS DASHBOARD</span>
+              <img src="/images/pdf-crm-dashboard.webp" alt="Desktop monitor showing the Syncrotrex CRM, sales, inventory, and finance dashboard" width="757" height="667" loading="lazy">
+            </div>
+            <div class="lh-service-content">
+              <span class="lh-number">05 / BUILD</span>
+              <h3>Custom software &amp; CRM</h3>
+              <p>Business management systems, financial &amp; inventory tools, admin dashboards, and CRM platforms built for your team.</p>
+              <a href="/contact/">Talk software <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="lh-service-card" data-lh-reveal style="--lh-delay:140ms">
+            <div class="lh-service-stage">
+              <span class="lh-stage-pill">WORKFLOWS</span>
+              <img src="/images/pdf-growth-chart.webp" alt="Upward growth bar chart arrow representing business automation and results" width="820" height="522" loading="lazy">
+            </div>
+            <div class="lh-service-content">
+              <span class="lh-number">06 / SIMPLIFY</span>
+              <h3>Automation &amp; follow-up</h3>
+              <p>Replace repetitive tasks with connected workflows, automated reporting, and customer follow-up that keeps leads moving.</p>
+              <a href="/contact/">Explore automation <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </div>
+
+        <div class="lh-service-note" data-lh-reveal>
+          <span class="lh-note-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+          <div>
+            <strong>Client Handling &amp; Follow-Up Training</strong>
+            <span>Beyond digital tools, we train teams on client communication, customer dealing, CRM discipline, and follow-up strategies.</span>
+          </div>
+          <a href="/contact/">Ask about team support <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
 
-    <div class="lh-proof-bar"><div class="lh-shell lh-proof-inner"><span>Built for real business needs</span><div class="lh-proof-logos" aria-label="Selected clients"><img src="/images/client-magnimont.svg" alt="Magnimont" loading="lazy"><img src="/images/client-larpix.svg" alt="Larpix" loading="lazy"><img src="/images/client-aidaptics.svg" alt="AIdaptics" loading="lazy"><img src="/images/client-novaflow.svg" alt="NovaFlow" loading="lazy"></div></div></div>
-
-    <section id="lh-services" class="lh-section lh-services" aria-labelledby="lh-services-title"><div class="lh-shell">
-      <div class="lh-section-head"><div><p class="lh-kicker">WHAT WE DO</p><h2 id="lh-services-title">The right solution for every stage of growth.</h2></div><p>From your first online presence to the systems behind your operations, our team connects strategy, design, technology, and marketing.</p></div>
-      <div class="lh-service-grid">
-        <article class="lh-service-card lh-service-feature"><div class="lh-service-photo"><img src="/images/social-growth-photo.jpg" alt="Digital campaign performance on a screen" width="1200" height="750" loading="lazy"></div><div class="lh-service-content"><span class="lh-number">01 / REACH</span><h3>Digital marketing &amp; paid ads</h3><p>Reach the right audience with Meta and Google campaigns, lead generation, ongoing optimization, and clear reporting.</p><a href="/contact/">Discuss a campaign <span aria-hidden="true">↗</span></a></div></article>
-        <article class="lh-service-card lh-service-feature"><div class="lh-service-photo"><img src="/images/social-content-photo.jpg" alt="Content strategy planner" width="1200" height="750" loading="lazy"></div><div class="lh-service-content"><span class="lh-number">02 / CONNECT</span><h3>Social media, branding &amp; content</h3><p>Show up consistently with brand identity, content planning, design, publishing, and community management.</p><a href="/social-media-marketing/">Explore social media <span aria-hidden="true">↗</span></a></div></article>
-        <article class="lh-service-card lh-service-feature"><div class="lh-service-photo"><img src="/images/social-influencer-photo.jpg" alt="Creator filming promotional content" width="1200" height="750" loading="lazy"></div><div class="lh-service-content"><span class="lh-number">03 / CREATE</span><h3>Influencer &amp; creator campaigns</h3><p>Find the right creators, plan collaborations, and turn trusted voices into promotional videos and useful content.</p><a href="/social-media-marketing/">See what we offer <span aria-hidden="true">↗</span></a></div></article>
-        <article class="lh-service-card lh-service-compact"><span class="lh-number">04 / LAUNCH</span><span class="lh-line-icon" aria-hidden="true">⌘</span><h3>Website development</h3><p>Fast, responsive business sites, landing pages, ecommerce experiences, and custom web applications built around your goals.</p><a href="/contact/">Plan a website <span aria-hidden="true">↗</span></a></article>
-        <article class="lh-service-card lh-service-compact"><span class="lh-number">05 / BUILD</span><span class="lh-line-icon" aria-hidden="true">▤</span><h3>Custom software &amp; CRM</h3><p>Business systems, dashboards, lead management, and tools that make complex work easier for your team.</p><a href="/contact/">Talk software <span aria-hidden="true">↗</span></a></article>
-        <article class="lh-service-card lh-service-compact"><span class="lh-number">06 / SIMPLIFY</span><span class="lh-line-icon" aria-hidden="true">⚙</span><h3>Automation &amp; follow-up</h3><p>Replace repetitive tasks with connected workflows, reporting, and customer follow-up that keeps work moving.</p><a href="/contact/">Explore automation <span aria-hidden="true">↗</span></a></article>
+    <!-- Vision, Mission & Core Values (PDF Pages 2 & 4) -->
+    <section id="lh-about" class="lh-section lh-section-tint lh-about" aria-labelledby="lh-about-title">
+      <div class="lh-shell lh-about-grid">
+        <div class="lh-about-visual" data-lh-reveal="zoom">
+          <img src="/images/pdf-vision-values.webp" alt="Syncrotrex vision, mission, and core values collage showing ambition, precision strategy, and client care" width="716" height="883" loading="lazy">
+        </div>
+        <div class="lh-about-copy" data-lh-reveal="right">
+          <p class="lh-kicker">About Syncrotrex</p>
+          <h2 id="lh-about-title">Technology. Creativity. <em>Business growth.</em></h2>
+          <p>Syncrotrex brings digital marketing, creative work, websites, software, and automation together under one roof — tailored to your goals instead of forcing your business into a template.</p>
+          <div class="lh-mission-box">
+            “To empower businesses through innovative technology, creative solutions, and effective strategies.”
+          </div>
+          <div class="lh-values-grid" aria-label="Core values">
+            <span class="lh-value-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.4 1 2.3h6c0-.9.3-1.7 1-2.3A7 7 0 0 0 12 2z"/></svg> Innovation</span>
+            <span class="lh-value-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg> Transparency</span>
+            <span class="lh-value-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg> Client satisfaction</span>
+            <span class="lh-value-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 1 0-16 0"/></svg> Professionalism</span>
+            <span class="lh-value-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 11l-5 5-5-5M17 5l-5 5-5-5"/></svg> Long-term relationships</span>
+          </div>
+          <a class="lh-text-link" href="/about/">More about Syncrotrex <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
-      <div class="lh-service-note"><strong>Beyond the digital tools</strong><span>We also help teams improve client communication, lead handling, and follow-up.</span><a href="/contact/">Ask about team support <span aria-hidden="true">↗</span></a></div>
-    </div></section>
+    </section>
 
-    <section id="lh-approach" class="lh-section lh-approach" aria-labelledby="lh-approach-title"><div class="lh-shell lh-approach-grid"><div><p class="lh-kicker">HOW WE WORK</p><h2 id="lh-approach-title">From an idea to something that works.</h2><p class="lh-approach-intro">You should know what is being built, why it matters, and what happens next. We keep the process clear from discovery through launch.</p><a class="lh-button lh-button-outline" href="/contact/">Start a conversation <span aria-hidden="true">↗</span></a></div><div class="lh-steps"><div><span>01</span><h3>Understand the goal</h3><p>We learn your business, audience, workflow, and priorities before proposing a direction.</p></div><div><span>02</span><h3>Design and deliver</h3><p>Our team creates the experience, builds the system or campaign, and shares progress along the way.</p></div><div><span>03</span><h3>Improve and support</h3><p>We test, launch, measure what matters, and keep improving as your needs grow.</p></div></div></div></section>
+    <!-- CEO Message (PDF Page 3) -->
+    <section class="lh-section lh-ceo" aria-labelledby="lh-ceo-title">
+      <div class="lh-shell">
+        <div class="lh-ceo-card" data-lh-reveal="zoom">
+          <div class="lh-ceo-media">
+            <span class="lh-ceo-arc" aria-hidden="true"></span>
+            <img src="/images/pdf-ceo-rizwan.webp" alt="Muhammad Rizwan, Chief Executive Officer of Syncrotrex" width="558" height="766" loading="lazy">
+          </div>
+          <div class="lh-ceo-copy">
+            <p class="lh-kicker" id="lh-ceo-title">CEO Message</p>
+            <blockquote>At Syncrotrex, we believe every business deserves effective digital solutions and modern technology to grow, compete, and succeed. Our focus is delivering high-quality services, building long-term partnerships, and creating real value through innovation, creativity, and a results-driven approach.</blockquote>
+            <div class="lh-ceo-meta">
+              <div>
+                <strong>Muhammad Rizwan</strong>
+                <span>Chief Executive Officer (CEO), Syncrotrex</span>
+              </div>
+            </div>
+            <div class="lh-ceo-pillars">
+              <span>Client Focused</span>
+              <span>Innovation Driven</span>
+              <span>Long-Term Partnership</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <section id="lh-about" class="lh-section lh-about" aria-labelledby="lh-about-title"><div class="lh-shell lh-about-grid"><div class="lh-about-panel"><span class="lh-panel-label">WHY SYNCROTREX</span><p>Technology.<br>Creativity.<br><em>Business growth.</em></p><span class="lh-panel-orbit" aria-hidden="true"></span></div><div class="lh-about-copy"><p class="lh-kicker">ABOUT US</p><h2 id="lh-about-title">A digital partner that sees the whole picture.</h2><p>Syncrotrex brings digital marketing, creative work, websites, software, and automation together. We tailor the work to your business instead of forcing your business into a template.</p><ul><li><strong>Connected expertise</strong><span>One team across digital, web, software, and marketing.</span></li><li><strong>Clear collaboration</strong><span>Practical plans, transparent communication, and visible progress.</span></li><li><strong>Long-term thinking</strong><span>Solutions designed to keep helping as your business evolves.</span></li></ul><a class="lh-text-link" href="/about/">More about Syncrotrex <span aria-hidden="true">↗</span></a></div></div></section>
+    <!-- How We Work (with Office Reception Photo from PDF Page 2) -->
+    <section id="lh-approach" class="lh-section lh-approach" aria-labelledby="lh-approach-title">
+      <div class="lh-shell lh-approach-grid">
+        <div data-lh-reveal="left">
+          <p class="lh-kicker">How we work</p>
+          <h2 id="lh-approach-title">From an idea to something that works.</h2>
+          <p class="lh-approach-intro">You should always know what is being built, why it matters, and what happens next. We keep every stage clear from discovery through launch.</p>
+          <div class="lh-office-frame">
+            <img src="/images/pdf-office-reception.webp" alt="Modern Syncrotrex office reception workspace" width="932" height="860" loading="lazy">
+            <span class="lh-office-tag">Syncrotrex &middot; Strategy, Design &amp; Engineering</span>
+          </div>
+        </div>
+        <div data-lh-reveal="right">
+          <div class="lh-steps">
+            <div class="lh-step-card">
+              <span class="lh-step-num">01</span>
+              <h3>Understand the goal</h3>
+              <p>We learn your business, audience, workflow, and priorities before proposing the right strategy or system.</p>
+            </div>
+            <div class="lh-step-card">
+              <span class="lh-step-num">02</span>
+              <h3>Design and deliver</h3>
+              <p>Our team crafts the experience, builds the software, website, or campaign, and shares visible progress along the way.</p>
+            </div>
+            <div class="lh-step-card">
+              <span class="lh-step-num">03</span>
+              <h3>Improve and support</h3>
+              <p>We test, launch, measure what matters, and keep optimizing as your business and team grow.</p>
+            </div>
+          </div>
+          <div style="margin-top:22px;">
+            <a class="lh-button lh-button-outline" href="/contact/">Start a conversation <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <section class="lh-section lh-industries" aria-labelledby="lh-industries-title"><div class="lh-shell"><div class="lh-section-head"><div><p class="lh-kicker">WHERE WE CAN HELP</p><h2 id="lh-industries-title">Different businesses. One clear approach.</h2></div><p>We shape the tools and campaigns around the people you serve and the way your business runs.</p></div><div class="lh-industry-list"><span>Ecommerce &amp; retail</span><span>Real estate</span><span>Healthcare</span><span>Education</span><span>Finance</span><span>Hospitality</span><span>Professional services</span><span>Technology</span></div></div></section>
+    <!-- Why Choose Us (PDF Page 13) -->
+    <section class="lh-section lh-section-tint lh-why" aria-labelledby="lh-why-title">
+      <div class="lh-shell">
+        <div class="lh-section-head" data-lh-reveal>
+          <div>
+            <p class="lh-kicker">Why choose us</p>
+            <h2 id="lh-why-title">Built around clarity, craft, and outcomes.</h2>
+          </div>
+          <p>Five commitments that guide every website, campaign, and software system we deliver.</p>
+        </div>
+        <div class="lh-why-grid">
+          <article class="lh-why-card" data-lh-reveal style="--lh-delay:0ms">
+            <span class="lh-why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span>
+            <h3>All-in-One Solution</h3>
+            <p>Digital marketing, branding, web, software, and automation under one coordinated team.</p>
+          </article>
+          <article class="lh-why-card" data-lh-reveal style="--lh-delay:60ms">
+            <span class="lh-why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+            <h3>Customized Approach</h3>
+            <p>Tailored systems and strategies shaped around your exact workflows and audience.</p>
+          </article>
+          <article class="lh-why-card" data-lh-reveal style="--lh-delay:120ms">
+            <span class="lh-why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+            <h3>Experienced Team</h3>
+            <p>Designers, engineers, and marketers collaborating closely from idea to launch.</p>
+          </article>
+          <article class="lh-why-card" data-lh-reveal style="--lh-delay:180ms">
+            <span class="lh-why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>
+            <h3>Results Oriented</h3>
+            <p>Focused on practical growth, measurable performance, and real business impact.</p>
+          </article>
+          <article class="lh-why-card" data-lh-reveal style="--lh-delay:240ms">
+            <span class="lh-why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span>
+            <h3>Transparent Process</h3>
+            <p>Clear communication, honest reporting, and visible milestones at every step.</p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-    <section class="lh-cta" aria-labelledby="lh-cta-title"><div class="lh-shell lh-cta-inner"><div><p class="lh-kicker">LET’S GET STARTED</p><h2 id="lh-cta-title">Let’s build what your business needs next.</h2><p>Tell us what you are trying to solve. We will help you find the right digital, creative, or technical approach.</p></div><a class="lh-button lh-button-white" href="/contact/">Get in touch <span aria-hidden="true">↗</span></a></div></section>
+    <!-- Our Team (PDF Page 14) -->
+    <section id="lh-team" class="lh-section lh-team" aria-labelledby="lh-team-title">
+      <div class="lh-shell lh-team-grid">
+        <div class="lh-team-photo-wrap" data-lh-reveal="left">
+          <img src="/images/pdf-team-meeting.webp" alt="Syncrotrex team collaborating in the boardroom" width="696" height="650" loading="lazy">
+          <div class="lh-team-caption">
+            <span>Cross-functional delivery across design, web, software &amp; marketing</span>
+            <strong>SYNCROTREX TEAM</strong>
+          </div>
+        </div>
+        <div data-lh-reveal="right">
+          <p class="lh-kicker">Our leadership</p>
+          <h2 id="lh-team-title">People behind the solutions.</h2>
+          <p style="margin-top:14px;color:var(--lh-muted);font-size:16px;line-height:1.6;">A hands-on team combining business strategy, creative direction, engineering, and digital marketing to support every client directly.</p>
+          <div class="lh-leaders">
+            <article class="lh-leader-card">
+              <div class="lh-leader-avatar"><img src="/images/pdf-ceo-rizwan.webp" alt="Muhammad Rizwan" width="558" height="766" loading="lazy"></div>
+              <div>
+                <h3>Muhammad Rizwan</h3>
+                <span class="lh-leader-role">Chief Executive Officer (CEO)</span>
+                <p>Leads company vision, strategy, and client partnerships with a focus on sustainable growth.</p>
+              </div>
+            </article>
+            <article class="lh-leader-card">
+              <div class="lh-leader-avatar"><img src="/images/pdf-faizan.webp" alt="Muhammad Faizan" width="291" height="224" loading="lazy"></div>
+              <div>
+                <h3>Muhammad Faizan</h3>
+                <span class="lh-leader-role">Leadership &amp; Visual Direction</span>
+                <p>Guides creative presentation, digital execution, and quality across design, web, and marketing.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Industries We Serve (PDF Page 12) -->
+    <section class="lh-section lh-industries" aria-labelledby="lh-industries-title">
+      <div class="lh-shell">
+        <div class="lh-section-head" data-lh-reveal>
+          <div>
+            <p class="lh-kicker">Industries we serve</p>
+            <h2 id="lh-industries-title">Different businesses. One clear approach.</h2>
+          </div>
+          <p>We shape the tools and campaigns around the people you serve and the way your business runs.</p>
+        </div>
+        <div class="lh-industries-layout">
+          <div class="lh-industry-list" data-lh-reveal="left">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg> Ecommerce &amp; retail</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-7 9 7v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 22V12h6v10"/></svg> Real estate</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg> Healthcare &amp; medical</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5"/></svg> Education</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> Finance</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14"/></svg> Hospitality</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg> Professional services</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg> Technology</span>
+          </div>
+          <div class="lh-campus-card" data-lh-reveal="right">
+            <img src="/images/pdf-campus.webp" alt="Modern blue glass office campus" width="517" height="355" loading="lazy">
+            <strong>Adaptable by design</strong>
+            <small>Custom solutions built around your sector</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA Banner (PDF Page 15) -->
+    <section class="lh-cta" aria-labelledby="lh-cta-title">
+      <div class="lh-shell lh-cta-inner">
+        <div data-lh-reveal="left">
+          <p class="lh-kicker">Let’s get started</p>
+          <h2 id="lh-cta-title">Let’s build what your business needs next.</h2>
+          <p>Whether you need a professional website, custom software, digital advertising, or complete business automation — Syncrotrex is here to help.</p>
+          <div class="lh-cta-actions">
+            <a class="lh-button lh-button-white" href="/contact/">Get in touch <span aria-hidden="true">↗</span></a>
+            <a class="lh-button lh-button-ghost-light" href="#lh-services">Explore services</a>
+          </div>
+        </div>
+        <div class="lh-cta-visual" data-lh-reveal="zoom">
+          <img src="/images/pdf-desk-laptop.webp" alt="Laptop and Syncrotrex branded mug on a modern office desk" width="766" height="548" loading="lazy">
+        </div>
+      </div>
+    </section>
   </main>
-  <footer class="lh-footer"><div class="lh-shell lh-footer-grid"><div><a href="/" aria-label="Syncrotrex home"><img src="/images/syncrotrex-mobile.svg" alt="Syncrotrex" width="210" height="42"></a><p>Digital solutions for modern businesses.</p></div><div><h2>Explore</h2><a href="#lh-services">Services</a><a href="#lh-approach">Our approach</a><a href="/about/">About</a><a href="/blog/">Blog</a></div><div><h2>Services</h2><a href="/social-media-marketing/">Social media marketing</a><a href="#lh-services">Websites &amp; software</a><a href="#lh-services">Digital marketing</a></div><div><h2>Contact &amp; legal</h2><a href="/contact/">Contact</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of service</a><a href="/cookies/">Cookie policy</a></div></div><div class="lh-shell lh-footer-bottom"><span>© 2026 Syncrotrex. All rights reserved.</span><span>Think Beyond. Build Beyond.</span></div></footer>
+
+  <footer class="lh-footer">
+    <div class="lh-shell lh-footer-grid">
+      <div>
+        <a href="/" aria-label="Syncrotrex home"><img src="/images/syncrotrex-mobile.svg" alt="Syncrotrex" width="210" height="42"></a>
+        <p>Digital, web, software, and marketing solutions built for modern businesses.</p>
+      </div>
+      <div>
+        <h2>Explore</h2>
+        <a href="#lh-services">Services</a>
+        <a href="#lh-about">About us</a>
+        <a href="#lh-approach">Our approach</a>
+        <a href="#lh-team">Team</a>
+        <a href="/blog/">Blog</a>
+      </div>
+      <div>
+        <h2>Services</h2>
+        <a href="/social-media-marketing/">Social media marketing</a>
+        <a href="#lh-services">Websites &amp; software</a>
+        <a href="#lh-services">Digital marketing</a>
+        <a href="#lh-services">Automation &amp; CRM</a>
+      </div>
+      <div>
+        <h2>Contact &amp; legal</h2>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy/">Privacy policy</a>
+        <a href="/terms/">Terms of service</a>
+        <a href="/cookies/">Cookie policy</a>
+      </div>
+    </div>
+    <div class="lh-shell lh-footer-bottom">
+      <span>© 2026 Syncrotrex. All rights reserved.</span>
+      <span>Think Beyond. Build Beyond.</span>
+    </div>
+  </footer>
 </div>
   
   <!-- End Syncrotrex Hydration Loader -->
