@@ -122,9 +122,9 @@ html[data-theme="light"] #light-home .lh-industries { padding-top: 80px; border-
 
 html[data-theme="light"] #light-home .lh-cta { background: linear-gradient(120deg,#0b2c68,#0c4b9f) !important; }
 #light-home .lh-cta-inner { display: flex; align-items: center; justify-content: space-between; gap: 40px; padding-block: 67px; }
-#light-home .lh-cta .lh-kicker { color: #a8ccf8; }
-#light-home .lh-cta h2 { max-width: 650px; color: #fff; }
-#light-home .lh-cta p:not(.lh-kicker) { max-width: 630px; margin-top: 15px; color: #d7e8fc; }
+#light-home .lh-cta .lh-kicker { color: #a8ccf8 !important; }
+#light-home .lh-cta h2 { max-width: 650px; color: #fff !important; }
+#light-home .lh-cta p:not(.lh-kicker) { max-width: 630px; margin-top: 15px; color: #d7e8fc !important; }
 #light-home .lh-button-white { border-color: #fff; background: #fff; color: var(--lh-navy); box-shadow: none; }
 #light-home .lh-button-white:hover { background: #e8f2ff; color: var(--lh-navy); }
 
