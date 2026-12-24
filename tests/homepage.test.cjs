@@ -5,6 +5,23 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 
+test('company profile homepage is available only in the light theme', () => {
+  const page = read('index.html');
+  const css = read('assets/light-home.css');
+  assert.ok(page.indexOf('id="light-home"') < page.indexOf('id="main"'));
+  assert.match(page, /href="\/assets\/light-home\.css"/);
+  for (const heading of ['Digital marketing &amp; paid ads', 'Social media, branding &amp; content',
+    'Influencer &amp; creator campaigns', 'Website development', 'Custom software &amp; CRM',
+    'Automation &amp; follow-up']) assert.match(page, new RegExp(heading));
+  for (const image of ['social-management', 'social-growth', 'social-content', 'social-influencer']) {
+    assert.ok(fs.existsSync(path.join(root, `images/${image}-photo.jpg`)));
+  }
+  assert.match(css, /html\[data-theme="light"\] #light-home \{ display: block; \}/);
+  assert.match(css, /html\[data-theme="light"\] body > #main \{ display: none !important; \}/);
+  assert.match(css, /html\[data-theme="dark"\] #light-home \{ display: none !important; \}/);
+  assert.match(page, /data-framer-hydrate-v2/);
+});
+
 test('supplied vector logo is used across both site layouts', () => {
   const original = read('images/syncrotrex-provided-logo.svg');
   const horizontal = read('images/syncrotrex-horizontal.svg');
