@@ -33,6 +33,16 @@ html[data-theme="dark"] #light-home { display: none !important; }
 #light-home .lh-skip:focus { top: 10px; }
 #light-home :is(h1,h2,h3,h4,p,figure,blockquote) { margin: 0; }
 #light-home :is(h1,h2,h3) { color: var(--lh-ink); letter-spacing: -.042em; }
+#light-home :is(h1,h2),
+#light-home .lh-leader-card h3,
+#light-home .lh-ceo-meta strong {
+  font-family: "Noto Serif", Georgia, "Times New Roman", serif;
+  letter-spacing: -.022em;
+}
+#light-home .lh-footer-grid h2 {
+  font-family: Figtree, Inter, Arial, sans-serif;
+  letter-spacing: 0;
+}
 
 #light-home .lh-kicker,
 #light-home .lh-number,
@@ -285,11 +295,11 @@ html[data-theme="light"] #light-home .lh-hero {
   animation: lhPulseDot 2.4s ease-in-out infinite;
 }
 #light-home .lh-hero h1 {
-  max-width: 650px;
+  max-width: 670px;
   margin-top: 24px;
-  font-size: clamp(44px, 5vw, 74px);
-  line-height: 1.03;
-  font-weight: 800;
+  font-size: clamp(42px, 4.7vw, 68px);
+  line-height: 1.09;
+  font-weight: 700;
   animation: lhHeroRise .75s .08s cubic-bezier(.22,1,.36,1) both;
 }
 #light-home .lh-hero h1 em {
@@ -512,9 +522,9 @@ html[data-theme="light"] #light-home .lh-hero {
 #light-home .lh-why h2,
 #light-home .lh-cta h2 {
   margin-top: 12px;
-  font-size: clamp(32px, 3.8vw, 50px);
-  line-height: 1.1;
-  font-weight: 800;
+  font-size: clamp(30px, 3.5vw, 46px);
+  line-height: 1.16;
+  font-weight: 700;
 }
 #light-home .lh-section-head > p { max-width: 390px; padding-bottom: 6px; color: var(--lh-muted); font-size: 16px; line-height: 1.6; }
 
@@ -585,6 +595,27 @@ html[data-theme="light"] #light-home .lh-hero {
   transition: transform .48s cubic-bezier(.22,1,.36,1);
 }
 #light-home .lh-service-card:hover .lh-service-stage img { transform: translateY(-6px) scale(1.045); }
+#light-home .lh-service-stage-photo { padding: 0; }
+#light-home .lh-service-stage-photo::before { display: none; }
+#light-home .lh-service-stage-photo img {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+  object-position: center;
+  filter: none;
+}
+#light-home .lh-service-card:hover .lh-service-stage-photo img { transform: scale(1.055); }
+#light-home .lh-service-stage-contain { padding: 10px; }
+#light-home .lh-service-stage-contain img {
+  max-height: 210px;
+  width: auto;
+  height: auto;
+  border-radius: 12px;
+  object-fit: contain;
+  box-shadow: 0 12px 28px rgba(7, 40, 99, .14);
+  filter: none;
+}
 
 /* Special Paid Ads phone stage (PDF Page 6 replica!) */
 #light-home .lh-ads-stage { gap: 14px; }
