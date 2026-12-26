@@ -10,7 +10,7 @@ function boot(stored, blocked = false) {
   const html = { getAttribute: k => attrs[k], setAttribute: (k,v) => { attrs[k] = v; } };
   const create = () => ({ attrs: {}, children: [], addEventListener(k,v) { this[k] = v; }, setAttribute(k,v) { this.attrs[k] = v; }, append(...children) { this.children.push(...children); } });
   const meta = { content: '#000000' }; let button;
-  const body = { querySelectorAll: () => [], appendChild: node => { button = node; } };
+  const body = { querySelectorAll: () => [], appendChild: node => { if (!button) button = node; } };
   const context = { document: { documentElement: html, body, getElementById: () => null, createElement: create, querySelector: () => meta, querySelectorAll: () => [], addEventListener: () => {} },
     window: { addEventListener: (key, value) => { events[key] = value; } }, localStorage: { getItem() { if (blocked) throw Error('Storage denied'); return stored; }, setItem(key,value) { if (blocked) throw Error('Storage denied'); writes.push({key,value}); } },
     requestAnimationFrame: fn => fn(), MutationObserver: class { observe() {} }, HTMLElement: class {},
