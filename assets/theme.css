@@ -419,11 +419,12 @@ html[data-theme="light"] #syncrotrex-email-pill { background: #f3f6fa !important
   height: 54px;
   border-radius: 50%;
   background: #128c4c;
+  border: 1px solid #ffffff45;
   color: #fff !important;
   box-shadow: 0 4px 16px #0003;
   transition: background .2s, transform .2s;
 }
-.syncrotrex-whatsapp svg { width: 29px; height: 29px; }
+.syncrotrex-whatsapp svg { display: block; width: 30px; height: 30px; }
 .syncrotrex-whatsapp:hover { background: #08763d; transform: translateY(-2px); }
 .syncrotrex-whatsapp:focus-visible { outline: 3px solid #128c4c; outline-offset: 4px; }
 #syncrotrex-theme-toggle { bottom: calc(max(24px, env(safe-area-inset-bottom)) + 66px); }

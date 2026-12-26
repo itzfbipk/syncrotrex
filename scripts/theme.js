@@ -91,7 +91,7 @@
   whatsapp.rel = 'noopener noreferrer';
   whatsapp.setAttribute('aria-label', 'Chat with Syncrotrex on WhatsApp (opens in a new tab)');
   whatsapp.title = 'Chat on WhatsApp';
-  whatsapp.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.5 3.5A11.8 11.8 0 0 0 1.9 17.7L.3 23.6l6.1-1.6A11.8 11.8 0 0 0 20.5 3.5ZM12 21a9.7 9.7 0 0 1-4.9-1.3l-.4-.2-3.6.9 1-3.5-.3-.5A9.8 9.8 0 1 1 12 21Zm5.4-7.3c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2l-.9 1.1c-.2.2-.4.2-.7.1-1.7-.8-2.9-1.8-3.9-3.5-.3-.5.3-.5.8-1.6.1-.2.1-.4 0-.6l-.9-2.1c-.2-.5-.5-.5-.7-.5h-.6c-.3 0-.7.1-1 .5-.4.4-1.3 1.3-1.3 3.1s1.3 3.5 1.5 3.7c.2.3 2.6 4 6.4 5.6 2.4 1 3.4 1.1 4.6.9 1.4-.2 2.2-1 2.5-1.8.3-.8.3-1.5.2-1.7-.2-.2-.5-.3-.8-.4Z" transform="translate(1 1) scale(.92)"/></svg>';
+  whatsapp.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.7 7.4L3 20.5l1.5-4.8A8.5 8.5 0 1 1 20.5 11.5Z"/><path fill="currentColor" stroke="none" d="M8.2 7.2c.4-.2.8-.1 1 .3l1 2c.2.4.1.7-.2 1l-.6.6c.8 1.6 1.9 2.7 3.5 3.4l.6-.8c.3-.4.6-.5 1-.3l2 .9c.4.2.5.5.4.9-.3 1.1-1.2 1.7-2.2 1.6-3.9-.5-7.7-4-8.3-7.7-.1-.8.4-1.6 1.2-1.9Z"/></svg>';
   document.body.appendChild(whatsapp);
   const lightMenu = document.querySelector('#light-home .lh-mobile-menu');
   if (lightMenu?.tagName === 'DETAILS') {
