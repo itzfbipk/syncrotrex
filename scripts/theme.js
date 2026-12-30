@@ -80,7 +80,7 @@
   });
   window.addEventListener('storage', function (event) {
     if (event.key !== 'syncrotrex-theme') return;
-    root.setAttribute('data-theme', event.newValue === 'dark' ? 'dark' : 'light');
+    root.setAttribute('data-theme', event.newValue === 'light' ? 'light' : 'dark');
     refresh();
   });
   document.body.appendChild(button);
