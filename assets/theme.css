@@ -390,6 +390,7 @@ html[data-theme="light"] .framer-smm-minimal :is(.smm-row-1,.smm-row-2,.smm-row-
 #social-media-marketing { scroll-margin-top: 92px; }
 html[data-theme="dark"] nav a[href="/social-media-marketing/"],
 html[data-theme="dark"] nav .syncrotrex-social-nav { display: none !important; }
+html[data-theme="dark"] a[href^="tel:" i] { display: none !important; }
 footer a[href*="#social-media-marketing"] {
   display: inline-block;
   max-width: 125px;
