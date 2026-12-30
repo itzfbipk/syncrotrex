@@ -107,6 +107,7 @@
       if (!blog) continue;
       const item = blog.parentElement === links ? blog : blog.parentElement;
       const copy = item.cloneNode(true);
+      copy.classList.add('syncrotrex-social-nav');
       const social = copy.matches('a') ? copy : copy.querySelector('a');
       social.href = '/social-media-marketing/';
       social.setAttribute('data-framer-name', 'Social Media Marketing');
